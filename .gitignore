@@ -1,0 +1,15 @@
+# Secret keys and environment variables
+.env
+.env.local
+backend/.env
+frontend/.env.local
+
+# Large auto-generated folders
+node_modules/
+frontend/.next/
+backend/venv/
+__pycache__/
+*.pyc
+
+# OS files
+.DS_Store

@@ -4,12 +4,16 @@
 backend/.env
 frontend/.env.local
 
+# Local runtime data (SQLite DB and dev JWT secret)
+backend/data/
+
 # Large auto-generated folders
 node_modules/
 frontend/.next/
 backend/venv/
 __pycache__/
 *.pyc
+.pytest_cache/
 
 # OS files
 .DS_Store

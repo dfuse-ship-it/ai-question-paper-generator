@@ -1,3 +1,10 @@
 fastapi
 uvicorn[standard]
 python-dotenv
+google-genai
+sqlalchemy
+pyjwt
+email-validator
+pytest
+# Install when switching DATABASE_URL to PostgreSQL / Supabase:
+# psycopg[binary]

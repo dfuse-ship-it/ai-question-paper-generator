@@ -176,6 +176,99 @@ export interface AdminOverview {
   blueprints_total: number;
   blueprints_verified: number;
   blueprints_draft: number;
+  pyq_papers_total: number;
+  pyq_papers_verified: number;
+  questions_pending_review: number;
+  questions_approved: number;
+}
+
+export type DifficultyLevel = "easy" | "medium" | "hard";
+export type CompetencyLevel =
+  | "knowledge"
+  | "understanding"
+  | "application"
+  | "analysis"
+  | "evaluation";
+export type QuestionVerificationStatus =
+  | "pending_review"
+  | "approved"
+  | "rejected";
+
+export interface ExtractedQuestion {
+  id: number;
+  paper_id: number;
+  board_id: number;
+  class_id: number;
+  subject_id: number;
+  academic_year: string;
+  section_code: string | null;
+  question_number: string;
+  parent_question_number: string | null;
+  question_text: string;
+  options_json: string[] | null;
+  question_type: string;
+  marks: number;
+  chapter_id: number | null;
+  chapter_name: string | null;
+  topic: string | null;
+  sub_topic: string | null;
+  difficulty: DifficultyLevel;
+  competency: CompetencyLevel;
+  answer_text: string | null;
+  source_page: number | null;
+  ai_confidence: number | null;
+  classification_source: "ai_gemini" | "heuristic" | "human_edited" | string;
+  verification_status: QuestionVerificationStatus;
+  review_notes: string | null;
+  reviewed_at: string | null;
+  created_at: string;
+}
+
+export interface PyqPaper {
+  id: number;
+  board_id: number;
+  class_id: number;
+  subject_id: number;
+  syllabus_id: number | null;
+  board_name: string | null;
+  class_name: string | null;
+  subject_name: string | null;
+  title: string;
+  academic_year: string;
+  exam_type: string;
+  document_kind: "question_paper" | "marking_scheme" | string;
+  linked_question_paper_id: number | null;
+  original_filename: string;
+  file_size_bytes: number;
+  page_count: number;
+  source_name: string;
+  source_url: string | null;
+  license_type: LicenseType;
+  is_scanned: boolean;
+  scanned_pages_count: number;
+  ocr_required: boolean;
+  extraction_method: string;
+  extraction_status: string;
+  extraction_notes: string | null;
+  verification_status: VerificationStatus;
+  question_count: number;
+  approved_question_count: number;
+  pending_question_count: number;
+  verified_at: string | null;
+  created_at: string;
+}
+
+export interface PyqPaperDetail extends PyqPaper {
+  raw_extracted_text: string | null;
+  extracted_questions: ExtractedQuestion[];
+}
+
+export interface AnalyzePaperResponse {
+  paper: PyqPaper;
+  extracted_count: number;
+  extraction_method: string;
+  classification_engine: string;
+  warning: string | null;
 }
 
 export interface DashboardSummary {

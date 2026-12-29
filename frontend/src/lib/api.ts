@@ -1,5 +1,6 @@
 import type {
   AdminOverview,
+  AnalyzePaperResponse,
   AuthTokenResponse,
   Blueprint,
   BlueprintSection,
@@ -8,8 +9,12 @@ import type {
   DashboardSummary,
   EducationBoard,
   ExamType,
+  ExtractedQuestion,
   HealthResponse,
   LicenseType,
+  PyqPaper,
+  PyqPaperDetail,
+  QuestionVerificationStatus,
   SchoolClass,
   Subject,
   SyllabusDetail,
@@ -52,7 +57,9 @@ async function request<T>(
   token?: string | null
 ): Promise<T> {
   const headers = new Headers(options.headers);
-  if (!headers.has("Content-Type") && options.body) {
+  const isFormData =
+    typeof FormData !== "undefined" && options.body instanceof FormData;
+  if (!isFormData && !headers.has("Content-Type") && options.body) {
     headers.set("Content-Type", "application/json");
   }
   const activeToken = token !== undefined ? token : getStoredToken();
@@ -175,6 +182,42 @@ export const api = {
     if (params?.subject_id) qs.set("subject_id", String(params.subject_id));
     const suffix = qs.toString() ? `?${qs.toString()}` : "";
     return request<Blueprint[]>(`/api/blueprints${suffix}`, {}, null);
+  },
+
+  // PYQ library (authenticated student + admin)
+  listPyqPapers: (params?: {
+    board_id?: number;
+    class_id?: number;
+    subject_id?: number;
+    academic_year?: string;
+    exam_type?: string;
+    search?: string;
+  }) => {
+    const qs = new URLSearchParams();
+    if (params?.board_id) qs.set("board_id", String(params.board_id));
+    if (params?.class_id) qs.set("class_id", String(params.class_id));
+    if (params?.subject_id) qs.set("subject_id", String(params.subject_id));
+    if (params?.academic_year) qs.set("academic_year", params.academic_year);
+    if (params?.exam_type) qs.set("exam_type", params.exam_type);
+    if (params?.search) qs.set("search", params.search);
+    const suffix = qs.toString() ? `?${qs.toString()}` : "";
+    return request<PyqPaper[]>(`/api/pyq/papers${suffix}`);
+  },
+
+  getPyqPaperDetail: (paperId: number) =>
+    request<PyqPaperDetail>(`/api/pyq/papers/${paperId}`),
+
+  openPyqPdfInNewTab: async (paperId: number) => {
+    const activeToken = getStoredToken();
+    const res = await fetch(`${API_BASE_URL}/api/pyq/papers/${paperId}/file`, {
+      headers: activeToken ? { Authorization: `Bearer ${activeToken}` } : {},
+    });
+    if (!res.ok) {
+      throw new ApiError("Could not open PDF document.", res.status);
+    }
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
+    window.open(url, "_blank", "noopener,noreferrer");
   },
 
   // Admin endpoints
@@ -358,5 +401,61 @@ export const api = {
       }),
     deleteBlueprint: (id: number) =>
       request<void>(`/api/admin/blueprints/${id}`, { method: "DELETE" }),
+
+    // PYQ uploads, analysis, and review queue
+    listPyqPapers: () => request<PyqPaper[]>("/api/admin/pyq/papers"),
+    getPyqPaperDetail: (paperId: number) =>
+      request<PyqPaperDetail>(`/api/admin/pyq/papers/${paperId}`),
+    uploadPyqPdf: (formData: FormData) =>
+      request<PyqPaper>("/api/admin/pyq/upload", {
+        method: "POST",
+        body: formData,
+      }),
+    analyzePyqPaper: (paperId: number, replacePending = true) =>
+      request<AnalyzePaperResponse>(
+        `/api/admin/pyq/papers/${paperId}/analyze?replace_pending=${replacePending}`,
+        { method: "POST" }
+      ),
+    verifyPyqPaper: (paperId: number, status: VerificationStatus) =>
+      request<PyqPaper>(`/api/admin/pyq/papers/${paperId}/verify`, {
+        method: "POST",
+        body: JSON.stringify({ status }),
+      }),
+    deletePyqPaper: (paperId: number) =>
+      request<void>(`/api/admin/pyq/papers/${paperId}`, { method: "DELETE" }),
+    addManualQuestion: (
+      paperId: number,
+      payload: Partial<ExtractedQuestion> & {
+        question_number: string;
+        question_text: string;
+      }
+    ) =>
+      request<ExtractedQuestion>(`/api/admin/pyq/papers/${paperId}/questions`, {
+        method: "POST",
+        body: JSON.stringify(payload),
+      }),
+    updateExtractedQuestion: (
+      questionId: number,
+      payload: Partial<ExtractedQuestion>
+    ) =>
+      request<ExtractedQuestion>(`/api/admin/pyq/questions/${questionId}`, {
+        method: "PATCH",
+        body: JSON.stringify(payload),
+      }),
+    bulkReviewQuestions: (
+      questionIds: number[],
+      verificationStatus: QuestionVerificationStatus
+    ) =>
+      request<{ updated_count: number }>("/api/admin/pyq/questions/bulk-review", {
+        method: "POST",
+        body: JSON.stringify({
+          question_ids: questionIds,
+          verification_status: verificationStatus,
+        }),
+      }),
+    deleteExtractedQuestion: (questionId: number) =>
+      request<void>(`/api/admin/pyq/questions/${questionId}`, {
+        method: "DELETE",
+      }),
   },
 };

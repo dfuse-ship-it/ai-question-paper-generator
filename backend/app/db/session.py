@@ -48,7 +48,7 @@ SessionLocal = sessionmaker(
 def init_db() -> None:
     """Create database tables if they do not already exist."""
     # Import all models so SQLAlchemy registers them on Base.metadata before create_all.
-    from app.models import blueprint, curriculum, syllabus, user  # noqa: F401
+    from app.models import blueprint, curriculum, pyq, syllabus, user  # noqa: F401
 
     Base.metadata.create_all(bind=engine)
 

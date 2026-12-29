@@ -93,3 +93,7 @@ class AdminOverviewResponse(BaseModel):
     blueprints_total: int
     blueprints_verified: int
     blueprints_draft: int
+    pyq_papers_total: int = 0
+    pyq_papers_verified: int = 0
+    questions_pending_review: int = 0
+    questions_approved: int = 0

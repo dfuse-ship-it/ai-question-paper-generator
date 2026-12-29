@@ -2,101 +2,92 @@
 
 AI-powered question paper generation platform for Indian school students — starting with **Tamil Nadu State Board (Class 10 Science)**, while keeping **CBSE** and **ICSE** strictly separated in the database.
 
-> **Current Status: Phase 2 Complete**
+> **Current Status: Phase 3 Complete**
 > - Phase 1: Project structure, database setup, authentication, board/class/subject directory, and student dashboard.
-> - Phase 2: Administrator management for boards/classes/subjects, official syllabus & chapter uploads (manual + JSON import with blank template), verification workflow, and configurable examination blueprints with live marks validation.
-> - Phases 3–6 (PDF PYQ upload & OCR, trend analysis, intelligent question selection, AI generation, validation, and PDF export) are coming next.
+> - Phase 2: Administrator management for boards/classes/subjects, official syllabus & chapter uploads (manual + JSON import), verification workflow, and configurable examination blueprints.
+> - Phase 3: PDF PYQ uploads (question papers & marking schemes), PyMuPDF text extraction + scanned-PDF/OCR detection, AI-assisted classification (Gemini Vision/text with deterministic Python fallback), admin question review/approval queue, and searchable student PYQ library.
+> - Phases 4–6 (trend analysis, Question Selection Intelligence Engine, AI question generation, validation, and PDF export) are coming next.
 
-## Project Structure
+## Run Locally (Windows PowerShell)
 
-```text
-ai-question-paper-generator/
-├── backend/                  # FastAPI + SQLAlchemy backend (Python)
-│   ├── app/
-│   │   ├── api/
-│   │   │   ├── deps.py       # Auth dependencies (JWT check, admin role guard)
-│   │   │   └── routes/       # health, auth, curriculum, dashboard, admin_curriculum, syllabuses, blueprints
-│   │   ├── core/             # config.py, security.py (scrypt + JWT)
-│   │   ├── db/               # base.py, session.py, seed.py
-│   │   ├── models/           # user, curriculum, syllabus, blueprint
-│   │   ├── schemas/          # Pydantic request/response validators
-│   │   ├── services/         # curriculum_sync.py, legacy_gemini.py
-│   │   └── cli.py            # Safe command to create an admin account
-│   ├── tests/                # test_phase1.py, test_phase2.py
-│   ├── .env.example
-│   ├── main.py
-│   ├── pytest.ini
-│   └── requirements.txt
-└── frontend/                 # Next.js 16 + TypeScript + Tailwind CSS
-    ├── src/
-    │   ├── app/
-    │   │   ├── page.tsx, login/, register/
-    │   │   └── (app)/
-    │   │       ├── dashboard/, generate/, pyq-library/, analysis/, papers/, performance/, settings/
-    │   │       └── admin/    # Overview, Boards & Subjects, Syllabuses & Chapters, Exam Blueprints
-    │   ├── components/       # Sidebar, AuthGuard, AdminGuard, Icons, PhaseNotice
-    │   ├── context/          # AuthContext
-    │   └── lib/              # Typed API client & TypeScript types
-    └── .env.example
-```
+### Prerequisites
 
-## Quick Start
+- Python 3.10 or newer
+- [uv](https://docs.astral.sh/uv/getting-started/installation/) for Python dependency and environment management
+- Node.js 20.9 or newer and npm
+- PowerShell
 
-### 1. Backend
+### 1. Start the backend
+
+Open a PowerShell terminal at the repository root and run:
 
 ```powershell
 cd backend
-python -m venv venv
-.\venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-Copy-Item .env.example .env
-.\venv\Scripts\uvicorn.exe main:app --reload
+uv sync
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+uv run uvicorn main:app --reload
 ```
 
-- API docs: http://127.0.0.1:8000/docs
+`uv sync` creates and manages the backend's `.venv` and installs runtime and test dependencies from `pyproject.toml` and `uv.lock`. You do not need to activate the environment when using `uv run`. The backend uses SQLite by default and creates its local database under `backend/data/` on startup. The generated `.env` works without changes for local development. Set `GEMINI_API_KEY` in `backend/.env` to enable Gemini-assisted analysis; it is optional.
+
+- API: http://127.0.0.1:8000
+- Interactive API docs: http://127.0.0.1:8000/docs
 - Health check: http://127.0.0.1:8000/health
 
-> New Phase 2 database tables (`syllabuses`, `chapters`, `concepts`, `examination_blueprints`, `blueprint_sections`) are created automatically on startup without deleting existing accounts.
+Keep this terminal open while using the app.
 
-### 2. Create an Administrator Account (Required to Access `/admin`)
+### 2. Create an administrator account (optional)
 
-Public signup always creates a `student` account. Create your admin account safely via CLI:
+Open a second PowerShell terminal at the repository root:
 
 ```powershell
 cd backend
-.\venv\Scripts\python.exe -m app.cli create-admin --name "Admin" --email admin@example.com --password "YourStrongPassword123"
+uv run python -m app.cli create-admin --name "Admin" --email admin@example.com --password "YourStrongPassword123"
 ```
 
-Sign in with that email/password in the browser and the **Admin Panel** links will appear automatically in the sidebar.
+Use the email and password you chose to sign in. Public registration creates student accounts.
 
-### 3. Frontend
+### 3. Start the frontend
+
+Open another PowerShell terminal at the repository root:
 
 ```powershell
 cd frontend
-npm install
+if (-not (Test-Path .env.local)) { Copy-Item .env.example .env.local }
+npm ci
 npm run dev
 ```
 
-Open http://localhost:3000.
+Open http://localhost:3000. The sample `.env.local` points the frontend to the local backend at `http://127.0.0.1:8000`.
 
-## Testing
+### Tests and production checks
+
+Run backend tests from the `backend/` directory (the `dev` dependency group is installed by `uv sync`):
 
 ```powershell
-# Backend (Phase 1 + Phase 2)
-cd backend
-.\venv\Scripts\python.exe -m pytest -v
+uv run pytest -v
+```
 
-# Frontend lint + production build
-cd frontend
+Run frontend lint and production build from the `frontend/` directory:
+
+```powershell
 npm run lint
 npm run build
 ```
 
-## Data Honesty Policy
+## How to Upload & Approve PYQ Papers (Phase 3)
 
-We **never** invent official syllabuses, examination patterns, or previous-year papers. Use the **Admin Panel** to enter or import real official documents (and download the blank JSON schema template from `/admin/syllabuses`). All uploaded records start as **draft** and only become visible to students after an administrator verifies them.
+1. Sign in as an administrator and open **Admin Panel → PYQ Upload & Review** (`/admin/pyq`).
+2. Select the Board, Class, Subject, academic year, exam type, source document name, and copyright/license type (`private_upload` documents are never shared with other students).
+3. Upload a `.pdf` file and click **Analyze PDF**:
+   - **Text-selectable PDF**: extracted page-by-page using **PyMuPDF**, then classified with **Gemini** (if `GEMINI_API_KEY` is configured in `backend/.env`) or the built-in deterministic Python parser.
+   - **Scanned/image-only PDF**: flagged automatically as `Scanned / OCR Needed`. If `GEMINI_API_KEY` is configured, **Gemini Vision** is used; otherwise you get a clear notice and can add questions manually in the review queue.
+4. Click **Review Queue** to inspect, edit inline (marks, chapter, topic, difficulty, competency, answer), approve/reject individually, or **Approve All Pending**.
+5. Click **Verify Paper** to publish non-private papers and their approved questions to the student **PYQ Library** (`/pyq-library`).
 
-## Switching to PostgreSQL / Supabase Later
+## Data Honesty & Copyright Policy
 
-1. Install the PostgreSQL driver: `pip install "psycopg[binary]"`
-2. Set `DATABASE_URL=postgresql+psycopg://USER:PASSWORD@HOST:5432/DATABASE` inside `backend/.env`.
+- Never fabricate official syllabuses, blueprints, or previous-year papers.
+- Uploaded PDFs are stored locally under `backend/data/pyq_uploads/` (gitignored).
+- `private_upload` documents remain visible only to the uploader and administrators.
+- Only **approved** questions from **verified** non-private papers appear in the student PYQ Library.

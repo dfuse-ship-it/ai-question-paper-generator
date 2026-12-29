@@ -8,6 +8,7 @@ from app.api.deps import require_admin
 from app.db.session import get_db
 from app.models.blueprint import ExaminationBlueprint
 from app.models.curriculum import EducationBoard, SchoolClass, Subject
+from app.models.pyq import ExtractedQuestion, PreviousYearPaper
 from app.models.syllabus import Syllabus
 from app.models.user import User
 from app.schemas.admin import (
@@ -53,6 +54,25 @@ def get_admin_overview(
         blueprints_draft=db.scalar(
             select(func.count(ExaminationBlueprint.id)).where(
                 ExaminationBlueprint.verification_status == "draft"
+            )
+        )
+        or 0,
+        pyq_papers_total=db.scalar(select(func.count(PreviousYearPaper.id))) or 0,
+        pyq_papers_verified=db.scalar(
+            select(func.count(PreviousYearPaper.id)).where(
+                PreviousYearPaper.verification_status == "verified"
+            )
+        )
+        or 0,
+        questions_pending_review=db.scalar(
+            select(func.count(ExtractedQuestion.id)).where(
+                ExtractedQuestion.verification_status == "pending_review"
+            )
+        )
+        or 0,
+        questions_approved=db.scalar(
+            select(func.count(ExtractedQuestion.id)).where(
+                ExtractedQuestion.verification_status == "approved"
             )
         )
         or 0,

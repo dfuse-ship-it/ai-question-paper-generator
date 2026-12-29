@@ -1,0 +1,25 @@
+[project]
+name = "paperforge-backend"
+version = "0.3.0"
+description = "FastAPI backend for the AI Question Paper Generation Platform"
+requires-python = ">=3.10"
+dependencies = [
+    "email-validator",
+    "fastapi",
+    "google-genai",
+    "pydantic",
+    "pymupdf",
+    "pyjwt",
+    "python-dotenv",
+    "python-multipart",
+    "sqlalchemy",
+    "uvicorn[standard]",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+]
+
+[tool.uv]
+package = false

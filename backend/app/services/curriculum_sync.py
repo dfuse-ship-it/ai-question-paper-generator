@@ -1,4 +1,4 @@
-"""Shared validation and readiness-sync helpers for curriculum, syllabuses, and blueprints."""
+"""Shared validation and readiness-sync helpers for curriculum, syllabuses, blueprints, and PYQs."""
 
 from fastapi import HTTPException, status
 from sqlalchemy import func, select
@@ -6,6 +6,7 @@ from sqlalchemy.orm import Session
 
 from app.models.blueprint import ExaminationBlueprint
 from app.models.curriculum import EducationBoard, SchoolClass, Subject
+from app.models.pyq import PreviousYearPaper
 from app.models.syllabus import Syllabus
 
 
@@ -53,7 +54,7 @@ def ensure_hierarchy_valid(
 
 
 def sync_subject_readiness(db: Session, subject_id: int) -> None:
-    """Recompute has_verified_syllabus and has_verified_blueprint from real DB rows."""
+    """Recompute verified syllabus, blueprint, and PYQ paper counts from real DB rows."""
     subject = db.get(Subject, subject_id)
     if subject is None:
         return
@@ -78,8 +79,20 @@ def sync_subject_readiness(db: Session, subject_id: int) -> None:
         )
         or 0
     )
+    verified_pyq_count = (
+        db.scalar(
+            select(func.count(PreviousYearPaper.id)).where(
+                PreviousYearPaper.subject_id == subject_id,
+                PreviousYearPaper.document_kind == "question_paper",
+                PreviousYearPaper.verification_status == "verified",
+                PreviousYearPaper.license_type != "private_upload",
+            )
+        )
+        or 0
+    )
 
     subject.has_verified_syllabus = verified_syllabus_count > 0
     subject.has_verified_blueprint = verified_blueprint_count > 0
+    subject.pyq_count = int(verified_pyq_count)
     db.add(subject)
     db.commit()

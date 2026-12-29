@@ -9,6 +9,7 @@ from app.core.config import get_settings
 from app.db.session import get_db
 from app.models.blueprint import ExaminationBlueprint
 from app.models.curriculum import EducationBoard, SchoolClass, Subject
+from app.models.pyq import PreviousYearPaper
 from app.models.syllabus import Syllabus
 from app.models.user import User
 from app.schemas.curriculum import (
@@ -53,7 +54,16 @@ def get_dashboard_summary(
         )
         or 0
     )
-    pyq_papers_uploaded = db.scalar(select(func.coalesce(func.sum(Subject.pyq_count), 0))) or 0
+    pyq_papers_uploaded = (
+        db.scalar(
+            select(func.count(PreviousYearPaper.id)).where(
+                PreviousYearPaper.document_kind == "question_paper",
+                PreviousYearPaper.verification_status == "verified",
+                PreviousYearPaper.license_type != "private_upload",
+            )
+        )
+        or 0
+    )
 
     selected_board = (
         db.get(EducationBoard, current_user.preferred_board_id)
@@ -105,6 +115,6 @@ def get_dashboard_summary(
         verified_blueprints_count=verified_blueprints_count,
         recent_papers=[],
         database_engine="sqlite" if settings.is_sqlite else "postgresql",
-        current_phase=2,
+        current_phase=3,
         data_status_notice=notice,
     )

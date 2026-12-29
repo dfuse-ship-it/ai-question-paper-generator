@@ -1,4 +1,4 @@
-"""FastAPI entry point for the AI Question Paper Generation Platform (Phase 2)."""
+"""FastAPI entry point for the AI Question Paper Generation Platform (Phase 3)."""
 
 from contextlib import asynccontextmanager
 
@@ -12,6 +12,7 @@ from app.api.routes import (
     curriculum,
     dashboard,
     health,
+    pyq,
     syllabuses,
 )
 from app.core.config import get_settings
@@ -34,11 +35,10 @@ async def lifespan(_app: FastAPI):
 
 app = FastAPI(
     title=settings.app_name,
-    version="0.2.0",
+    version="0.3.0",
     description=(
-        "Phase 2: authentication, board/class/subject admin management, "
-        "official syllabus & chapter management, and configurable examination blueprints. "
-        "Existing /generate-paper prototype endpoint is preserved."
+        "Phase 3: PDF PYQ uploads, PyMuPDF extraction & scanned-PDF detection, "
+        "AI/heuristic question classification, and administrator review/approval queue."
     ),
     lifespan=lifespan,
 )
@@ -61,6 +61,9 @@ app.include_router(dashboard.router)
 app.include_router(admin_curriculum.router)
 app.include_router(syllabuses.router)
 app.include_router(blueprints.router)
+
+# Phase 3 routers
+app.include_router(pyq.router)
 
 
 @app.post("/generate-paper", response_model=GeneratePaperResponse, tags=["Legacy Prototype"])

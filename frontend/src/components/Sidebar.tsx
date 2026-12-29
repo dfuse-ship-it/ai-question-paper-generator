@@ -35,6 +35,7 @@ const adminNavItems = [
   { href: "/admin/curriculum", label: "Boards & Subjects", icon: BookOpenIcon },
   { href: "/admin/syllabuses", label: "Syllabuses & Chapters", icon: LibraryIcon },
   { href: "/admin/blueprints", label: "Exam Blueprints", icon: DocumentIcon },
+  { href: "/admin/pyq", label: "PYQ Upload & Review", icon: SparklesIcon },
 ];
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -203,7 +204,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </button>
             <div>
               <p className="text-xs font-medium text-slate-500">
-                Phase 2 Curriculum &amp; Blueprints &middot; Workspace
+                Phase 3 PYQ Extraction &amp; Review &middot; Workspace
               </p>
             </div>
           </div>

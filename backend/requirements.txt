@@ -1,10 +1,23 @@
+# API server
 fastapi
 uvicorn[standard]
+
+# Configuration, validation, and database
 python-dotenv
-google-genai
 sqlalchemy
-pyjwt
+pydantic
 email-validator
+
+# Authentication and AI-assisted PDF analysis
+pyjwt
+google-genai
+
+# PDF uploads and processing
+python-multipart
+pymupdf
+
+# Tests
 pytest
+
 # Install when switching DATABASE_URL to PostgreSQL / Supabase:
 # psycopg[binary]

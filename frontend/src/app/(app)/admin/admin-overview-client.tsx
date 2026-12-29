@@ -85,19 +85,18 @@ export default function AdminOverviewClient() {
         </div>
 
         <div className="rounded-2xl border border-slate-200 bg-white p-5">
-          <p className="text-xs font-medium text-slate-500">Total Records</p>
+          <p className="text-xs font-medium text-slate-500">PYQ Papers &amp; Queue</p>
           <p className="mt-2 text-2xl font-semibold text-slate-900">
-            {overview
-              ? overview.syllabuses_total + overview.blueprints_total
-              : "—"}
+            {overview?.pyq_papers_verified ?? "—"}
           </p>
           <p className="mt-1 text-xs text-slate-500">
-            Syllabuses &amp; blueprints combined
+            {overview?.pyq_papers_total ?? 0} uploaded &middot;{" "}
+            {overview?.questions_pending_review ?? 0} Q(s) pending review
           </p>
         </div>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-3">
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
         <Link
           href="/admin/curriculum"
           className="group rounded-2xl border border-slate-200 bg-white p-6 transition hover:border-indigo-300 hover:shadow-xs"
@@ -143,6 +142,22 @@ export default function AdminOverviewClient() {
           <p className="mt-2 text-sm leading-6 text-slate-600">
             Configure sections, marks per question, internal choices, difficulty
             splits, and verify official patterns.
+          </p>
+        </Link>
+
+        <Link
+          href="/admin/pyq"
+          className="group rounded-2xl border border-slate-200 bg-white p-6 transition hover:border-indigo-300 hover:shadow-xs"
+        >
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+            <DocumentIcon className="h-5 w-5" />
+          </div>
+          <h2 className="mt-4 text-base font-semibold text-slate-900 group-hover:text-indigo-700">
+            PYQ Upload &amp; Review
+          </h2>
+          <p className="mt-2 text-sm leading-6 text-slate-600">
+            Upload PDFs, detect scans, extract &amp; classify questions, and
+            approve them before entering the PYQ database.
           </p>
         </Link>
       </div>

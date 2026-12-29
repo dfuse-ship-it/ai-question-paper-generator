@@ -11,6 +11,7 @@ backend/data/
 node_modules/
 frontend/.next/
 backend/venv/
+backend/.venv/
 __pycache__/
 *.pyc
 .pytest_cache/

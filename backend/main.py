@@ -15,6 +15,8 @@ from app.api.routes import (
     pyq,
     syllabuses,
 )
+from app.api.routes import papers
+from app.models.generated import GeneratedPaper
 from app.core.config import get_settings
 from app.db.seed import seed_initial_metadata
 from app.db.session import SessionLocal, init_db
@@ -64,9 +66,11 @@ app.include_router(blueprints.router)
 
 # Phase 3 routers
 app.include_router(pyq.router)
+app.include_router(papers.router)
 
 
 @app.post("/generate-paper", response_model=GeneratePaperResponse, tags=["Legacy Prototype"])
 def generate_paper(payload: GeneratePaperRequest) -> GeneratePaperResponse:
     """Preserved early prototype endpoint (full engine arrives in Phase 5)."""
     return generate_legacy_paper(payload)
+

@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import { GeneratePaper } from "@/components/PaperWorkspace";
 import { useAuth } from "@/context/AuthContext";
 import { api, ApiError } from "@/lib/api";
 import type {
@@ -178,8 +179,8 @@ export default function GenerateClient() {
         </h1>
         <p className="mt-1 text-sm leading-6 text-slate-600">
           Inspect verified syllabuses, active chapters, and configured examination
-          blueprints for your selected board, class, and subject. Full AI selection
-          and paper assembly arrive in Phases 3–5.
+          blueprints for your selected board, class, and subject. Blueprint-driven selection
+          and paper assembly use reviewed questions.
         </p>
       </div>
 
@@ -450,26 +451,8 @@ export default function GenerateClient() {
         </section>
       </div>
 
-      {/* Upcoming phases notice */}
-      <div className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-white p-5">
-        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
-          {syllabuses.length > 0 && blueprints.length > 0 ? (
-            <SparklesIcon className="h-5 w-5" />
-          ) : (
-            <InfoIcon className="h-5 w-5" />
-          )}
-        </div>
-        <div className="text-sm leading-6 text-slate-600">
-          <p className="font-semibold text-slate-900">
-            Next step: PYQ Upload &amp; Question Selection Engine (Phases 3–5)
-          </p>
-          <p>
-            Once verified PYQs are uploaded in Phase 3 and the Python trend &amp;
-            selection engine is built in Phase 4, the full question paper generation
-            button will be enabled here using the syllabus and blueprint shown above.
-          </p>
-        </div>
-      </div>
+      {selectedSyllabusId && selectedBlueprintId && syllabusDetail && <GeneratePaper key={String(selectedSyllabusId) + "-" + String(selectedBlueprintId)} syllabusId={Number(selectedSyllabusId)} blueprintId={Number(selectedBlueprintId)} chapters={activeChapters} />}
     </div>
   );
 }
+

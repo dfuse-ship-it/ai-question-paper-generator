@@ -1,25 +1,10 @@
-# AI Question Paper Generation Platform (PaperForge)
+# PaperForge
 
-AI-powered question paper generation platform for Indian school students — starting with **Tamil Nadu State Board (Class 10 Science)**, while keeping **CBSE** and **ICSE** strictly separated in the database.
+A full-stack question paper workspace for Indian school curricula. The backend uses FastAPI, SQLAlchemy and Python. The frontend uses Next.js, React and TypeScript. PostgreSQL is supported through psycopg, with SQLite as the local default.
 
-> **Current Status: Phase 3 Complete**
-> - Phase 1: Project structure, database setup, authentication, board/class/subject directory, and student dashboard.
-> - Phase 2: Administrator management for boards/classes/subjects, official syllabus & chapter uploads (manual + JSON import), verification workflow, and configurable examination blueprints.
-> - Phase 3: PDF PYQ uploads (question papers & marking schemes), PyMuPDF text extraction + scanned-PDF/OCR detection, AI-assisted classification (Gemini Vision/text with deterministic Python fallback), admin question review/approval queue, and searchable student PYQ library.
-> - Phases 4–6 (trend analysis, Question Selection Intelligence Engine, AI question generation, validation, and PDF export) are coming next.
+## Start locally on Windows
 
-## Run Locally (Windows PowerShell)
-
-### Prerequisites
-
-- Python 3.10 or newer
-- [uv](https://docs.astral.sh/uv/getting-started/installation/) for Python dependency and environment management
-- Node.js 20.9 or newer and npm
-- PowerShell
-
-### 1. Start the backend
-
-Open a PowerShell terminal at the repository root and run:
+Install Python 3.10+, Node.js 20.9+ and [uv](https://docs.astral.sh/uv/). From the repository root, open a PowerShell terminal for the backend.
 
 ```powershell
 cd backend
@@ -28,28 +13,7 @@ if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 uv run uvicorn main:app --reload
 ```
 
-`uv sync` creates and manages the backend's `.venv` and installs runtime and test dependencies from `pyproject.toml` and `uv.lock`. You do not need to activate the environment when using `uv run`. The backend uses SQLite by default and creates its local database under `backend/data/` on startup. The generated `.env` works without changes for local development. Set `GEMINI_API_KEY` in `backend/.env` to enable Gemini-assisted analysis; it is optional.
-
-- API: http://127.0.0.1:8000
-- Interactive API docs: http://127.0.0.1:8000/docs
-- Health check: http://127.0.0.1:8000/health
-
-Keep this terminal open while using the app.
-
-### 2. Create an administrator account (optional)
-
-Open a second PowerShell terminal at the repository root:
-
-```powershell
-cd backend
-uv run python -m app.cli create-admin --name "Admin" --email admin@example.com --password "YourStrongPassword123"
-```
-
-Use the email and password you chose to sign in. Public registration creates student accounts.
-
-### 3. Start the frontend
-
-Open another PowerShell terminal at the repository root:
+Open another terminal for the frontend.
 
 ```powershell
 cd frontend
@@ -58,36 +22,61 @@ npm ci
 npm run dev
 ```
 
-Open http://localhost:3000. The sample `.env.local` points the frontend to the local backend at `http://127.0.0.1:8000`.
+Open [PaperForge](http://localhost:3000). The [API documentation](http://127.0.0.1:8000/docs) lists the endpoints.
 
-### Tests and production checks
+## First paper
 
-Run backend tests from the `backend/` directory (the `dev` dependency group is installed by `uv sync`):
+1. Register a student account. To manage curricula, create an administrator from the backend terminal with `uv run python -m app.cli create-admin --name "Admin" --email admin@example.com --password "ChooseYourOwnPassword"`.
+2. For a ready-to-use **fictional demonstration**, run `uv run python -m app.cli seed-demo` from `backend`. Select **Demonstration Practice Board** in Generate Question Paper. This creates an original practice syllabus, custom blueprint and reviewed practice templates. It creates no PYQs or official statistics.
+3. For real curricula, use the administrator panel to create or import a sourced syllabus, add chapters and concepts, and verify it. Create a matching blueprint with its academic year and section rules. Only mark a blueprint official when supported by the cited examination document.
+4. Upload PDFs under **PYQ Upload & Review**, select their source and license, review extracted questions and approve them, then verify the paper. Scanned documents use Gemini vision when configured. Without it, add questions manually.
+5. Add original questions in **Practice Templates** and approve them, or generate from approved PYQs. Select the matching syllabus, blueprint and chapters on the generation page. Optionally enable AI to fill shortages.
+
+No official syllabus, blueprint or PYQ is bundled. Tamil Nadu, CBSE and ICSE start as separate directory entries. Real documents and verification are required to use their official configurations. Upload only material you are permitted to use.
+
+## How selection works
+
+The engine filters by verified curriculum, active chapters, section question type and marks. It selects reviewed PYQs first, then approved practice templates, and can request original Gemini drafts for shortages. It considers chapter coverage, source diversity, historical signals and target difficulty and competency distributions. Chapter limits and section structure are checked before saving. If constraints cannot be met, the application reports the problem.
+
+Historical statistics use approved questions from verified, non-private papers mapped to the selected syllabus. Frequency and marks are normalized by the number of papers per year and then across years. Trend scores combine frequency, marks, recency and format variety. These describe the uploaded dataset and do not predict future examinations.
+
+Generated papers include source labels, explanations, answer keys and validation warnings. Download the paper, answer key or selection analysis as a PDF. Answers in source documents or AI drafts may need teacher review. Structural validation cannot guarantee factual or mathematical correctness. For compulsory papers, students can record per-question self-assessed marks and view chapter progress. Optional sections require teacher assessment.
+
+## Configuration
+
+Edit `backend/.env` before starting the API.
+
+| Variable | Purpose |
+| --- | --- |
+| `DATABASE_URL` | Leave blank for SQLite or use `postgresql+psycopg://user:password@host/database`. |
+| `GEMINI_API_KEY` | Optional Gemini key for AI classification, scanned PDFs and original question drafts. |
+| `GEMINI_MODEL` | Optional model identifier. |
+| `EMBEDDING_MODEL_PATH` | Optional local sentence-transformers model directory. Install with `uv sync --extra embeddings`. |
+| `TREND_WEIGHT_FREQUENCY`, `TREND_WEIGHT_MARKS`, `TREND_WEIGHT_RECENCY`, `TREND_WEIGHT_FORMATS` | Relative weights for historical ranking. |
+| `CORS_ORIGINS` | Comma-separated frontend origins. |
+
+Set `NEXT_PUBLIC_API_URL` in `frontend/.env.local` when using a different API address. AI requests can incur provider charges. AI generation is opt-in. Keep environment files and uploaded documents out of Git. Local uploads and the SQLite database live under `backend/data/`.
+
+## Verification
 
 ```powershell
-uv run pytest -v
-```
-
-Run frontend lint and production build from the `frontend/` directory:
-
-```powershell
+cd backend
+uv run pytest -q
+cd ../frontend
 npm run lint
 npm run build
 ```
 
-## How to Upload & Approve PYQ Papers (Phase 3)
+Tests use demonstration fixtures and cover extraction, curriculum setup, selection, normalized trends, paper generation, PDF output and self-assessment. Live Gemini responses and PostgreSQL deployments require their respective configured services.
 
-1. Sign in as an administrator and open **Admin Panel → PYQ Upload & Review** (`/admin/pyq`).
-2. Select the Board, Class, Subject, academic year, exam type, source document name, and copyright/license type (`private_upload` documents are never shared with other students).
-3. Upload a `.pdf` file and click **Analyze PDF**:
-   - **Text-selectable PDF**: extracted page-by-page using **PyMuPDF**, then classified with **Gemini** (if `GEMINI_API_KEY` is configured in `backend/.env`) or the built-in deterministic Python parser.
-   - **Scanned/image-only PDF**: flagged automatically as `Scanned / OCR Needed`. If `GEMINI_API_KEY` is configured, **Gemini Vision** is used; otherwise you get a clear notice and can add questions manually in the review queue.
-4. Click **Review Queue** to inspect, edit inline (marks, chapter, topic, difficulty, competency, answer), approve/reject individually, or **Approve All Pending**.
-5. Click **Verify Paper** to publish non-private papers and their approved questions to the student **PYQ Library** (`/pyq-library`).
+## Project layout
 
-## Data Honesty & Copyright Policy
+- `backend/app/models` contains relational data models.
+- `backend/app/services` contains extraction, selection, validation, AI and trend processing.
+- `backend/app/api/routes` exposes the application endpoints.
+- `frontend/src/app` contains the student and administrator pages.
+- `frontend/src/components` contains shared interface components.
 
-- Never fabricate official syllabuses, blueprints, or previous-year papers.
-- Uploaded PDFs are stored locally under `backend/data/pyq_uploads/` (gitignored).
-- `private_upload` documents remain visible only to the uploader and administrators.
-- Only **approved** questions from **verified** non-private papers appear in the student PYQ Library.
+### Tamil Nadu source discovery
+
+The [Directorate of Government Examinations SSLC archive](https://dge.tn.gov.in/sslc.html) lists historical examination papers. The [2020 question-pattern document](https://dge.tn.gov.in/docs/hsesslc/2020/HSE_SSLC_Question_paper_pattern_2020.pdf) is historical reference material. Confirm the applicable academic year, syllabus and reuse terms before importing any material. These links do not certify a current blueprint.

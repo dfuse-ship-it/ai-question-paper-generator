@@ -259,7 +259,7 @@ export default function DashboardPage() {
           <p className="mt-2 text-2xl font-semibold text-slate-900">
             {summary?.generated_papers_count ?? 0}
           </p>
-          <p className="mt-1 text-xs text-slate-500">History starts in Phase 5</p>
+          <p className="mt-1 text-xs text-slate-500">Saved to your paper history</p>
         </div>
       </section>
 
@@ -430,9 +430,7 @@ export default function DashboardPage() {
               Question Paper Generation
             </h2>
             <p className="mt-2 text-sm leading-6 text-slate-600">
-              Full blueprint-driven generation requires verified syllabus data
-              (Phase 2), approved PYQs (Phase 3), and the selection engine
-              (Phase 4).
+              Generate a paper using a verified syllabus, blueprint and approved questions.
             </p>
           </div>
           <div className="mt-6 space-y-2.5">
@@ -440,7 +438,7 @@ export default function DashboardPage() {
               href="/generate"
               className="flex w-full items-center justify-center rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700"
             >
-              Inspect Syllabus &amp; Blueprint
+              Generate Question Paper
             </Link>
             <Link
               href="/pyq-library"
@@ -466,15 +464,18 @@ export default function DashboardPage() {
               View all
             </Link>
           </div>
-          <div className="mt-5 rounded-xl border border-dashed border-slate-300 bg-slate-50 px-5 py-8 text-center">
+          {summary?.recent_papers.length ? <div className="mt-5 space-y-2">
+            {summary.recent_papers.map(p => <Link key={p.id} href="/papers"
+              className="block rounded-lg bg-slate-50 p-3 text-indigo-700">{p.title} · #{p.id}</Link>)}
+          </div> : <div className="mt-5 rounded-xl border border-dashed border-slate-300 bg-slate-50 px-5 py-8 text-center">
             <DocumentIcon className="mx-auto h-7 w-7 text-slate-400" />
             <p className="mt-2 text-sm font-medium text-slate-700">
               No question papers generated yet
             </p>
             <p className="mt-1 text-xs text-slate-500">
-              Once Phases 2–5 are complete, your saved papers and answer keys will appear here.
+              Your saved papers and answer keys will appear here.
             </p>
-          </div>
+          </div>}
         </section>
 
         <section className="rounded-2xl border border-slate-200 bg-white p-6">

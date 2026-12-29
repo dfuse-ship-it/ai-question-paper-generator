@@ -16,6 +16,7 @@ from app.api.routes import (
     syllabuses,
 )
 from app.api.routes import papers
+from app.api.routes import templates
 from app.models.generated import GeneratedPaper
 from app.core.config import get_settings
 from app.db.seed import seed_initial_metadata
@@ -67,6 +68,7 @@ app.include_router(blueprints.router)
 # Phase 3 routers
 app.include_router(pyq.router)
 app.include_router(papers.router)
+app.include_router(templates.router)
 
 
 @app.post("/generate-paper", response_model=GeneratePaperResponse, tags=["Legacy Prototype"])

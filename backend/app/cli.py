@@ -47,10 +47,18 @@ def main() -> None:
     admin_parser.add_argument("--email", required=True, help="Email address.")
     admin_parser.add_argument("--password", required=True, help="Password (min 8 chars).")
 
+    subparsers.add_parser("seed-demo", help="Add an explicitly fictional practice curriculum.")
+
     args = parser.parse_args()
+    if args.command == "seed-demo":
+        from app.db.demo import seed_demo
+        init_db()
+        with SessionLocal() as db:
+            print("Demo created." if seed_demo(db) else "Demo already exists.")
     if args.command == "create-admin":
         create_admin(args.name, args.email, args.password)
 
 
 if __name__ == "__main__":
     main()
+

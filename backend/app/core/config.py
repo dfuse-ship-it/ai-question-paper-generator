@@ -75,9 +75,17 @@ class Settings:
         # AI provider (used by the existing /generate-paper endpoint and Phase 5 engine)
         self.gemini_api_key: str = os.getenv("GEMINI_API_KEY", "").strip()
         self.gemini_model: str = os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash"
+        self.embedding_model_path = os.getenv("EMBEDDING_MODEL_PATH", "").strip()
+        self.trend_weights = {
+            "frequency": float(os.getenv("TREND_WEIGHT_FREQUENCY", "0.4")),
+            "marks": float(os.getenv("TREND_WEIGHT_MARKS", "0.25")),
+            "recency": float(os.getenv("TREND_WEIGHT_RECENCY", "0.2")),
+            "formats": float(os.getenv("TREND_WEIGHT_FORMATS", "0.15")),
+        }
 
 
 @lru_cache
 def get_settings() -> Settings:
     """Create and cache a single Settings instance."""
     return Settings()
+

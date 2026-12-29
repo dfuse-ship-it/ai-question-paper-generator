@@ -36,6 +36,7 @@ const adminNavItems = [
   { href: "/admin/syllabuses", label: "Syllabuses & Chapters", icon: LibraryIcon },
   { href: "/admin/blueprints", label: "Exam Blueprints", icon: DocumentIcon },
   { href: "/admin/pyq", label: "PYQ Upload & Review", icon: SparklesIcon },
+  { href: "/admin/templates", label: "Practice Templates", icon: DocumentIcon },
 ];
 
 export function AppShell({ children }: { children: React.ReactNode }) {

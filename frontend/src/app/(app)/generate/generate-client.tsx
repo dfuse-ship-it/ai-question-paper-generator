@@ -16,8 +16,8 @@ import type {
 import {
   BookOpenIcon,
   DocumentIcon,
-  InfoIcon,
-  SparklesIcon,
+
+
 } from "@/components/Icons";
 
 export default function GenerateClient() {
@@ -455,4 +455,5 @@ export default function GenerateClient() {
     </div>
   );
 }
+
 

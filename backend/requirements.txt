@@ -21,3 +21,6 @@ pytest
 
 # Install when switching DATABASE_URL to PostgreSQL / Supabase:
 # psycopg[binary]
+
+psycopg[binary]
+httpx

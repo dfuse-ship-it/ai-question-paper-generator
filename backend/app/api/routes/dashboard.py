@@ -10,6 +10,7 @@ from app.db.session import get_db
 from app.models.blueprint import ExaminationBlueprint
 from app.models.curriculum import EducationBoard, SchoolClass, Subject
 from app.models.pyq import PreviousYearPaper
+from app.models.generated import GeneratedPaper
 from app.models.syllabus import Syllabus
 from app.models.user import User
 from app.schemas.curriculum import (
@@ -29,6 +30,10 @@ def get_dashboard_summary(
     db: Session = Depends(get_db),
 ) -> DashboardSummaryResponse:
     settings = get_settings()
+    recent = db.scalars(select(GeneratedPaper).where(GeneratedPaper.user_id == current_user.id)
+                        .order_by(GeneratedPaper.id.desc()).limit(5)).all()
+    generated_count = db.scalar(select(func.count(GeneratedPaper.id)).where(
+        GeneratedPaper.user_id == current_user.id)) or 0
 
     supported_boards_count = (
         db.scalar(
@@ -85,13 +90,13 @@ def get_dashboard_summary(
         notice = (
             "Dataset is currently empty. An administrator can upload and verify "
             "official syllabuses and examination blueprints from the Admin Panel. "
-            "Previous-year question paper upload arrives in Phase 3."
+            "Upload and review previous-year papers to enable historical selection."
         )
     elif pyq_papers_uploaded == 0:
         notice = (
             f"{verified_syllabuses_count} verified syllabus(es) and "
             f"{verified_blueprints_count} verified blueprint(s) loaded. "
-            "No previous-year question papers have been uploaded yet (Phase 3)."
+            "No verified previous-year question papers have been uploaded yet."
         )
     else:
         notice = (
@@ -110,11 +115,11 @@ def get_dashboard_summary(
             subject=SubjectResponse.model_validate(selected_subject) if selected_subject else None,
         ),
         pyq_papers_uploaded=int(pyq_papers_uploaded),
-        generated_papers_count=0,
+        generated_papers_count=generated_count,
         verified_syllabuses_count=verified_syllabuses_count,
         verified_blueprints_count=verified_blueprints_count,
-        recent_papers=[],
+        recent_papers=[{"id": p.id, "title": p.title} for p in recent],
         database_engine="sqlite" if settings.is_sqlite else "postgresql",
-        current_phase=3,
+        current_phase=6,
         data_status_notice=notice,
     )

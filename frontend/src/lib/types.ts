@@ -284,7 +284,7 @@ export interface DashboardSummary {
   generated_papers_count: number;
   verified_syllabuses_count: number;
   verified_blueprints_count: number;
-  recent_papers: unknown[];
+  recent_papers: { id: number; title: string }[];
   database_engine: string;
   current_phase: number;
   data_status_notice: string;

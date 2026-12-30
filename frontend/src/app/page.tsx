@@ -56,7 +56,7 @@ export default function HomePage() {
       <main className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
         <div className="max-w-3xl">
           <span className="inline-flex items-center rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-xs font-medium text-indigo-700">
-            Phase 1 Foundation &middot; Tamil Nadu State Board, CBSE &amp; ICSE
+            Tamil Nadu State Board, CBSE &amp; ICSE &middot; Verified Data Platform
           </span>
           <h1 className="mt-5 text-4xl font-semibold tracking-tight text-slate-900 sm:text-5xl">
             Structured, syllabus-first question papers for Indian school students.

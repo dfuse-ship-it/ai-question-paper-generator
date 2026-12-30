@@ -119,7 +119,7 @@ export default function PyqLibraryClient() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <span className="inline-flex items-center rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-xs font-medium text-indigo-700">
-            Phase 3 &middot; Verified PYQ Library
+            Verified PYQ Library
           </span>
           <h1 className="mt-2 text-2xl font-semibold tracking-tight text-slate-900">
             Previous-Year Question Paper Library

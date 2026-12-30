@@ -75,6 +75,12 @@ def test_paper_workflow(monkeypatch):
             pdf = client.get(f"/api/papers/{paper['id']}/pdf?mode=answers")
             with fitz.open(stream=pdf.content, filetype="pdf") as doc:
                 assert "Charge per unit time" in doc[0].get_text()
+            solutions_pdf = client.get(f"/api/papers/{paper['id']}/pdf?mode=solutions")
+            assert solutions_pdf.status_code == 200
+            breakdown_pdf = client.get(f"/api/papers/{paper['id']}/pdf?mode=breakdown")
+            assert breakdown_pdf.status_code == 200
+            with fitz.open(stream=breakdown_pdf.content, filetype="pdf") as doc:
+                assert "Chapter-wise breakdown" in doc[0].get_text()
             attempt = client.post(f"/api/papers/{paper['id']}/attempts", json={"awarded_marks": [2]})
             assert attempt.json() == {"score": 2, "total": 2}
             assert client.get("/api/papers/progress/summary").json()[0]["score"] == 2
@@ -95,6 +101,10 @@ def test_paper_workflow(monkeypatch):
             assert response.status_code == 200, response.text
             question = response.json()["content"]["sections"][0]["questions"][0]
             assert question["alternative"]["origin"] == "ai_generated"
+            delete_response = client.delete(f"/api/papers/{paper['id']}")
+            assert delete_response.status_code == 204
+            remaining = client.get("/api/papers").json()
+            assert all(item["id"] != paper["id"] for item in remaining)
     finally:
         app.dependency_overrides.clear()
         engine.dispose()

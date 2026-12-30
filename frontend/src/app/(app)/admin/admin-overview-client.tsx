@@ -35,7 +35,7 @@ export default function AdminOverviewClient() {
     <div className="mx-auto max-w-6xl space-y-6">
       <div>
         <span className="inline-flex items-center rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-xs font-medium text-indigo-700">
-          Administrator Panel &middot; Phase 2
+          Administrator Panel &middot; Curriculum, PYQ &amp; Blueprint Management
         </span>
         <h1 className="mt-2 text-2xl font-semibold tracking-tight text-slate-900">
           Curriculum &amp; Blueprint Management

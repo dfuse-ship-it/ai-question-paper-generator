@@ -11,6 +11,8 @@ export default function PapersPage() {
     {error && <p role="alert">{error}</p>}
     {!papers.length && <p>No saved papers yet.</p>}
     {papers.map(p => <div key={p.id}><button className="text-indigo-700" onClick={() => setSelected(p.id)}>{p.title} · #{p.id}</button>
-      {selected === p.id && <PaperView paper={p} />}</div>)}
+      {selected === p.id && <PaperView paper={p} onDeleted={(paperId) =>
+        setPapers(current => current.filter(item => item.id !== paperId))
+      } />}</div>)}
   </main>;
 }

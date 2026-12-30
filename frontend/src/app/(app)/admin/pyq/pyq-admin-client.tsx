@@ -302,7 +302,7 @@ export default function PyqAdminClient() {
     <div className="mx-auto max-w-6xl space-y-6">
       <div>
         <span className="inline-flex items-center rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-xs font-medium text-indigo-700">
-          Phase 3 &middot; PDF Extraction &amp; Human Review Queue
+          PDF Extraction &amp; Human Review Queue
         </span>
         <h1 className="mt-2 text-2xl font-semibold tracking-tight text-slate-900">
           PYQ Upload &amp; Question Review

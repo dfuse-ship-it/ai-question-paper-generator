@@ -496,7 +496,7 @@ export default function DashboardPage() {
               No historical analysis available yet
             </p>
             <p className="mt-1 text-xs text-slate-500">
-              We never show fabricated statistics. Upload and verify real papers in Phase 3 to unlock trend analysis.
+              We never show fabricated statistics. Upload and verify real papers to unlock trend analysis.
             </p>
           </div>
         </section>

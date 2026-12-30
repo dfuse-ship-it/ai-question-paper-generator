@@ -64,7 +64,7 @@ async function generateStream(body: unknown, onStage: (stage: string) => void): 
   return paper;
 }
 
-export function PaperView({ paper }: { paper: Paper }) {
+export function PaperView({ paper, onDeleted }: { paper: Paper; onDeleted?: (paperId: number) => void }) {
   const [error, setError] = useState("");
   const [marks, setMarks] = useState<Record<number, string>>({});
   const [message, setMessage] = useState("");
@@ -77,7 +77,21 @@ export function PaperView({ paper }: { paper: Paper }) {
       setMessage("Practice score saved: " + result.score + "/" + result.total);
     } catch (e) { setMessage(e instanceof Error ? e.message : "Could not save score."); }
   }
-  async function download(mode: "paper" | "answers" | "analysis") {
+  async function deletePaper() {
+    try {
+      const response = await fetch(base + "/api/papers/" + paper.id, {
+        method: "DELETE",
+        headers: { Authorization: "Bearer " + getStoredToken() },
+      });
+      if (!response.ok) throw new Error("Could not delete the saved paper.");
+      setMessage("Saved paper deleted.");
+      onDeleted?.(paper.id);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Could not delete the saved paper.");
+    }
+  }
+
+  async function download(mode: "paper" | "answers" | "solutions" | "analysis" | "breakdown") {
     const response = await fetch(base + "/api/papers/" + paper.id + "/pdf?mode=" + mode, {
       headers: { Authorization: "Bearer " + getStoredToken() },
     });
@@ -94,9 +108,11 @@ export function PaperView({ paper }: { paper: Paper }) {
     <p>{paper.content.total_marks} marks · {paper.content.duration_minutes} minutes</p>
     <p>{paper.content.instructions}</p>
     {paper.content.validation?.warnings.map(w => <p key={w} className="text-amber-700">{w}</p>)}
-    <div className="flex flex-wrap gap-2">{(["paper", "answers", "analysis"] as const).map(mode =>
+    <div className="flex flex-wrap gap-2">{(["paper", "answers", "solutions", "analysis", "breakdown"] as const).map(mode =>
       <button key={mode} className="rounded-lg bg-indigo-600 px-4 py-2 text-white"
         onClick={() => download(mode)}>Download {mode} PDF</button>)}</div>
+    <button className="rounded-lg border border-red-300 px-3 py-2 text-sm text-red-700"
+      onClick={deletePaper}>Delete saved paper</button>
     {error && <p role="alert">{error}</p>}
     {paper.content.sections.map(s => <div key={s.code} className="space-y-3">
       <h3 className="font-semibold">{s.code} · {s.title} — answer {s.answer_count}</h3>

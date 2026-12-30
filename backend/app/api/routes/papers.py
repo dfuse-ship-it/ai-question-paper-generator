@@ -236,26 +236,50 @@ def analytics(syllabus_id: int, db: Session = Depends(get_db), user=Depends(get_
     return calculate_trends(questions, papers)
 
 
+@router.delete("/{paper_id}", status_code=204)
+def delete_paper(paper_id: int, db: Session = Depends(get_db),
+                 user=Depends(get_current_user)):
+    paper = db.get(GeneratedPaper, paper_id)
+    if not paper or paper.user_id != user.id:
+        raise HTTPException(404, "Paper not found.")
+    db.query(PracticeAttempt).filter(PracticeAttempt.paper_id == paper_id).delete()
+    db.delete(paper)
+    db.commit()
+    return None
+
+
 @router.get("/{paper_id}/pdf")
-def pdf(paper_id: int, mode: Literal["paper", "answers", "analysis"] = "paper",
+def pdf(paper_id: int, mode: Literal["paper", "answers", "solutions", "analysis", "breakdown"] = "paper",
         db: Session = Depends(get_db), user=Depends(get_current_user)):
     paper = db.get(GeneratedPaper, paper_id)
     if not paper or paper.user_id != user.id:
         raise HTTPException(404, "Paper not found.")
     import fitz
-    lines = [paper.title + (" - Answer key" if mode == "answers" else " - Selection analysis" if mode == "analysis" else ""),
+    mode_titles = {
+        "answers": " - Answer key",
+        "solutions": " - Detailed solutions",
+        "analysis": " - Selection analysis",
+        "breakdown": " - Chapter-wise breakdown",
+    }
+    lines = [paper.title + mode_titles.get(mode, ""),
              f"Total marks: {paper.content['total_marks']} | Minutes: {paper.content['duration_minutes']}",
              paper.content.get("instructions") or ""]
     number = 0
+    chapter_breakdown = {}
     for section in paper.content["sections"]:
         lines.append(f"Section {section['code']}: {section['title']}")
         for question in section["questions"]:
             number += 1
             lines.append(f"{number}. {question['text']} [{question['marks']} marks]")
+            chapter_breakdown.setdefault(question["chapter"], {"questions": 0, "marks": 0})
+            chapter_breakdown[question["chapter"]]["questions"] += 1
+            chapter_breakdown[question["chapter"]]["marks"] += question["marks"]
             if mode == "paper":
                 lines.extend(str(o) for o in (question.get("options") or []))
-            elif mode == "answers":
+            elif mode in {"answers", "solutions"}:
                 lines.append(question.get("answer") or "Answer unavailable.")
+                if mode == "solutions":
+                    lines.append("Working/solution: " + (question.get("answer") or "Teacher review required."))
             else:
                 lines.append(question.get("explanation") or "")
             if question.get("alternative"):
@@ -264,10 +288,16 @@ def pdf(paper_id: int, mode: Literal["paper", "answers", "analysis"] = "paper",
                 lines.append(alternative["text"])
                 if mode == "paper":
                     lines.extend(str(o) for o in (alternative.get("options") or []))
-                elif mode == "answers":
+                elif mode in {"answers", "solutions"}:
                     lines.append(alternative.get("answer") or "Answer unavailable.")
+                    if mode == "solutions":
+                        lines.append("Working/solution: " + (alternative.get("answer") or "Teacher review required."))
                 else:
                     lines.append(alternative.get("explanation") or "")
+    if mode == "breakdown":
+        lines.append("Chapter-wise breakdown")
+        for chapter, totals in chapter_breakdown.items():
+            lines.append(f"{chapter}: {totals['questions']} question(s), {totals['marks']} marks")
     from html import escape
     from io import BytesIO
     buffer = BytesIO()

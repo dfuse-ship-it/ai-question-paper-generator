@@ -172,7 +172,7 @@ export default function GenerateClient() {
     <div className="mx-auto max-w-5xl space-y-6">
       <div>
         <span className="inline-flex items-center rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-xs font-medium text-indigo-700">
-          Phase 2 Active &middot; Syllabus &amp; Blueprint Loader
+          Intelligent Paper Generation &middot; Verified Curriculum Engine
         </span>
         <h1 className="mt-2 text-2xl font-semibold tracking-tight text-slate-900">
           Generate Question Paper

@@ -1,4 +1,4 @@
-"""FastAPI entry point for the AI Question Paper Generation Platform (Phase 3)."""
+"""FastAPI entry point for the AI Question Paper Generation Platform."""
 
 from contextlib import asynccontextmanager
 
@@ -40,8 +40,8 @@ app = FastAPI(
     title=settings.app_name,
     version="0.3.0",
     description=(
-        "Phase 3: PDF PYQ uploads, PyMuPDF extraction & scanned-PDF detection, "
-        "AI/heuristic question classification, and administrator review/approval queue."
+        "Verified curriculum management, PDF PYQ analysis, structured question "
+        "selection, AI-assisted practice drafts, paper assembly, validation, and PDF export."
     ),
     lifespan=lifespan,
 )
@@ -73,6 +73,6 @@ app.include_router(templates.router)
 
 @app.post("/generate-paper", response_model=GeneratePaperResponse, tags=["Legacy Prototype"])
 def generate_paper(payload: GeneratePaperRequest) -> GeneratePaperResponse:
-    """Preserved early prototype endpoint (full engine arrives in Phase 5)."""
+    """Preserved early prototype endpoint; use /api/papers for the full syllabus-aware engine."""
     return generate_legacy_paper(payload)
 

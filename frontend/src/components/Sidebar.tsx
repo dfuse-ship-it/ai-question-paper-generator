@@ -205,7 +205,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </button>
             <div>
               <p className="text-xs font-medium text-slate-500">
-                Phase 3 PYQ Extraction &amp; Review &middot; Workspace
+                Curriculum &amp; Question Generation Workspace
               </p>
             </div>
           </div>

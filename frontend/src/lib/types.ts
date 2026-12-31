@@ -219,6 +219,8 @@ export interface ExtractedQuestion {
   ai_confidence: number | null;
   classification_source: "ai_gemini" | "heuristic" | "human_edited" | string;
   verification_status: QuestionVerificationStatus;
+  is_out_of_syllabus?: boolean;
+  syllabus_match_note?: string | null;
   review_notes: string | null;
   reviewed_at: string | null;
   created_at: string;

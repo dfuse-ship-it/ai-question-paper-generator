@@ -41,6 +41,8 @@ class ExtractedQuestionResponse(BaseModel):
     ai_confidence: float | None = None
     classification_source: str
     verification_status: str
+    is_out_of_syllabus: bool = False
+    syllabus_match_note: str | None = None
     review_notes: str | None = None
     reviewed_at: datetime | None = None
     created_at: datetime

@@ -580,6 +580,67 @@ export default function SyllabusesAdminClient() {
             </button>
           </form>
 
+          <div className="rounded-xl border border-indigo-200 bg-indigo-50/40 p-4 space-y-3">
+            <div>
+              <h3 className="text-sm font-semibold text-slate-900">
+                Sync &amp; Reconcile PYQs with Newest Syllabus / Textbook
+              </h3>
+              <p className="text-xs text-slate-600">
+                Compare existing PYQ questions against this syllabus (and an
+                optional newest textbook PDF) to re-map chapters and flag or
+                remove out-of-syllabus questions.
+              </p>
+            </div>
+            <form
+              onSubmit={async (e) => {
+                e.preventDefault();
+                setError(null);
+                setMessage(null);
+                const form = e.currentTarget;
+                const fileInput = form.elements.namedItem("textbook_pdf") as HTMLInputElement;
+                const removeInput = form.elements.namedItem("remove_oos") as HTMLInputElement;
+                const fd = new FormData();
+                fd.append("remove_out_of_syllabus", String(removeInput?.checked ?? false));
+                if (fileInput?.files?.[0]) {
+                  fd.append("textbook_pdf", fileInput.files[0]);
+                }
+                try {
+                  const res = await api.admin.reconcileSyllabusQuestions(
+                    selectedDetail.id,
+                    fd
+                  );
+                  setMessage(
+                    `Reconciled ${res.total_checked} question(s): ${res.in_syllabus_count} in syllabus, ${res.out_of_syllabus_count} out of syllabus${res.removed_count ? `, ${res.removed_count} removed` : ""}.`
+                  );
+                } catch (err) {
+                  setError(
+                    err instanceof ApiError
+                      ? err.message
+                      : "Could not reconcile questions with syllabus."
+                  );
+                }
+              }}
+              className="flex flex-wrap items-center gap-3"
+            >
+              <input
+                name="textbook_pdf"
+                type="file"
+                accept=".pdf"
+                className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+              />
+              <label className="flex items-center gap-1.5 text-xs text-slate-700">
+                <input type="checkbox" name="remove_oos" className="rounded" />
+                Remove out-of-syllabus questions
+              </label>
+              <button
+                type="submit"
+                className="rounded-lg bg-indigo-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700"
+              >
+                Reconcile PYQs
+              </button>
+            </form>
+          </div>
+
           <div className="space-y-3">
             {selectedDetail.chapters.map((ch) => (
               <div

@@ -155,6 +155,10 @@ class ExtractedQuestion(Base):
     verification_status: Mapped[str] = mapped_column(
         String(25), nullable=False, default="pending_review", index=True
     )
+    is_out_of_syllabus: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, default=False, index=True
+    )
+    syllabus_match_note: Mapped[str | None] = mapped_column(String(255), nullable=True)
     review_notes: Mapped[str | None] = mapped_column(Text, nullable=True)
     reviewed_by_id: Mapped[int | None] = mapped_column(
         ForeignKey("users.id", ondelete="SET NULL"), nullable=True

@@ -2,7 +2,7 @@
 
 from datetime import datetime, timezone
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, UploadFile, status
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
 
@@ -23,6 +23,7 @@ from app.schemas.syllabus import (
     VerifyStatusRequest,
 )
 from app.services.curriculum_sync import ensure_hierarchy_valid, sync_subject_readiness
+from app.services.syllabus_sync import reconcile_questions_with_syllabus
 
 router = APIRouter(tags=["Syllabuses & Chapters"])
 
@@ -472,3 +473,22 @@ def admin_delete_concept(
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Concept not found.")
     db.delete(concept)
     db.commit()
+
+
+@router.post("/api/admin/syllabuses/{syllabus_id}/reconcile-questions")
+async def admin_reconcile_syllabus_questions(
+    syllabus_id: int,
+    remove_out_of_syllabus: bool = Form(False),
+    textbook_pdf: UploadFile | None = File(None),
+    _admin: User = Depends(require_admin),
+    db: Session = Depends(get_db),
+) -> dict:
+    """Re-classify existing PYQs against the newest syllabus & optional textbook PDF."""
+    syllabus = _load_syllabus(db, syllabus_id)
+    textbook_bytes = await textbook_pdf.read() if textbook_pdf is not None else None
+    return reconcile_questions_with_syllabus(
+        db=db,
+        syllabus=syllabus,
+        textbook_bytes=textbook_bytes,
+        remove_out_of_syllabus=remove_out_of_syllabus,
+    )

@@ -48,9 +48,24 @@ SessionLocal = sessionmaker(
 def init_db() -> None:
     """Create database tables if they do not already exist."""
     # Import all models so SQLAlchemy registers them on Base.metadata before create_all.
+    from sqlalchemy import inspect, text
     from app.models import blueprint, curriculum, pyq, syllabus, user  # noqa: F401
 
     Base.metadata.create_all(bind=engine)
+
+    # Lightweight column migration for existing local databases
+    insp = inspect(engine)
+    if "extracted_questions" in insp.get_table_names():
+        cols = {c["name"] for c in insp.get_columns("extracted_questions")}
+        with engine.begin() as conn:
+            if "is_out_of_syllabus" not in cols:
+                conn.execute(
+                    text("ALTER TABLE extracted_questions ADD COLUMN is_out_of_syllabus BOOLEAN NOT NULL DEFAULT 0")
+                )
+            if "syllabus_match_note" not in cols:
+                conn.execute(
+                    text("ALTER TABLE extracted_questions ADD COLUMN syllabus_match_note VARCHAR(255)")
+                )
 
 
 def get_db() -> Generator[Session, None, None]:

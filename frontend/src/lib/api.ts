@@ -367,6 +367,21 @@ export const api = {
     deleteChapter: (chapterId: number) =>
       request<void>(`/api/admin/chapters/${chapterId}`, { method: "DELETE" }),
 
+    reconcileSyllabusQuestions: (syllabusId: number, formData: FormData) =>
+      request<{
+        syllabus_id: number;
+        total_checked: number;
+        in_syllabus_count: number;
+        out_of_syllabus_count: number;
+        updated_count: number;
+        removed_count: number;
+        used_textbook: boolean;
+        used_ai: boolean;
+      }>(`/api/admin/syllabuses/${syllabusId}/reconcile-questions`, {
+        method: "POST",
+        body: formData,
+      }),
+
     addConcept: (
       chapterId: number,
       payload: {

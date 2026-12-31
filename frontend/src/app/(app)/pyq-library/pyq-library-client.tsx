@@ -443,7 +443,17 @@ export default function PyqLibraryClient() {
                     <span className="rounded-full bg-white px-2 py-0.5 text-slate-600">
                       {q.difficulty} &middot; {q.competency}
                     </span>
+                    {q.is_out_of_syllabus && (
+                      <span className="rounded-full bg-red-100 px-2 py-0.5 font-medium text-red-700">
+                        Out of Syllabus
+                      </span>
+                    )}
                   </div>
+                  {q.syllabus_match_note && (
+                    <p className="mt-1 text-[11px] text-slate-500">
+                      {q.syllabus_match_note}
+                    </p>
+                  )}
                   <p className="mt-2 text-sm text-slate-800">{q.question_text}</p>
                   {q.options_json && q.options_json.length > 0 && (
                     <ul className="mt-2 grid gap-1 pl-4 text-xs text-slate-600 sm:grid-cols-2">

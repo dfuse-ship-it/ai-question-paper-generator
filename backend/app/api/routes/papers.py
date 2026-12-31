@@ -71,6 +71,7 @@ def build_paper(payload, db, user, progress=lambda stage: None):
         ExtractedQuestion.subject_id == syllabus.subject_id,
         ExtractedQuestion.chapter_id.in_(selected),
         ExtractedQuestion.verification_status == "approved",
+        ExtractedQuestion.is_out_of_syllabus.is_(False),
         PreviousYearPaper.verification_status == "verified",
         PreviousYearPaper.license_type != "private_upload",
         PreviousYearPaper.document_kind == "question_paper",
@@ -232,6 +233,7 @@ def analytics(syllabus_id: int, db: Session = Depends(get_db), user=Depends(get_
         ExtractedQuestion.paper_id.in_([p.id for p in papers]),
         ExtractedQuestion.chapter_id.in_(chapters),
         ExtractedQuestion.verification_status == "approved",
+        ExtractedQuestion.is_out_of_syllabus.is_(False),
     )).all()
     return calculate_trends(questions, papers)
 

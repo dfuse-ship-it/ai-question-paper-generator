@@ -268,10 +268,10 @@ export default function SyllabusesAdminClient() {
     <div className="mx-auto max-w-6xl space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
-            Syllabuses &amp; Chapters
+          <h1 className="text-[22px] font-semibold tracking-tight text-text-primary">
+            Syllabuses &amp; chapters
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-[13px] text-text-secondary">
             Create or import official syllabuses as drafts, add chapters and
             topics, and verify them before students can use them.
           </p>
@@ -280,12 +280,12 @@ export default function SyllabusesAdminClient() {
           <button
             type="button"
             onClick={handleDownloadBlankTemplate}
-            className="rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+            className="inline-flex h-8 items-center rounded-md border border-border-subtle bg-transparent px-3 text-[12px] font-medium text-text-secondary hover:border-border-strong hover:bg-surface-hover hover:text-text-primary"
           >
-            Download Blank JSON Template
+            Download blank JSON template
           </button>
-          <label className="cursor-pointer rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-indigo-700">
-            Import Syllabus JSON
+          <label className="inline-flex h-8 cursor-pointer items-center rounded-md bg-accent px-3 text-[12px] font-medium text-white hover:bg-accent-hover active:scale-[0.99]">
+            Import syllabus JSON
             <input
               type="file"
               accept=".json,application/json"
@@ -297,12 +297,12 @@ export default function SyllabusesAdminClient() {
       </div>
 
       {message && (
-        <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">
+        <div className="rounded-lg border border-success/25 bg-success-soft px-3.5 py-2.5 text-[13px] text-success">
           {message}
         </div>
       )}
       {error && (
-        <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div className="rounded-lg border border-danger/25 bg-danger-soft px-3.5 py-2.5 text-[13px] text-danger">
           {error}
         </div>
       )}
@@ -310,12 +310,12 @@ export default function SyllabusesAdminClient() {
       {/* Create Syllabus Form */}
       <form
         onSubmit={handleCreateSyllabus}
-        className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6"
+        className="space-y-4 rounded-xl border border-border-subtle bg-surface p-5"
       >
-        <h2 className="text-base font-semibold text-slate-900">
-          Create Draft Syllabus Manually
+        <h2 className="text-[14px] font-medium text-text-primary">
+          Create draft syllabus manually
         </h2>
-        <div className="grid gap-4 sm:grid-cols-3">
+        <div className="grid gap-3 sm:grid-cols-3">
           <select
             required
             value={boardId}
@@ -332,7 +332,7 @@ export default function SyllabusesAdminClient() {
                 : undefined;
               setSubjectId(firstSub?.id ?? "");
             }}
-            className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+            className="h-9 rounded-md border border-border-subtle bg-bg-secondary px-3 text-[13px] text-text-primary focus:border-accent focus:outline-none"
           >
             {boards.map((b) => (
               <option key={b.id} value={b.id}>
@@ -353,7 +353,7 @@ export default function SyllabusesAdminClient() {
               );
               setSubjectId(firstSub?.id ?? "");
             }}
-            className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+            className="h-9 rounded-md border border-border-subtle bg-bg-secondary px-3 text-[13px] text-text-primary focus:border-accent focus:outline-none"
           >
             {filteredClasses.map((c) => (
               <option key={c.id} value={c.id}>
@@ -366,7 +366,7 @@ export default function SyllabusesAdminClient() {
             required
             value={subjectId}
             onChange={(e) => setSubjectId(Number(e.target.value))}
-            className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+            className="h-9 rounded-md border border-border-subtle bg-bg-secondary px-3 text-[13px] text-text-primary focus:border-accent focus:outline-none"
           >
             {filteredSubjects.map((s) => (
               <option key={s.id} value={s.id}>
@@ -376,120 +376,120 @@ export default function SyllabusesAdminClient() {
           </select>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-4">
+        <div className="grid gap-3 sm:grid-cols-4">
           <input
             required
             placeholder="Syllabus title"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            className="rounded-xl border border-slate-300 px-3 py-2 text-sm sm:col-span-2"
+            className="h-9 rounded-md border border-border-subtle bg-bg-secondary px-3 text-[13px] text-text-primary placeholder:text-text-muted focus:border-accent focus:outline-none sm:col-span-2"
           />
           <input
             required
             placeholder="Academic year (2025-2026)"
             value={academicYear}
             onChange={(e) => setAcademicYear(e.target.value)}
-            className="rounded-xl border border-slate-300 px-3 py-2 text-sm"
+            className="h-9 rounded-md border border-border-subtle bg-bg-secondary px-3 text-[13px] text-text-primary placeholder:text-text-muted focus:border-accent focus:outline-none"
           />
           <input
             required
             placeholder="Version (1.0)"
             value={version}
             onChange={(e) => setVersion(e.target.value)}
-            className="rounded-xl border border-slate-300 px-3 py-2 text-sm"
+            className="h-9 rounded-md border border-border-subtle bg-bg-secondary px-3 text-[13px] text-text-primary placeholder:text-text-muted focus:border-accent focus:outline-none"
           />
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-3">
+        <div className="grid gap-3 sm:grid-cols-3">
           <input
             required
             placeholder="Official source name (e.g., SCERT TN)"
             value={sourceName}
             onChange={(e) => setSourceName(e.target.value)}
-            className="rounded-xl border border-slate-300 px-3 py-2 text-sm"
+            className="h-9 rounded-md border border-border-subtle bg-bg-secondary px-3 text-[13px] text-text-primary placeholder:text-text-muted focus:border-accent focus:outline-none"
           />
           <input
             placeholder="Source URL (optional)"
             value={sourceUrl}
             onChange={(e) => setSourceUrl(e.target.value)}
-            className="rounded-xl border border-slate-300 px-3 py-2 text-sm"
+            className="h-9 rounded-md border border-border-subtle bg-bg-secondary px-3 text-[13px] text-text-primary placeholder:text-text-muted focus:border-accent focus:outline-none"
           />
           <select
             value={licenseType}
             onChange={(e) => setLicenseType(e.target.value as LicenseType)}
-            className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+            className="h-9 rounded-md border border-border-subtle bg-bg-secondary px-3 text-[13px] text-text-primary focus:border-accent focus:outline-none"
           >
-            <option value="official_public">Official Public Resource</option>
-            <option value="open_license">Openly Licensed</option>
-            <option value="licensed">Licensed Resource</option>
-            <option value="private_upload">Private Upload</option>
+            <option value="official_public">Official public resource</option>
+            <option value="open_license">Openly licensed</option>
+            <option value="licensed">Licensed resource</option>
+            <option value="private_upload">Private upload</option>
           </select>
         </div>
 
         <button
           type="submit"
-          className="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+          className="inline-flex h-8 items-center rounded-md bg-accent px-3.5 text-[13px] font-medium text-white hover:bg-accent-hover active:scale-[0.99]"
         >
-          Create Draft Syllabus
+          Create draft syllabus
         </button>
       </form>
 
       {/* Existing Syllabuses Table */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-6">
-        <h2 className="text-base font-semibold text-slate-900">
-          Uploaded Syllabuses ({syllabuses.length})
+      <section className="rounded-xl border border-border-subtle bg-surface p-5">
+        <h2 className="text-[14px] font-medium text-text-primary">
+          Uploaded syllabuses ({syllabuses.length})
         </h2>
         {syllabuses.length === 0 ? (
-          <p className="mt-4 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-6 text-center text-sm text-slate-600">
+          <p className="mt-4 rounded-lg border border-dashed border-border-subtle bg-bg-secondary p-6 text-center text-[13px] text-text-secondary">
             No syllabuses uploaded yet. Create one above or import a JSON file.
           </p>
         ) : (
-          <div className="mt-4 overflow-x-auto">
-            <table className="w-full text-left text-sm">
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full text-left text-[13px]">
               <thead>
-                <tr className="border-b border-slate-200 text-xs uppercase text-slate-500">
-                  <th className="py-2 pr-4">Title</th>
-                  <th className="py-2 pr-4">Board / Subject</th>
-                  <th className="py-2 pr-4">Chapters</th>
-                  <th className="py-2 pr-4">Status</th>
-                  <th className="py-2 text-right">Actions</th>
+                <tr className="border-b border-border-subtle text-[12px] font-medium text-text-muted">
+                  <th className="py-2 pr-4 font-medium">Title</th>
+                  <th className="py-2 pr-4 font-medium">Board / subject</th>
+                  <th className="py-2 pr-4 font-medium">Chapters</th>
+                  <th className="py-2 pr-4 font-medium">Status</th>
+                  <th className="py-2 text-right font-medium">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-border-subtle">
                 {syllabuses.map((s) => (
-                  <tr key={s.id}>
-                    <td className="py-3 pr-4">
-                      <p className="font-medium text-slate-900">{s.title}</p>
-                      <p className="text-xs text-slate-500">
+                  <tr key={s.id} className="hover:bg-surface-hover">
+                    <td className="py-2.5 pr-4">
+                      <p className="font-medium text-text-primary">{s.title}</p>
+                      <p className="text-[12px] text-text-muted">
                         {s.academic_year} &middot; v{s.version} &middot; Source:{" "}
                         {s.source_name}
                       </p>
                     </td>
-                    <td className="py-3 pr-4 text-xs text-slate-600">
+                    <td className="py-2.5 pr-4 text-[12px] text-text-secondary">
                       {s.board_name} &middot; {s.class_name} &middot;{" "}
                       {s.subject_name}
                     </td>
-                    <td className="py-3 pr-4 text-xs text-slate-700">
+                    <td className="py-2.5 pr-4 text-[12px] text-text-secondary">
                       {s.active_chapter_count}/{s.chapter_count} active
                     </td>
-                    <td className="py-3 pr-4">
+                    <td className="py-2.5 pr-4">
                       <span
-                        className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                        className={`inline-flex rounded-md px-2 py-0.5 text-[11px] font-medium ${
                           s.verification_status === "verified"
-                            ? "bg-emerald-50 text-emerald-700"
+                            ? "bg-success-soft text-success"
                             : s.verification_status === "rejected"
-                            ? "bg-red-50 text-red-700"
-                            : "bg-amber-50 text-amber-700"
+                            ? "bg-danger-soft text-danger"
+                            : "bg-warning-soft text-warning"
                         }`}
                       >
                         {s.verification_status}
                       </span>
                     </td>
-                    <td className="space-x-2 py-3 text-right text-xs whitespace-nowrap">
+                    <td className="space-x-2.5 py-2.5 text-right text-[12px] whitespace-nowrap">
                       <button
                         type="button"
                         onClick={() => openDetail(s.id)}
-                        className="font-medium text-indigo-600 hover:underline"
+                        className="font-medium text-accent hover:underline"
                       >
                         Chapters
                       </button>
@@ -497,7 +497,7 @@ export default function SyllabusesAdminClient() {
                         <button
                           type="button"
                           onClick={() => handleVerify(s.id, "verified")}
-                          className="font-medium text-emerald-700 hover:underline"
+                          className="font-medium text-success hover:underline"
                         >
                           Verify
                         </button>
@@ -506,7 +506,7 @@ export default function SyllabusesAdminClient() {
                         <button
                           type="button"
                           onClick={() => handleVerify(s.id, "draft")}
-                          className="font-medium text-amber-700 hover:underline"
+                          className="font-medium text-warning hover:underline"
                         >
                           Unverify
                         </button>
@@ -519,7 +519,7 @@ export default function SyllabusesAdminClient() {
                             setSelectedDetail(null);
                           await reloadSyllabuses();
                         }}
-                        className="font-medium text-red-600 hover:underline"
+                        className="font-medium text-danger hover:underline"
                       >
                         Delete
                       </button>
@@ -534,13 +534,13 @@ export default function SyllabusesAdminClient() {
 
       {/* Chapter & Concept Editor */}
       {selectedDetail && (
-        <section className="space-y-4 rounded-2xl border border-indigo-200 bg-white p-6">
+        <section className="space-y-4 rounded-xl border border-border-strong bg-surface p-5">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <h2 className="text-base font-semibold text-slate-900">
-                Manage Chapters: {selectedDetail.title}
+              <h2 className="text-[14px] font-medium text-text-primary">
+                Manage chapters: {selectedDetail.title}
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-[12px] text-text-muted">
                 {selectedDetail.board_name} &middot;{" "}
                 {selectedDetail.class_name} &middot;{" "}
                 {selectedDetail.subject_name}
@@ -549,7 +549,7 @@ export default function SyllabusesAdminClient() {
             <button
               type="button"
               onClick={() => setSelectedDetail(null)}
-              className="text-xs font-medium text-slate-500 hover:text-slate-800"
+              className="text-[12px] font-medium text-text-muted hover:text-text-primary"
             >
               Close
             </button>
@@ -563,29 +563,29 @@ export default function SyllabusesAdminClient() {
               value={chNumber}
               onChange={(e) => setChNumber(Number(e.target.value))}
               placeholder="Ch #"
-              className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="h-9 rounded-md border border-border-subtle bg-bg-secondary px-3 text-[13px] text-text-primary placeholder:text-text-muted focus:border-accent focus:outline-none"
             />
             <input
               required
               value={chName}
               onChange={(e) => setChName(e.target.value)}
-              placeholder="Chapter / Unit name"
-              className="rounded-lg border border-slate-300 px-3 py-2 text-sm sm:col-span-2"
+              placeholder="Chapter / unit name"
+              className="h-9 rounded-md border border-border-subtle bg-bg-secondary px-3 text-[13px] text-text-primary placeholder:text-text-muted focus:border-accent focus:outline-none sm:col-span-2"
             />
             <button
               type="submit"
-              className="rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+              className="inline-flex h-9 items-center justify-center rounded-md bg-accent px-3 text-[13px] font-medium text-white hover:bg-accent-hover active:scale-[0.99]"
             >
-              Add Chapter
+              Add chapter
             </button>
           </form>
 
-          <div className="rounded-xl border border-indigo-200 bg-indigo-50/40 p-4 space-y-3">
+          <div className="space-y-3 rounded-lg border border-accent/25 bg-accent-soft p-4">
             <div>
-              <h3 className="text-sm font-semibold text-slate-900">
-                Sync &amp; Reconcile PYQs with Newest Syllabus / Textbook
+              <h3 className="text-[13px] font-medium text-text-primary">
+                Sync &amp; reconcile PYQs with newest syllabus / textbook
               </h3>
-              <p className="text-xs text-slate-600">
+              <p className="text-[12px] text-text-secondary">
                 Compare existing PYQ questions against this syllabus (and an
                 optional newest textbook PDF) to re-map chapters and flag or
                 remove out-of-syllabus questions.
@@ -626,47 +626,47 @@ export default function SyllabusesAdminClient() {
                 name="textbook_pdf"
                 type="file"
                 accept=".pdf"
-                className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                className="rounded-md border border-border-subtle bg-surface px-2.5 py-1.5 text-[12px] text-text-secondary file:mr-2.5 file:rounded file:border-0 file:bg-surface-elevated file:px-2 file:py-1 file:text-[11px] file:font-medium file:text-text-primary"
               />
-              <label className="flex items-center gap-1.5 text-xs text-slate-700">
-                <input type="checkbox" name="remove_oos" className="rounded" />
+              <label className="flex items-center gap-1.5 text-[12px] text-text-secondary">
+                <input type="checkbox" name="remove_oos" className="rounded accent-accent" />
                 Remove out-of-syllabus questions
               </label>
               <button
                 type="submit"
-                className="rounded-lg bg-indigo-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700"
+                className="inline-flex h-8 items-center rounded-md bg-accent px-3 text-[12px] font-medium text-white hover:bg-accent-hover active:scale-[0.99]"
               >
                 Reconcile PYQs
               </button>
             </form>
           </div>
 
-          <div className="space-y-3">
+          <div className="space-y-2.5">
             {selectedDetail.chapters.map((ch) => (
               <div
                 key={ch.id}
-                className={`rounded-xl border p-4 ${
+                className={`rounded-lg border p-3.5 ${
                   ch.is_deleted_from_syllabus
-                    ? "border-red-200 bg-red-50/40"
-                    : "border-slate-200 bg-slate-50"
+                    ? "border-danger/25 bg-danger-soft"
+                    : "border-border-subtle bg-bg-secondary"
                 }`}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <p className="text-sm font-semibold text-slate-900">
+                    <p className="text-[13px] font-medium text-text-primary">
                       Chapter {ch.chapter_number}: {ch.name}
                       {ch.is_deleted_from_syllabus && (
-                        <span className="ml-2 rounded-full bg-red-100 px-2 py-0.5 text-[10px] font-semibold text-red-700">
-                          EXCLUDED / DELETED
+                        <span className="ml-2 inline-flex rounded-md bg-danger-soft px-2 py-0.5 text-[10px] font-medium text-danger">
+                          Excluded / deleted
                         </span>
                       )}
                     </p>
                   </div>
-                  <div className="flex items-center gap-3 text-xs">
+                  <div className="flex items-center gap-3 text-[12px]">
                     <button
                       type="button"
                       onClick={() => setConceptChapterId(ch.id)}
-                      className="font-medium text-indigo-600 hover:underline"
+                      className="font-medium text-accent hover:underline"
                     >
                       + Topic
                     </button>
@@ -679,9 +679,9 @@ export default function SyllabusesAdminClient() {
                         await reloadSyllabuses();
                         await openDetail(selectedDetail.id);
                       }}
-                      className="font-medium text-amber-700 hover:underline"
+                      className="font-medium text-warning hover:underline"
                     >
-                      {ch.is_deleted_from_syllabus ? "Restore" : "Mark Deleted"}
+                      {ch.is_deleted_from_syllabus ? "Restore" : "Mark deleted"}
                     </button>
                     <button
                       type="button"
@@ -690,7 +690,7 @@ export default function SyllabusesAdminClient() {
                         await reloadSyllabuses();
                         await openDetail(selectedDetail.id);
                       }}
-                      className="font-medium text-red-600 hover:underline"
+                      className="font-medium text-danger hover:underline"
                     >
                       Remove
                     </button>
@@ -698,7 +698,7 @@ export default function SyllabusesAdminClient() {
                 </div>
 
                 {ch.concepts.length > 0 && (
-                  <ul className="mt-2 space-y-1 pl-4 text-xs text-slate-700">
+                  <ul className="mt-2 space-y-1 pl-4 text-[12px] text-text-secondary">
                     {ch.concepts.map((concept) => (
                       <li
                         key={concept.id}
@@ -714,9 +714,9 @@ export default function SyllabusesAdminClient() {
                             await api.admin.deleteConcept(concept.id);
                             await openDetail(selectedDetail.id);
                           }}
-                          className="text-red-500 hover:underline"
+                          className="text-danger hover:underline"
                         >
-                          x
+                          Remove
                         </button>
                       </li>
                     ))}
@@ -733,24 +733,24 @@ export default function SyllabusesAdminClient() {
                       value={conceptTopic}
                       onChange={(e) => setConceptTopic(e.target.value)}
                       placeholder="Topic name"
-                      className="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs"
+                      className="h-8 flex-1 rounded-md border border-border-subtle bg-surface px-2.5 text-[12px] text-text-primary placeholder:text-text-muted focus:border-accent focus:outline-none"
                     />
                     <input
                       value={conceptSubTopic}
                       onChange={(e) => setConceptSubTopic(e.target.value)}
                       placeholder="Sub-topic (optional)"
-                      className="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs"
+                      className="h-8 flex-1 rounded-md border border-border-subtle bg-surface px-2.5 text-[12px] text-text-primary placeholder:text-text-muted focus:border-accent focus:outline-none"
                     />
                     <button
                       type="submit"
-                      className="rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white"
+                      className="inline-flex h-8 items-center rounded-md bg-accent px-3 text-[12px] font-medium text-white hover:bg-accent-hover"
                     >
                       Save
                     </button>
                     <button
                       type="button"
                       onClick={() => setConceptChapterId(null)}
-                      className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs text-slate-600"
+                      className="inline-flex h-8 items-center rounded-md border border-border-subtle bg-transparent px-3 text-[12px] text-text-secondary hover:bg-surface-hover hover:text-text-primary"
                     >
                       Cancel
                     </button>

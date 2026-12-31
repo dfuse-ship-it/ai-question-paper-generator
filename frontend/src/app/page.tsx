@@ -3,16 +3,21 @@
 import { useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { ArrowRight } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
+import { useTheme } from "@/context/ThemeContext";
 import {
   BookOpenIcon,
   ChartIcon,
+  MoonIcon,
   ShieldCheckIcon,
   SparklesIcon,
+  SunIcon,
 } from "@/components/Icons";
 
 export default function HomePage() {
   const { user, loading } = useAuth();
+  const { theme, toggleTheme } = useTheme();
   const router = useRouter();
 
   useEffect(() => {
@@ -22,108 +27,114 @@ export default function HomePage() {
   }, [loading, user, router]);
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
-      <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
+    <div className="min-h-screen bg-bg-primary text-text-primary">
+      <header className="border-b border-border-subtle bg-bg-primary/90 backdrop-blur-sm">
+        <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4 sm:px-6">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-white">
-              <BookOpenIcon className="h-5 w-5" />
+            <div className="flex h-7 w-7 items-center justify-center rounded-md bg-accent text-white">
+              <BookOpenIcon className="h-4 w-4" />
             </div>
-            <div>
-              <p className="text-sm font-semibold text-slate-900">PaperForge</p>
-              <p className="text-[11px] font-medium text-slate-500">
-                Indian School Exam Prep
-              </p>
-            </div>
+            <span className="text-[14px] font-semibold tracking-tight">
+              PaperForge
+            </span>
           </div>
-          <div className="flex items-center gap-3">
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label="Toggle color theme"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-border-subtle bg-surface text-text-secondary hover:border-border-strong hover:text-text-primary"
+            >
+              {theme === "dark" ? (
+                <SunIcon className="h-4 w-4" />
+              ) : (
+                <MoonIcon className="h-4 w-4" />
+              )}
+            </button>
             <Link
               href="/login"
-              className="rounded-lg px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100"
+              className="inline-flex h-8 items-center rounded-md px-3 text-[13px] font-medium text-text-secondary hover:bg-surface-hover hover:text-text-primary"
             >
-              Sign in
+              Log in
             </Link>
             <Link
               href="/register"
-              className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-indigo-700"
+              className="inline-flex h-8 items-center rounded-md bg-accent px-3.5 text-[13px] font-medium text-white hover:bg-accent-hover active:scale-[0.98]"
             >
-              Create Account
+              Sign up
             </Link>
           </div>
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
-        <div className="max-w-3xl">
-          <span className="inline-flex items-center rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-xs font-medium text-indigo-700">
-            Tamil Nadu State Board, CBSE &amp; ICSE &middot; Verified Data Platform
+      <main className="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-24">
+        <div className="max-w-2xl">
+          <span className="inline-flex items-center rounded-full border border-border-subtle bg-surface px-2.5 py-0.5 text-[12px] font-medium text-text-secondary">
+            Tamil Nadu State Board · CBSE · ICSE
           </span>
-          <h1 className="mt-5 text-4xl font-semibold tracking-tight text-slate-900 sm:text-5xl">
-            Structured, syllabus-first question papers for Indian school students.
+          <h1 className="mt-5 text-[28px] font-semibold leading-tight tracking-tight text-text-primary sm:text-[36px]">
+            Syllabus-grounded question papers, built like an exam board.
           </h1>
-          <p className="mt-5 text-base leading-7 text-slate-600 sm:text-lg">
-            Built around verified syllabuses, official examination blueprints, and
-            real previous-year question papers. Initial prototype focuses on{" "}
-            <span className="font-medium text-slate-900">
-              Tamil Nadu State Board &middot; Class 10 &middot; Science
-            </span>
-            , with strict isolation across every board.
+          <p className="mt-4 text-[15px] leading-relaxed text-text-secondary">
+            Generate structured practice papers from verified syllabuses,
+            official blueprints, and reviewed previous-year questions — with
+            transparent selection reasoning and PDF export.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+
+          <div className="mt-7 flex flex-wrap items-center gap-3">
             <Link
               href="/register"
-              className="inline-flex items-center rounded-xl bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700"
+              className="inline-flex h-9 items-center gap-2 rounded-md bg-accent px-4 text-[13px] font-medium text-white hover:bg-accent-hover active:scale-[0.98]"
             >
-              Get Started as a Student
+              <span>Get started</span>
+              <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
             </Link>
             <Link
               href="/login"
-              className="inline-flex items-center rounded-xl border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+              className="inline-flex h-9 items-center rounded-md border border-border-subtle bg-surface px-4 text-[13px] font-medium text-text-primary hover:border-border-strong hover:bg-surface-elevated"
             >
-              Sign In to Dashboard
+              Log in to workspace
             </Link>
           </div>
         </div>
 
-        <div className="mt-16 grid gap-6 sm:grid-cols-3">
-          <div className="rounded-2xl border border-slate-200 bg-white p-6">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
-              <ShieldCheckIcon className="h-5 w-5" />
-            </div>
-            <h2 className="mt-4 text-base font-semibold text-slate-900">
-              Strict Board Isolation
-            </h2>
-            <p className="mt-2 text-sm leading-6 text-slate-600">
-              Tamil Nadu State Board, CBSE, and ICSE each have separate classes,
-              subjects, syllabuses, and examination patterns in the database.
-            </p>
-          </div>
-
-          <div className="rounded-2xl border border-slate-200 bg-white p-6">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
-              <ChartIcon className="h-5 w-5" />
-            </div>
-            <h2 className="mt-4 text-base font-semibold text-slate-900">
-              Honest Historical Data
-            </h2>
-            <p className="mt-2 text-sm leading-6 text-slate-600">
-              No invented PYQs or fake examination blueprints. Empty datasets are
-              clearly labeled until verified official documents are uploaded.
-            </p>
-          </div>
-
-          <div className="rounded-2xl border border-slate-200 bg-white p-6">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
-              <SparklesIcon className="h-5 w-5" />
-            </div>
-            <h2 className="mt-4 text-base font-semibold text-slate-900">
-              Explainable Selection
-            </h2>
-            <p className="mt-2 text-sm leading-6 text-slate-600">
-              Built phase by phase so upcoming engines select, generate, validate,
-              and explain every question against your board syllabus.
-            </p>
-          </div>
+        <div className="mt-16 grid gap-4 sm:grid-cols-3">
+          {[
+            {
+              icon: ShieldCheckIcon,
+              title: "Verified curricula",
+              desc: "Separate board syllabuses, deleted-topic exclusion, and blueprint constraints.",
+            },
+            {
+              icon: ChartIcon,
+              title: "Normalized PYQ trends",
+              desc: "Year-normalized historical frequency and marks analysis across verified papers.",
+            },
+            {
+              icon: SparklesIcon,
+              title: "Explainable selection",
+              desc: "Every question includes why it was chosen, plus board-style AI drafts when needed.",
+            },
+          ].map((item) => {
+            const Icon = item.icon;
+            return (
+              <div
+                key={item.title}
+                className="rounded-xl border border-border-subtle bg-surface p-5"
+              >
+                <div className="flex h-8 w-8 items-center justify-center rounded-md border border-border-subtle bg-surface-elevated text-accent">
+                  <Icon className="h-4 w-4" />
+                </div>
+                <h2 className="mt-3.5 text-[14px] font-medium text-text-primary">
+                  {item.title}
+                </h2>
+                <p className="mt-1.5 text-[13px] leading-relaxed text-text-secondary">
+                  {item.desc}
+                </p>
+              </div>
+            );
+          })}
         </div>
       </main>
     </div>

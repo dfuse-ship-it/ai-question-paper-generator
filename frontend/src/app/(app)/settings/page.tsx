@@ -3,11 +3,14 @@
 import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
+import { useTheme } from "@/context/ThemeContext";
 import { api, ApiError } from "@/lib/api";
 import type { EducationBoard, SchoolClass, Subject } from "@/lib/types";
+import { MoonIcon, SunIcon } from "@/components/Icons";
 
 export default function SettingsPage() {
   const { user, setUser, logout } = useAuth();
+  const { theme, setTheme } = useTheme();
   const router = useRouter();
 
   const [fullName, setFullName] = useState(user?.full_name || "");
@@ -105,27 +108,63 @@ export default function SettingsPage() {
   };
 
   return (
-    <div className="mx-auto max-w-3xl space-y-6">
+    <div className="mx-auto max-w-3xl space-y-5">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
-          Account Settings
+        <h1 className="text-[22px] font-semibold text-text-primary">
+          Account settings
         </h1>
-        <p className="mt-1 text-sm text-slate-600">
-          Update your profile details and saved curriculum selection.
+        <p className="mt-1 text-[13px] text-text-secondary">
+          Update your profile, theme, and saved curriculum preferences.
         </p>
+      </div>
+
+      {/* Theme Preference */}
+      <div className="flex items-center justify-between rounded-xl border border-border-subtle bg-surface p-4">
+        <div>
+          <p className="text-[13px] font-medium text-text-primary">Appearance</p>
+          <p className="text-[12px] text-text-secondary">
+            Dark theme by default, with a light option.
+          </p>
+        </div>
+        <div className="flex items-center gap-1 rounded-md border border-border-subtle bg-bg-secondary p-1">
+          <button
+            type="button"
+            onClick={() => setTheme("dark")}
+            className={`inline-flex h-7 items-center gap-1.5 rounded px-2.5 text-[12px] font-medium ${
+              theme === "dark"
+                ? "bg-surface-elevated text-text-primary"
+                : "text-text-muted hover:text-text-primary"
+            }`}
+          >
+            <MoonIcon className="h-3.5 w-3.5" />
+            <span>Dark</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setTheme("light")}
+            className={`inline-flex h-7 items-center gap-1.5 rounded px-2.5 text-[12px] font-medium ${
+              theme === "light"
+                ? "bg-surface-elevated text-text-primary"
+                : "text-text-muted hover:text-text-primary"
+            }`}
+          >
+            <SunIcon className="h-3.5 w-3.5" />
+            <span>Light</span>
+          </button>
+        </div>
       </div>
 
       <form
         onSubmit={handleSave}
-        className="space-y-5 rounded-2xl border border-slate-200 bg-white p-6"
+        className="space-y-4 rounded-xl border border-border-subtle bg-surface p-5"
       >
         {message && (
-          <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">
+          <div className="rounded-md border border-success/30 bg-success-soft px-3 py-2 text-[12px] text-success">
             {message}
           </div>
         )}
         {error && (
-          <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+          <div className="rounded-md border border-danger/30 bg-danger-soft px-3 py-2 text-[12px] text-danger">
             {error}
           </div>
         )}
@@ -133,7 +172,7 @@ export default function SettingsPage() {
         <div>
           <label
             htmlFor="settings-name"
-            className="block text-sm font-medium text-slate-700"
+            className="block text-[12px] font-medium text-text-secondary"
           >
             Full name
           </label>
@@ -143,46 +182,46 @@ export default function SettingsPage() {
             required
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
-            className="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+            className="mt-1.5 block h-9 w-full rounded-md border border-border-subtle bg-bg-secondary px-3 text-[13px] text-text-primary focus:border-accent focus:outline-none"
           />
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label className="block text-sm font-medium text-slate-700">
+            <label className="block text-[12px] font-medium text-text-secondary">
               Email address
             </label>
             <input
               type="email"
               disabled
               value={user?.email || ""}
-              className="mt-1.5 block w-full cursor-not-allowed rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-500"
+              className="mt-1.5 block h-9 w-full cursor-not-allowed rounded-md border border-border-subtle bg-bg-secondary px-3 text-[13px] text-text-muted"
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-slate-700">
+            <label className="block text-[12px] font-medium text-text-secondary">
               Account role
             </label>
             <input
               type="text"
               disabled
               value={user?.role === "admin" ? "Administrator" : "Student"}
-              className="mt-1.5 block w-full cursor-not-allowed rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-500"
+              className="mt-1.5 block h-9 w-full cursor-not-allowed rounded-md border border-border-subtle bg-bg-secondary px-3 text-[13px] text-text-muted"
             />
           </div>
         </div>
 
-        <div className="border-t border-slate-200 pt-5">
-          <h2 className="text-sm font-semibold text-slate-900">
-            Saved Curriculum Selection
+        <div className="border-t border-border-subtle pt-4">
+          <h2 className="text-[13px] font-semibold text-text-primary">
+            Saved curriculum selection
           </h2>
-          <div className="mt-3 grid gap-4 sm:grid-cols-3">
+          <div className="mt-3 grid gap-3 sm:grid-cols-3">
             <div>
               <label
                 htmlFor="settings-board"
-                className="block text-xs font-medium text-slate-600"
+                className="block text-[12px] font-medium text-text-secondary"
               >
-                Education Board
+                Education board
               </label>
               <select
                 id="settings-board"
@@ -197,7 +236,7 @@ export default function SettingsPage() {
                     setSubjectId("");
                   }
                 }}
-                className="mt-1 block w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                className="mt-1 block h-8 w-full rounded-md border border-border-subtle bg-bg-secondary px-2.5 text-[13px] text-text-primary focus:border-accent focus:outline-none"
               >
                 {boards.map((b) => (
                   <option key={b.id} value={b.id}>
@@ -210,7 +249,7 @@ export default function SettingsPage() {
             <div>
               <label
                 htmlFor="settings-class"
-                className="block text-xs font-medium text-slate-600"
+                className="block text-[12px] font-medium text-text-secondary"
               >
                 Class
               </label>
@@ -225,7 +264,7 @@ export default function SettingsPage() {
                     setSubjectId("");
                   }
                 }}
-                className="mt-1 block w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                className="mt-1 block h-8 w-full rounded-md border border-border-subtle bg-bg-secondary px-2.5 text-[13px] text-text-primary focus:border-accent focus:outline-none"
               >
                 {classes.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -238,7 +277,7 @@ export default function SettingsPage() {
             <div>
               <label
                 htmlFor="settings-subject"
-                className="block text-xs font-medium text-slate-600"
+                className="block text-[12px] font-medium text-text-secondary"
               >
                 Subject
               </label>
@@ -248,7 +287,7 @@ export default function SettingsPage() {
                 onChange={(e) =>
                   setSubjectId(e.target.value ? Number(e.target.value) : "")
                 }
-                className="mt-1 block w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                className="mt-1 block h-8 w-full rounded-md border border-border-subtle bg-bg-secondary px-2.5 text-[13px] text-text-primary focus:border-accent focus:outline-none"
               >
                 {subjects.map((s) => (
                   <option key={s.id} value={s.id}>
@@ -260,23 +299,23 @@ export default function SettingsPage() {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-5">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border-subtle pt-4">
           <button
             type="button"
             onClick={() => {
               logout();
               router.push("/login");
             }}
-            className="rounded-xl border border-red-200 bg-white px-4 py-2 text-sm font-medium text-red-700 transition hover:bg-red-50"
+            className="h-8 rounded-md border border-danger/30 bg-transparent px-3.5 text-[13px] font-medium text-danger hover:bg-danger-soft"
           >
             Sign out
           </button>
           <button
             type="submit"
             disabled={saving}
-            className="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 disabled:opacity-60"
+            className="h-8 rounded-md bg-accent px-4 text-[13px] font-medium text-white hover:bg-accent-hover disabled:opacity-50"
           >
-            {saving ? "Saving changes..." : "Save Changes"}
+            {saving ? "Saving..." : "Save changes"}
           </button>
         </div>
       </form>

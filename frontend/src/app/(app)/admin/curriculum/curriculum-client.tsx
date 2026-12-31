@@ -149,81 +149,81 @@ export default function CurriculumAdminClient() {
   return (
     <div className="mx-auto max-w-6xl space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
-          Boards, Classes &amp; Subjects
+        <h1 className="text-[22px] font-semibold tracking-tight text-text-primary">
+          Boards, classes &amp; subjects
         </h1>
-        <p className="mt-1 text-sm text-slate-600">
+        <p className="mt-1 text-[13px] text-text-secondary">
           Manage supported education boards. Every class and subject is strictly
           linked to a single board.
         </p>
       </div>
 
       {message && (
-        <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">
+        <div className="rounded-lg border border-success/25 bg-success-soft px-3.5 py-2.5 text-[13px] text-success">
           {message}
         </div>
       )}
       {error && (
-        <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div className="rounded-lg border border-danger/25 bg-danger-soft px-3.5 py-2.5 text-[13px] text-danger">
           {error}
         </div>
       )}
 
       {/* Creation forms */}
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid gap-4 lg:grid-cols-3">
         <form
           onSubmit={handleAddBoard}
-          className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5"
+          className="space-y-3 rounded-xl border border-border-subtle bg-surface p-5"
         >
-          <h2 className="text-sm font-semibold text-slate-900">Add Board</h2>
+          <h2 className="text-[13px] font-medium text-text-primary">Add board</h2>
           <input
             required
             placeholder="Code (e.g., KERALA_STATE)"
             value={bCode}
             onChange={(e) => setBCode(e.target.value)}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            className="h-9 w-full rounded-md border border-border-subtle bg-bg-secondary px-3 text-[13px] text-text-primary placeholder:text-text-muted focus:border-accent focus:outline-none"
           />
           <input
             required
             placeholder="Full name"
             value={bName}
             onChange={(e) => setBName(e.target.value)}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            className="h-9 w-full rounded-md border border-border-subtle bg-bg-secondary px-3 text-[13px] text-text-primary placeholder:text-text-muted focus:border-accent focus:outline-none"
           />
           <input
             required
             placeholder="Short name"
             value={bShort}
             onChange={(e) => setBShort(e.target.value)}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            className="h-9 w-full rounded-md border border-border-subtle bg-bg-secondary px-3 text-[13px] text-text-primary placeholder:text-text-muted focus:border-accent focus:outline-none"
           />
           <input
             required
-            placeholder="Region / State"
+            placeholder="Region / state"
             value={bRegion}
             onChange={(e) => setBRegion(e.target.value)}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            className="h-9 w-full rounded-md border border-border-subtle bg-bg-secondary px-3 text-[13px] text-text-primary placeholder:text-text-muted focus:border-accent focus:outline-none"
           />
           <button
             type="submit"
-            className="w-full rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+            className="inline-flex h-8 w-full items-center justify-center rounded-md bg-accent px-3 text-[13px] font-medium text-white hover:bg-accent-hover active:scale-[0.99]"
           >
-            Create Board
+            Create board
           </button>
         </form>
 
         <form
           onSubmit={handleAddClass}
-          className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5"
+          className="space-y-3 rounded-xl border border-border-subtle bg-surface p-5"
         >
-          <h2 className="text-sm font-semibold text-slate-900">Add Class</h2>
+          <h2 className="text-[13px] font-medium text-text-primary">Add class</h2>
           <select
             required
             value={cBoardId}
             onChange={(e) =>
               setCBoardId(e.target.value ? Number(e.target.value) : "")
             }
-            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+            className="h-9 w-full rounded-md border border-border-subtle bg-bg-secondary px-3 text-[13px] text-text-primary focus:border-accent focus:outline-none"
           >
             {boards.map((b) => (
               <option key={b.id} value={b.id}>
@@ -242,28 +242,28 @@ export default function CurriculumAdminClient() {
               setCLevel(lvl);
               setCName(`Class ${lvl}`);
             }}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            className="h-9 w-full rounded-md border border-border-subtle bg-bg-secondary px-3 text-[13px] text-text-primary placeholder:text-text-muted focus:border-accent focus:outline-none"
           />
           <input
             required
             placeholder="Label (e.g., Class 12)"
             value={cName}
             onChange={(e) => setCName(e.target.value)}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            className="h-9 w-full rounded-md border border-border-subtle bg-bg-secondary px-3 text-[13px] text-text-primary placeholder:text-text-muted focus:border-accent focus:outline-none"
           />
           <button
             type="submit"
-            className="w-full rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+            className="inline-flex h-8 w-full items-center justify-center rounded-md bg-accent px-3 text-[13px] font-medium text-white hover:bg-accent-hover active:scale-[0.99]"
           >
-            Create Class
+            Create class
           </button>
         </form>
 
         <form
           onSubmit={handleAddSubject}
-          className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5"
+          className="space-y-3 rounded-xl border border-border-subtle bg-surface p-5"
         >
-          <h2 className="text-sm font-semibold text-slate-900">Add Subject</h2>
+          <h2 className="text-[13px] font-medium text-text-primary">Add subject</h2>
           <select
             required
             value={sBoardId}
@@ -273,7 +273,7 @@ export default function CurriculumAdminClient() {
               const firstClass = classes.find((c) => c.board_id === nextBoard);
               setSClassId(firstClass?.id ?? "");
             }}
-            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+            className="h-9 w-full rounded-md border border-border-subtle bg-bg-secondary px-3 text-[13px] text-text-primary focus:border-accent focus:outline-none"
           >
             {boards.map((b) => (
               <option key={b.id} value={b.id}>
@@ -287,7 +287,7 @@ export default function CurriculumAdminClient() {
             onChange={(e) =>
               setSClassId(e.target.value ? Number(e.target.value) : "")
             }
-            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+            className="h-9 w-full rounded-md border border-border-subtle bg-bg-secondary px-3 text-[13px] text-text-primary focus:border-accent focus:outline-none"
           >
             {classesForSubjectForm.map((c) => (
               <option key={c.id} value={c.id}>
@@ -300,49 +300,49 @@ export default function CurriculumAdminClient() {
             placeholder="Code (e.g., MATHEMATICS)"
             value={sCode}
             onChange={(e) => setSCode(e.target.value)}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            className="h-9 w-full rounded-md border border-border-subtle bg-bg-secondary px-3 text-[13px] text-text-primary placeholder:text-text-muted focus:border-accent focus:outline-none"
           />
           <input
             required
             placeholder="Name (e.g., Mathematics)"
             value={sName}
             onChange={(e) => setSName(e.target.value)}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            className="h-9 w-full rounded-md border border-border-subtle bg-bg-secondary px-3 text-[13px] text-text-primary placeholder:text-text-muted focus:border-accent focus:outline-none"
           />
           <button
             type="submit"
-            className="w-full rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+            className="inline-flex h-8 w-full items-center justify-center rounded-md bg-accent px-3 text-[13px] font-medium text-white hover:bg-accent-hover active:scale-[0.99]"
           >
-            Create Subject
+            Create subject
           </button>
         </form>
       </div>
 
       {/* Existing Directory Tables */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-6">
-        <h2 className="text-base font-semibold text-slate-900">
-          Configured Boards ({boards.length})
+      <section className="rounded-xl border border-border-subtle bg-surface p-5">
+        <h2 className="text-[14px] font-medium text-text-primary">
+          Configured boards ({boards.length})
         </h2>
-        <div className="mt-4 overflow-x-auto">
-          <table className="w-full text-left text-sm">
+        <div className="mt-3 overflow-x-auto">
+          <table className="w-full text-left text-[13px]">
             <thead>
-              <tr className="border-b border-slate-200 text-xs uppercase text-slate-500">
-                <th className="py-2 pr-4">Code</th>
-                <th className="py-2 pr-4">Board Name</th>
-                <th className="py-2 pr-4">Region</th>
-                <th className="py-2 text-right">Action</th>
+              <tr className="border-b border-border-subtle text-[12px] font-medium text-text-muted">
+                <th className="py-2 pr-4 font-medium">Code</th>
+                <th className="py-2 pr-4 font-medium">Board name</th>
+                <th className="py-2 pr-4 font-medium">Region</th>
+                <th className="py-2 text-right font-medium">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-border-subtle">
               {boards.map((b) => (
-                <tr key={b.id}>
-                  <td className="py-2.5 pr-4 font-mono text-xs text-slate-700">
+                <tr key={b.id} className="hover:bg-surface-hover">
+                  <td className="py-2.5 pr-4 font-mono text-[12px] text-text-secondary">
                     {b.code}
                   </td>
-                  <td className="py-2.5 pr-4 font-medium text-slate-900">
+                  <td className="py-2.5 pr-4 font-medium text-text-primary">
                     {b.name}
                   </td>
-                  <td className="py-2.5 pr-4 text-slate-600">{b.region}</td>
+                  <td className="py-2.5 pr-4 text-text-secondary">{b.region}</td>
                   <td className="py-2.5 text-right">
                     <button
                       type="button"
@@ -360,7 +360,7 @@ export default function CurriculumAdminClient() {
                           );
                         }
                       }}
-                      className="text-xs font-medium text-red-600 hover:underline"
+                      className="text-[12px] font-medium text-danger hover:underline"
                     >
                       Delete
                     </button>
@@ -372,40 +372,40 @@ export default function CurriculumAdminClient() {
         </div>
       </section>
 
-      <section className="rounded-2xl border border-slate-200 bg-white p-6">
-        <h2 className="text-base font-semibold text-slate-900">
-          Configured Subjects ({subjects.length})
+      <section className="rounded-xl border border-border-subtle bg-surface p-5">
+        <h2 className="text-[14px] font-medium text-text-primary">
+          Configured subjects ({subjects.length})
         </h2>
-        <div className="mt-4 overflow-x-auto">
-          <table className="w-full text-left text-sm">
+        <div className="mt-3 overflow-x-auto">
+          <table className="w-full text-left text-[13px]">
             <thead>
-              <tr className="border-b border-slate-200 text-xs uppercase text-slate-500">
-                <th className="py-2 pr-4">Board</th>
-                <th className="py-2 pr-4">Class</th>
-                <th className="py-2 pr-4">Subject</th>
-                <th className="py-2 pr-4">Syllabus</th>
-                <th className="py-2 pr-4">Blueprint</th>
-                <th className="py-2 text-right">Action</th>
+              <tr className="border-b border-border-subtle text-[12px] font-medium text-text-muted">
+                <th className="py-2 pr-4 font-medium">Board</th>
+                <th className="py-2 pr-4 font-medium">Class</th>
+                <th className="py-2 pr-4 font-medium">Subject</th>
+                <th className="py-2 pr-4 font-medium">Syllabus</th>
+                <th className="py-2 pr-4 font-medium">Blueprint</th>
+                <th className="py-2 text-right font-medium">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-border-subtle">
               {subjects.map((s) => (
-                <tr key={s.id}>
-                  <td className="py-2.5 pr-4 text-slate-700">
+                <tr key={s.id} className="hover:bg-surface-hover">
+                  <td className="py-2.5 pr-4 text-text-secondary">
                     {boardName(s.board_id)}
                   </td>
-                  <td className="py-2.5 pr-4 text-slate-700">
+                  <td className="py-2.5 pr-4 text-text-secondary">
                     {className(s.class_id)}
                   </td>
-                  <td className="py-2.5 pr-4 font-medium text-slate-900">
+                  <td className="py-2.5 pr-4 font-medium text-text-primary">
                     {s.name}
                   </td>
                   <td className="py-2.5 pr-4">
                     <span
-                      className={`rounded-full px-2 py-0.5 text-xs font-medium ${
+                      className={`inline-flex rounded-md px-2 py-0.5 text-[11px] font-medium ${
                         s.has_verified_syllabus
-                          ? "bg-emerald-50 text-emerald-700"
-                          : "bg-slate-100 text-slate-600"
+                          ? "bg-success-soft text-success"
+                          : "bg-surface-elevated text-text-secondary"
                       }`}
                     >
                       {s.has_verified_syllabus ? "Verified" : "Pending"}
@@ -413,10 +413,10 @@ export default function CurriculumAdminClient() {
                   </td>
                   <td className="py-2.5 pr-4">
                     <span
-                      className={`rounded-full px-2 py-0.5 text-xs font-medium ${
+                      className={`inline-flex rounded-md px-2 py-0.5 text-[11px] font-medium ${
                         s.has_verified_blueprint
-                          ? "bg-emerald-50 text-emerald-700"
-                          : "bg-slate-100 text-slate-600"
+                          ? "bg-success-soft text-success"
+                          : "bg-surface-elevated text-text-secondary"
                       }`}
                     >
                       {s.has_verified_blueprint ? "Verified" : "Pending"}
@@ -439,7 +439,7 @@ export default function CurriculumAdminClient() {
                           );
                         }
                       }}
-                      className="text-xs font-medium text-red-600 hover:underline"
+                      className="text-[12px] font-medium text-danger hover:underline"
                     >
                       Delete
                     </button>

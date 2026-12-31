@@ -47,40 +47,168 @@ export default function TemplatesPage() {
     try { await templates("DELETE", undefined, id); setItems(await templates()); setMessage("Template deleted."); }
     catch (e) { setMessage(e instanceof Error ? e.message : "Delete failed."); }
   }
-  return <main className="space-y-5"><h1 className="text-2xl font-semibold">Practice question templates</h1>
-    <p>Write original practice questions and approve them for selection. Templates remain separate from PYQs.</p>
-    <section className="space-y-3 rounded-xl bg-white p-5">
-      <label className="block">Verified syllabus
-        <select className="block border rounded p-2" value={syllabus} onChange={e => {
-          setSyllabus(e.target.value); setChapters([]); setForm(f => ({ ...f, chapter_id: 0 }));
-        }}><option value="">Select syllabus</option>
-          {syllabuses.map(s => <option key={s.id} value={s.id}>{s.title}</option>)}
-        </select>
-      </label>
-      <label className="block">Chapter
-        <select className="block border rounded p-2" value={form.chapter_id} onChange={e => setForm({ ...form, chapter_id: Number(e.target.value) })}>
-          <option value={0}>Select chapter</option>{chapters.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
-        </select>
-      </label>
-      {(["text", "answer", "topic", "question_type", "competency"] as const).map(k => <label key={k} className="block capitalize">{k.replace("_", " ")}
-        <textarea className="block w-full border rounded p-2" value={form[k]} onChange={e => setForm({ ...form, [k]: e.target.value })} />
-      </label>)}
-      <label className="block">Options, one per line<textarea className="block w-full border rounded p-2" value={options} onChange={e => setOptions(e.target.value)} /></label>
-      <label className="block">Marks <input type="number" min={1} className="border rounded p-1" value={form.marks} onChange={e => setForm({ ...form, marks: Number(e.target.value) })} /></label>
-      <label className="block">Difficulty <select className="border rounded p-1" value={form.difficulty} onChange={e => setForm({ ...form, difficulty: e.target.value })}>
-        {["easy","medium","hard"].map(d => <option key={d}>{d}</option>)}</select></label>
-      <label className="block">Review status <select className="border rounded p-1" value={form.status} onChange={e => setForm({ ...form, status: e.target.value })}>
-        {["draft","approved","rejected"].map(d => <option key={d}>{d}</option>)}</select></label>
-      <button disabled={!form.chapter_id} className="rounded bg-indigo-600 px-4 py-2 text-white disabled:opacity-50" onClick={save}>Save template</button>
-    </section>
-    <p role="status">{message}</p>
-    {items.map(t => <article key={t.id} className="rounded border bg-white p-4"><p>{t.text} · {t.status}</p>
-      <button className="text-indigo-700 mr-4" onClick={() => { setForm(t); setOptions((t.options ?? []).join("\n"));
-        api.getVerifiedSyllabuses().then(async list => {
-          for (const s of list) { const d = await api.getVerifiedSyllabusDetail(s.id);
-            if (d.chapters.some(c => c.id === t.chapter_id)) { setSyllabus(String(s.id)); break; } }
-        }).catch(e => setMessage(e.message));
-      }}>Edit</button>
-      <button className="text-red-700" onClick={() => t.id && remove(t.id)}>Delete</button></article>)}
-  </main>;
+  return (
+    <main className="mx-auto max-w-5xl space-y-5">
+      <div>
+        <h1 className="text-[22px] font-semibold text-text-primary">
+          Practice question templates
+        </h1>
+        <p className="mt-1 text-[13px] text-text-secondary">
+          Write original practice questions and approve them for selection. Templates remain separate from PYQs.
+        </p>
+      </div>
+
+      <section className="space-y-3 rounded-xl border border-border-subtle bg-surface p-5 text-[13px]">
+        <div className="grid gap-3 sm:grid-cols-2">
+          <label className="block space-y-1 text-[12px] font-medium text-text-secondary">
+            <span>Verified syllabus</span>
+            <select
+              className="block h-8 w-full rounded-md border border-border-subtle bg-bg-secondary px-2.5 text-[13px] text-text-primary focus:border-accent focus:outline-none"
+              value={syllabus}
+              onChange={(e) => {
+                setSyllabus(e.target.value);
+                setChapters([]);
+                setForm((f) => ({ ...f, chapter_id: 0 }));
+              }}
+            >
+              <option value="">Select syllabus</option>
+              {syllabuses.map((s) => (
+                <option key={s.id} value={s.id}>
+                  {s.title}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="block space-y-1 text-[12px] font-medium text-text-secondary">
+            <span>Chapter</span>
+            <select
+              className="block h-8 w-full rounded-md border border-border-subtle bg-bg-secondary px-2.5 text-[13px] text-text-primary focus:border-accent focus:outline-none"
+              value={form.chapter_id}
+              onChange={(e) => setForm({ ...form, chapter_id: Number(e.target.value) })}
+            >
+              <option value={0}>Select chapter</option>
+              {chapters.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.name}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+
+        {(["text", "answer", "topic", "question_type", "competency"] as const).map((k) => (
+          <label key={k} className="block space-y-1 text-[12px] font-medium capitalize text-text-secondary">
+            <span>{k.replace("_", " ")}</span>
+            <textarea
+              className="block w-full rounded-md border border-border-subtle bg-bg-secondary p-2.5 text-[13px] text-text-primary focus:border-accent focus:outline-none"
+              value={form[k]}
+              onChange={(e) => setForm({ ...form, [k]: e.target.value })}
+            />
+          </label>
+        ))}
+
+        <label className="block space-y-1 text-[12px] font-medium text-text-secondary">
+          <span>Options, one per line</span>
+          <textarea
+            className="block w-full rounded-md border border-border-subtle bg-bg-secondary p-2.5 text-[13px] text-text-primary focus:border-accent focus:outline-none"
+            value={options}
+            onChange={(e) => setOptions(e.target.value)}
+          />
+        </label>
+
+        <div className="grid gap-3 sm:grid-cols-3">
+          <label className="block space-y-1 text-[12px] font-medium text-text-secondary">
+            <span>Marks</span>
+            <input
+              type="number"
+              min={1}
+              className="block h-8 w-full rounded-md border border-border-subtle bg-bg-secondary px-2.5 text-[13px] text-text-primary focus:border-accent focus:outline-none"
+              value={form.marks}
+              onChange={(e) => setForm({ ...form, marks: Number(e.target.value) })}
+            />
+          </label>
+          <label className="block space-y-1 text-[12px] font-medium text-text-secondary">
+            <span>Difficulty</span>
+            <select
+              className="block h-8 w-full rounded-md border border-border-subtle bg-bg-secondary px-2.5 text-[13px] text-text-primary focus:border-accent focus:outline-none"
+              value={form.difficulty}
+              onChange={(e) => setForm({ ...form, difficulty: e.target.value })}
+            >
+              {["easy", "medium", "hard"].map((d) => (
+                <option key={d}>{d}</option>
+              ))}
+            </select>
+          </label>
+          <label className="block space-y-1 text-[12px] font-medium text-text-secondary">
+            <span>Review status</span>
+            <select
+              className="block h-8 w-full rounded-md border border-border-subtle bg-bg-secondary px-2.5 text-[13px] text-text-primary focus:border-accent focus:outline-none"
+              value={form.status}
+              onChange={(e) => setForm({ ...form, status: e.target.value })}
+            >
+              {["draft", "approved", "rejected"].map((d) => (
+                <option key={d}>{d}</option>
+              ))}
+            </select>
+          </label>
+        </div>
+
+        <button
+          disabled={!form.chapter_id}
+          className="h-8 rounded-md bg-accent px-4 text-[13px] font-medium text-white hover:bg-accent-hover disabled:opacity-40"
+          onClick={save}
+        >
+          Save template
+        </button>
+      </section>
+
+      {message && (
+        <p role="status" className="text-[12px] text-accent">
+          {message}
+        </p>
+      )}
+
+      <div className="divide-y divide-border-subtle rounded-xl border border-border-subtle bg-surface">
+        {items.map((t) => (
+          <article key={t.id} className="flex items-center justify-between gap-4 p-4">
+            <p className="text-[13px] text-text-primary">
+              {t.text}{" "}
+              <span className="ml-1.5 rounded bg-surface-elevated px-2 py-0.5 text-[11px] text-text-muted">
+                {t.status}
+              </span>
+            </p>
+            <div className="flex shrink-0 items-center gap-3 text-[12px]">
+              <button
+                className="font-medium text-accent hover:text-accent-hover"
+                onClick={() => {
+                  setForm(t);
+                  setOptions((t.options ?? []).join("\n"));
+                  api
+                    .getVerifiedSyllabuses()
+                    .then(async (list) => {
+                      for (const s of list) {
+                        const d = await api.getVerifiedSyllabusDetail(s.id);
+                        if (d.chapters.some((c) => c.id === t.chapter_id)) {
+                          setSyllabus(String(s.id));
+                          break;
+                        }
+                      }
+                    })
+                    .catch((e) => setMessage(e.message));
+                }}
+              >
+                Edit
+              </button>
+              <button
+                className="font-medium text-danger hover:opacity-80"
+                onClick={() => t.id && remove(t.id)}
+              >
+                Delete
+              </button>
+            </div>
+          </article>
+        ))}
+      </div>
+    </main>
+  );
 }

@@ -217,10 +217,10 @@ export default function BlueprintsAdminClient() {
   return (
     <div className="mx-auto max-w-6xl space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
-          Examination Blueprints
+        <h1 className="text-[22px] font-semibold tracking-tight text-text-primary">
+          Examination blueprints
         </h1>
-        <p className="mt-1 text-sm text-slate-600">
+        <p className="mt-1 text-[13px] text-text-secondary">
           Configure official verified exam patterns (source required) or clearly
           labeled custom practice blueprints. Section marks are strictly checked
           against total marks.
@@ -228,25 +228,25 @@ export default function BlueprintsAdminClient() {
       </div>
 
       {message && (
-        <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">
+        <div className="rounded-lg border border-success/25 bg-success-soft px-3.5 py-2.5 text-[13px] text-success">
           {message}
         </div>
       )}
       {error && (
-        <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div className="rounded-lg border border-danger/25 bg-danger-soft px-3.5 py-2.5 text-[13px] text-danger">
           {error}
         </div>
       )}
 
       <form
         onSubmit={handleSubmit}
-        className="space-y-5 rounded-2xl border border-slate-200 bg-white p-6"
+        className="space-y-4 rounded-xl border border-border-subtle bg-surface p-5"
       >
-        <h2 className="text-base font-semibold text-slate-900">
-          Create Draft Examination Blueprint
+        <h2 className="text-[14px] font-medium text-text-primary">
+          Create draft examination blueprint
         </h2>
 
-        <div className="grid gap-4 sm:grid-cols-3">
+        <div className="grid gap-3 sm:grid-cols-3">
           <select
             required
             value={boardId}
@@ -264,7 +264,7 @@ export default function BlueprintsAdminClient() {
               setSubjectId(firstSub?.id ?? "");
               setSyllabusId("");
             }}
-            className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+            className="h-9 rounded-md border border-border-subtle bg-bg-secondary px-3 text-[13px] text-text-primary focus:border-accent focus:outline-none"
           >
             {boards.map((b) => (
               <option key={b.id} value={b.id}>
@@ -286,7 +286,7 @@ export default function BlueprintsAdminClient() {
               setSubjectId(firstSub?.id ?? "");
               setSyllabusId("");
             }}
-            className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+            className="h-9 rounded-md border border-border-subtle bg-bg-secondary px-3 text-[13px] text-text-primary focus:border-accent focus:outline-none"
           >
             {filteredClasses.map((c) => (
               <option key={c.id} value={c.id}>
@@ -302,7 +302,7 @@ export default function BlueprintsAdminClient() {
               setSubjectId(Number(e.target.value));
               setSyllabusId("");
             }}
-            className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+            className="h-9 rounded-md border border-border-subtle bg-bg-secondary px-3 text-[13px] text-text-primary focus:border-accent focus:outline-none"
           >
             {filteredSubjects.map((s) => (
               <option key={s.id} value={s.id}>
@@ -312,39 +312,39 @@ export default function BlueprintsAdminClient() {
           </select>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-4">
+        <div className="grid gap-3 sm:grid-cols-4">
           <input
             required
             placeholder="Blueprint name"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="rounded-xl border border-slate-300 px-3 py-2 text-sm sm:col-span-2"
+            className="h-9 rounded-md border border-border-subtle bg-bg-secondary px-3 text-[13px] text-text-primary placeholder:text-text-muted focus:border-accent focus:outline-none sm:col-span-2"
           />
           <select
             value={examType}
             onChange={(e) => setExamType(e.target.value as ExamType)}
-            className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+            className="h-9 rounded-md border border-border-subtle bg-bg-secondary px-3 text-[13px] text-text-primary focus:border-accent focus:outline-none"
           >
-            <option value="custom_practice">Custom Practice</option>
-            <option value="public_exam">Public Exam</option>
-            <option value="half_yearly">Half Yearly</option>
+            <option value="custom_practice">Custom practice</option>
+            <option value="public_exam">Public exam</option>
+            <option value="half_yearly">Half yearly</option>
             <option value="quarterly">Quarterly</option>
-            <option value="revision_test">Revision Test</option>
-            <option value="unit_test">Unit Test</option>
+            <option value="revision_test">Revision test</option>
+            <option value="unit_test">Unit test</option>
           </select>
           <input
             required
             placeholder="2025-2026"
             value={academicYear}
             onChange={(e) => setAcademicYear(e.target.value)}
-            className="rounded-xl border border-slate-300 px-3 py-2 text-sm"
+            className="h-9 rounded-md border border-border-subtle bg-bg-secondary px-3 text-[13px] text-text-primary placeholder:text-text-muted focus:border-accent focus:outline-none"
           />
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-4">
+        <div className="grid gap-3 sm:grid-cols-4">
           <div>
-            <label className="block text-xs font-medium text-slate-600">
-              Total Marks
+            <label className="block text-[12px] font-medium text-text-secondary">
+              Total marks
             </label>
             <input
               required
@@ -352,11 +352,11 @@ export default function BlueprintsAdminClient() {
               min={1}
               value={totalMarks}
               onChange={(e) => setTotalMarks(Number(e.target.value))}
-              className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+              className="mt-1 h-9 w-full rounded-md border border-border-subtle bg-bg-secondary px-3 text-[13px] text-text-primary focus:border-accent focus:outline-none"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-slate-600">
+            <label className="block text-[12px] font-medium text-text-secondary">
               Duration (minutes)
             </label>
             <input
@@ -365,19 +365,19 @@ export default function BlueprintsAdminClient() {
               min={10}
               value={durationMinutes}
               onChange={(e) => setDurationMinutes(Number(e.target.value))}
-              className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+              className="mt-1 h-9 w-full rounded-md border border-border-subtle bg-bg-secondary px-3 text-[13px] text-text-primary focus:border-accent focus:outline-none"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-slate-600">
-              Link Syllabus (optional)
+            <label className="block text-[12px] font-medium text-text-secondary">
+              Link syllabus (optional)
             </label>
             <select
               value={syllabusId}
               onChange={(e) =>
                 setSyllabusId(e.target.value ? Number(e.target.value) : "")
               }
-              className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+              className="mt-1 h-9 w-full rounded-md border border-border-subtle bg-bg-secondary px-3 text-[13px] text-text-primary focus:border-accent focus:outline-none"
             >
               <option value="">None</option>
               {filteredSyllabuses.map((s) => (
@@ -388,56 +388,56 @@ export default function BlueprintsAdminClient() {
             </select>
           </div>
           <div>
-            <label className="block text-xs font-medium text-slate-600">
-              License Type
+            <label className="block text-[12px] font-medium text-text-secondary">
+              License type
             </label>
             <select
               value={licenseType}
               onChange={(e) => setLicenseType(e.target.value as LicenseType)}
-              className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+              className="mt-1 h-9 w-full rounded-md border border-border-subtle bg-bg-secondary px-3 text-[13px] text-text-primary focus:border-accent focus:outline-none"
             >
-              <option value="official_public">Official Public</option>
-              <option value="open_license">Open License</option>
+              <option value="official_public">Official public</option>
+              <option value="open_license">Open license</option>
               <option value="licensed">Licensed</option>
-              <option value="private_upload">Private Upload</option>
+              <option value="private_upload">Private upload</option>
             </select>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-4 rounded-xl border border-slate-200 bg-slate-50 p-4">
-          <label className="flex items-center gap-2 text-sm font-medium text-slate-800">
+        <div className="flex flex-wrap items-center gap-4 rounded-lg border border-border-subtle bg-bg-secondary p-3.5">
+          <label className="flex items-center gap-2 text-[13px] font-medium text-text-primary">
             <input
               type="checkbox"
               checked={isOfficial}
               onChange={(e) => setIsOfficial(e.target.checked)}
-              className="h-4 w-4 rounded border-slate-300 text-indigo-600"
+              className="h-4 w-4 rounded accent-accent"
             />
-            Official Examination Pattern (requires source document name)
+            Official examination pattern (requires source document name)
           </label>
           <input
             required={isOfficial}
             placeholder="Source document name (required for official patterns)"
             value={sourceName}
             onChange={(e) => setSourceName(e.target.value)}
-            className="min-w-[260px] flex-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm"
+            className="h-8 min-w-[260px] flex-1 rounded-md border border-border-subtle bg-surface px-3 text-[13px] text-text-primary placeholder:text-text-muted focus:border-accent focus:outline-none"
           />
         </div>
 
         {/* Difficulty distribution */}
-        <div className="grid gap-4 rounded-xl border border-slate-200 p-4 sm:grid-cols-4">
+        <div className="grid gap-3 rounded-lg border border-border-subtle bg-bg-secondary p-3.5 sm:grid-cols-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-              Difficulty Split (%)
+            <p className="text-[12px] font-medium text-text-secondary">
+              Difficulty split (%)
             </p>
             <p
-              className={`mt-1 text-xs font-medium ${
-                distValid ? "text-emerald-700" : "text-red-600"
+              className={`mt-1 text-[12px] font-medium ${
+                distValid ? "text-success" : "text-danger"
               }`}
             >
-              Sum: {difficultySum}% {distValid ? "(OK)" : "(must equal 100%)"}
+              Sum: {difficultySum}% {distValid ? "(ok)" : "(must equal 100%)"}
             </p>
           </div>
-          <label className="text-xs text-slate-600">
+          <label className="text-[12px] text-text-secondary">
             Easy (%)
             <input
               type="number"
@@ -445,10 +445,10 @@ export default function BlueprintsAdminClient() {
               max={100}
               value={easyPct}
               onChange={(e) => setEasyPct(Number(e.target.value))}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm"
+              className="mt-1 h-8 w-full rounded-md border border-border-subtle bg-surface px-2.5 text-[13px] text-text-primary focus:border-accent focus:outline-none"
             />
           </label>
-          <label className="text-xs text-slate-600">
+          <label className="text-[12px] text-text-secondary">
             Medium (%)
             <input
               type="number"
@@ -456,10 +456,10 @@ export default function BlueprintsAdminClient() {
               max={100}
               value={mediumPct}
               onChange={(e) => setMediumPct(Number(e.target.value))}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm"
+              className="mt-1 h-8 w-full rounded-md border border-border-subtle bg-surface px-2.5 text-[13px] text-text-primary focus:border-accent focus:outline-none"
             />
           </label>
-          <label className="text-xs text-slate-600">
+          <label className="text-[12px] text-text-secondary">
             Hard (%)
             <input
               type="number"
@@ -467,7 +467,7 @@ export default function BlueprintsAdminClient() {
               max={100}
               value={hardPct}
               onChange={(e) => setHardPct(Number(e.target.value))}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm"
+              className="mt-1 h-8 w-full rounded-md border border-border-subtle bg-surface px-2.5 text-[13px] text-text-primary focus:border-accent focus:outline-none"
             />
           </label>
         </div>
@@ -475,27 +475,27 @@ export default function BlueprintsAdminClient() {
         {/* Sections Builder */}
         <div className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="text-sm font-semibold text-slate-900">
-              Sections &amp; Marks Breakdown
+            <h3 className="text-[13px] font-medium text-text-primary">
+              Sections &amp; marks breakdown
             </h3>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2.5">
               <span
-                className={`rounded-full px-3 py-1 text-xs font-semibold ${
+                className={`inline-flex rounded-md px-2.5 py-0.5 text-[12px] font-medium ${
                   marksValid
-                    ? "bg-emerald-50 text-emerald-700"
-                    : "bg-red-50 text-red-700"
+                    ? "bg-success-soft text-success"
+                    : "bg-danger-soft text-danger"
                 }`}
               >
-                Section Marks: {computedMarks} / {totalMarks}
+                Section marks: {computedMarks} / {totalMarks}
               </span>
               <button
                 type="button"
                 onClick={() =>
                   setSections((prev) => [...prev, emptySection(prev.length)])
                 }
-                className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                className="inline-flex h-7 items-center rounded-md border border-border-subtle bg-transparent px-2.5 text-[12px] font-medium text-text-secondary hover:border-border-strong hover:bg-surface-hover hover:text-text-primary"
               >
-                + Add Section
+                + Add section
               </button>
             </div>
           </div>
@@ -503,7 +503,7 @@ export default function BlueprintsAdminClient() {
           {sections.map((sec, idx) => (
             <div
               key={idx}
-              className="grid gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:grid-cols-6"
+              className="grid gap-3 rounded-lg border border-border-subtle bg-bg-secondary p-3.5 sm:grid-cols-6"
             >
               <input
                 required
@@ -512,21 +512,21 @@ export default function BlueprintsAdminClient() {
                   updateSection(idx, { section_code: e.target.value })
                 }
                 placeholder="Part I"
-                className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                className="h-8 rounded-md border border-border-subtle bg-surface px-2.5 text-[12px] text-text-primary placeholder:text-text-muted focus:border-accent focus:outline-none"
               />
               <input
                 required
                 value={sec.title}
                 onChange={(e) => updateSection(idx, { title: e.target.value })}
                 placeholder="Title"
-                className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs sm:col-span-2"
+                className="h-8 rounded-md border border-border-subtle bg-surface px-2.5 text-[12px] text-text-primary placeholder:text-text-muted focus:border-accent focus:outline-none sm:col-span-2"
               />
               <select
                 value={sec.question_type}
                 onChange={(e) =>
                   updateSection(idx, { question_type: e.target.value })
                 }
-                className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                className="h-8 rounded-md border border-border-subtle bg-surface px-2.5 text-[12px] text-text-primary focus:border-accent focus:outline-none"
               >
                 {QUESTION_TYPES.map((qt) => (
                   <option key={qt} value={qt}>
@@ -534,7 +534,7 @@ export default function BlueprintsAdminClient() {
                   </option>
                 ))}
               </select>
-              <label className="text-[11px] text-slate-500">
+              <label className="text-[11px] text-text-muted">
                 Total Qs
                 <input
                   type="number"
@@ -545,11 +545,11 @@ export default function BlueprintsAdminClient() {
                       total_questions: Number(e.target.value),
                     })
                   }
-                  className="mt-0.5 w-full rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs text-slate-900"
+                  className="mt-0.5 h-8 w-full rounded-md border border-border-subtle bg-surface px-2 text-[12px] text-text-primary focus:border-accent focus:outline-none"
                 />
               </label>
-              <label className="text-[11px] text-slate-500">
-                To Answer
+              <label className="text-[11px] text-text-muted">
+                To answer
                 <input
                   type="number"
                   min={1}
@@ -559,10 +559,10 @@ export default function BlueprintsAdminClient() {
                       questions_to_answer: Number(e.target.value),
                     })
                   }
-                  className="mt-0.5 w-full rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs text-slate-900"
+                  className="mt-0.5 h-8 w-full rounded-md border border-border-subtle bg-surface px-2 text-[12px] text-text-primary focus:border-accent focus:outline-none"
                 />
               </label>
-              <label className="text-[11px] text-slate-500">
+              <label className="text-[11px] text-text-muted">
                 Marks / Q
                 <input
                   type="number"
@@ -573,10 +573,10 @@ export default function BlueprintsAdminClient() {
                       marks_per_question: Number(e.target.value),
                     })
                   }
-                  className="mt-0.5 w-full rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs text-slate-900"
+                  className="mt-0.5 h-8 w-full rounded-md border border-border-subtle bg-surface px-2 text-[12px] text-text-primary focus:border-accent focus:outline-none"
                 />
               </label>
-              <label className="flex items-center gap-1.5 text-xs text-slate-700 sm:col-span-2">
+              <label className="flex items-center gap-1.5 text-[12px] text-text-secondary sm:col-span-2">
                 <input
                   type="checkbox"
                   checked={sec.has_internal_choice}
@@ -585,11 +585,12 @@ export default function BlueprintsAdminClient() {
                       has_internal_choice: e.target.checked,
                     })
                   }
+                  className="accent-accent"
                 />
                 Has internal choice (either/or)
               </label>
-              <div className="flex items-center justify-end gap-3 text-xs sm:col-span-3">
-                <span className="font-semibold text-indigo-700">
+              <div className="flex items-center justify-end gap-3 text-[12px] sm:col-span-3">
+                <span className="font-medium text-accent">
                   = {sec.questions_to_answer * sec.marks_per_question} marks
                 </span>
                 {sections.length > 1 && (
@@ -598,7 +599,7 @@ export default function BlueprintsAdminClient() {
                     onClick={() =>
                       setSections((prev) => prev.filter((_, i) => i !== idx))
                     }
-                    className="font-medium text-red-600 hover:underline"
+                    className="font-medium text-danger hover:underline"
                   >
                     Remove
                   </button>
@@ -611,59 +612,59 @@ export default function BlueprintsAdminClient() {
         <button
           type="submit"
           disabled={!marksValid || !distValid}
-          className="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-300"
+          className="inline-flex h-8 items-center rounded-md bg-accent px-4 text-[13px] font-medium text-white hover:bg-accent-hover active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-45"
         >
-          Save Draft Blueprint
+          Save draft blueprint
         </button>
       </form>
 
       {/* Existing blueprints */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-6">
-        <h2 className="text-base font-semibold text-slate-900">
-          Configured Blueprints ({blueprints.length})
+      <section className="rounded-xl border border-border-subtle bg-surface p-5">
+        <h2 className="text-[14px] font-medium text-text-primary">
+          Configured blueprints ({blueprints.length})
         </h2>
         {blueprints.length === 0 ? (
-          <p className="mt-4 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-6 text-center text-sm text-slate-600">
+          <p className="mt-4 rounded-lg border border-dashed border-border-subtle bg-bg-secondary p-6 text-center text-[13px] text-text-secondary">
             No examination blueprints created yet.
           </p>
         ) : (
-          <div className="mt-4 space-y-3">
+          <div className="mt-3 space-y-2.5">
             {blueprints.map((bp) => (
               <div
                 key={bp.id}
-                className="rounded-xl border border-slate-200 bg-slate-50 p-4"
+                className="rounded-lg border border-border-subtle bg-bg-secondary p-4"
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <p className="font-semibold text-slate-900">{bp.name}</p>
+                      <p className="text-[13px] font-medium text-text-primary">{bp.name}</p>
                       <span
-                        className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                        className={`inline-flex rounded-md px-2 py-0.5 text-[11px] font-medium ${
                           bp.is_official
-                            ? "bg-emerald-50 text-emerald-700"
-                            : "bg-amber-50 text-amber-700"
+                            ? "bg-success-soft text-success"
+                            : "bg-warning-soft text-warning"
                         }`}
                       >
-                        {bp.is_official ? "Official" : "Custom Practice"}
+                        {bp.is_official ? "Official" : "Custom practice"}
                       </span>
                       <span
-                        className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                        className={`inline-flex rounded-md px-2 py-0.5 text-[11px] font-medium ${
                           bp.verification_status === "verified"
-                            ? "bg-indigo-50 text-indigo-700"
-                            : "bg-slate-200 text-slate-700"
+                            ? "bg-accent-soft text-accent"
+                            : "bg-surface-elevated text-text-secondary"
                         }`}
                       >
                         {bp.verification_status}
                       </span>
                     </div>
-                    <p className="mt-1 text-xs text-slate-600">
+                    <p className="mt-1 text-[12px] text-text-secondary">
                       {bp.board_name} &middot; {bp.class_name} &middot;{" "}
                       {bp.subject_name} &middot; {bp.total_marks} marks &middot;{" "}
                       {bp.duration_minutes} mins &middot; {bp.sections.length}{" "}
                       section(s)
                     </p>
                   </div>
-                  <div className="flex items-center gap-3 text-xs">
+                  <div className="flex items-center gap-3 text-[12px]">
                     {bp.verification_status !== "verified" ? (
                       <button
                         type="button"
@@ -681,7 +682,7 @@ export default function BlueprintsAdminClient() {
                             );
                           }
                         }}
-                        className="font-semibold text-emerald-700 hover:underline"
+                        className="font-medium text-success hover:underline"
                       >
                         Verify
                       </button>
@@ -692,7 +693,7 @@ export default function BlueprintsAdminClient() {
                           await api.admin.verifyBlueprint(bp.id, "draft");
                           await reloadBlueprints();
                         }}
-                        className="font-medium text-amber-700 hover:underline"
+                        className="font-medium text-warning hover:underline"
                       >
                         Unverify
                       </button>
@@ -703,7 +704,7 @@ export default function BlueprintsAdminClient() {
                         await api.admin.deleteBlueprint(bp.id);
                         await reloadBlueprints();
                       }}
-                      className="font-medium text-red-600 hover:underline"
+                      className="font-medium text-danger hover:underline"
                     >
                       Delete
                     </button>

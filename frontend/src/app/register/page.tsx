@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { Eye, EyeOff } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { api, ApiError } from "@/lib/api";
 import type { EducationBoard, SchoolClass } from "@/lib/types";
@@ -15,6 +16,7 @@ export default function RegisterPage() {
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
 
   const [boards, setBoards] = useState<EducationBoard[]>([]);
   const [classes, setClasses] = useState<SchoolClass[]>([]);
@@ -90,167 +92,182 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-slate-50 px-4 py-12">
-      <Link href="/" className="mb-8 flex items-center gap-2.5">
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-600 text-white">
-          <BookOpenIcon className="h-5 w-5" />
+    <div className="flex min-h-screen flex-col items-center justify-center bg-bg-primary px-4 py-12">
+      <div className="w-full max-w-[400px]">
+        <div className="mb-6 flex justify-center">
+          <Link href="/" className="inline-flex items-center gap-2 text-text-primary">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent text-white">
+              <BookOpenIcon className="h-4 w-4" />
+            </div>
+            <span className="text-[15px] font-semibold tracking-tight">
+              PaperForge
+            </span>
+          </Link>
         </div>
-        <div>
-          <p className="text-base font-semibold text-slate-900">PaperForge</p>
-          <p className="text-xs font-medium text-slate-500">
-            AI Question Paper Platform
+
+        <div className="rounded-xl border border-border-subtle bg-surface p-6">
+          <h1 className="text-[20px] font-semibold tracking-tight text-text-primary">
+            Create your account
+          </h1>
+          <p className="mt-1 text-[13px] text-text-secondary">
+            Choose your education board and class. Access any subject inside.
           </p>
-        </div>
-      </Link>
 
-      <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
-        <h1 className="text-xl font-semibold tracking-tight text-slate-900">
-          Create your student account
-        </h1>
-        <p className="mt-1.5 text-sm text-slate-600">
-          Choose your education board and class. You can access any subject inside.
-        </p>
-
-        {error && (
-          <div className="mt-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
-            {error}
-          </div>
-        )}
-
-        <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-          <div>
-            <label
-              htmlFor="full_name"
-              className="block text-sm font-medium text-slate-700"
-            >
-              Full name
-            </label>
-            <input
-              id="full_name"
-              type="text"
-              required
-              value={fullName}
-              onChange={(e) => setFullName(e.target.value)}
-              placeholder="e.g., Priya Sharma"
-              className="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
-            />
-          </div>
-
-          <div>
-            <label
-              htmlFor="email"
-              className="block text-sm font-medium text-slate-700"
-            >
-              Email address
-            </label>
-            <input
-              id="email"
-              type="email"
-              required
-              autoComplete="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="student@example.com"
-              className="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
-            />
-          </div>
-
-          <div>
-            <label
-              htmlFor="password"
-              className="block text-sm font-medium text-slate-700"
-            >
-              Password
-            </label>
-            <input
-              id="password"
-              type="password"
-              required
-              minLength={8}
-              autoComplete="new-password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="At least 8 characters"
-              className="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
-            />
-          </div>
-
-          {boards.length > 0 && (
-            <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
-              <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-                Initial study preference
-              </p>
-
-              <div>
-                <label
-                  htmlFor="board"
-                  className="block text-xs font-medium text-slate-700"
-                >
-                  Education board
-                </label>
-                <select
-                  id="board"
-                  value={boardId}
-                  onChange={(e) => {
-                    const next = e.target.value ? Number(e.target.value) : "";
-                    setBoardId(next);
-                    if (!next) {
-                      setClasses([]);
-                      setClassId("");
-                    }
-                  }}
-                  className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
-                >
-                  {boards.map((board) => (
-                    <option key={board.id} value={board.id}>
-                      {board.name}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div>
-                <label
-                  htmlFor="class"
-                  className="block text-xs font-medium text-slate-700"
-                >
-                  Class
-                </label>
-                <select
-                  id="class"
-                  value={classId}
-                  onChange={(e) => {
-                    const next = e.target.value ? Number(e.target.value) : "";
-                    setClassId(next);
-                  }}
-                  className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
-                >
-                  {classes.map((c) => (
-                    <option key={c.id} value={c.id}>
-                      {c.name}
-                    </option>
-                  ))}
-                </select>
-              </div>
+          {error && (
+            <div className="mt-4 rounded-md border border-danger/30 bg-danger-soft px-3 py-2 text-[12px] text-danger">
+              {error}
             </div>
           )}
 
-          <button
-            type="submit"
-            disabled={submitting}
-            className="w-full rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            {submitting ? "Creating account..." : "Create Account"}
-          </button>
-        </form>
+          <form onSubmit={handleSubmit} className="mt-5 space-y-3.5">
+            <div>
+              <label
+                htmlFor="full_name"
+                className="block text-[12px] font-medium text-text-secondary"
+              >
+                Full name
+              </label>
+              <input
+                id="full_name"
+                type="text"
+                required
+                value={fullName}
+                onChange={(e) => setFullName(e.target.value)}
+                placeholder="Priya Sharma"
+                className="mt-1.5 block h-9 w-full rounded-md border border-border-subtle bg-bg-secondary px-3 text-[13px] text-text-primary placeholder:text-text-muted focus:border-accent focus:outline-none"
+              />
+            </div>
 
-        <p className="mt-6 text-center text-sm text-slate-600">
+            <div>
+              <label
+                htmlFor="email"
+                className="block text-[12px] font-medium text-text-secondary"
+              >
+                Email
+              </label>
+              <input
+                id="email"
+                type="email"
+                required
+                autoComplete="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="student@example.com"
+                className="mt-1.5 block h-9 w-full rounded-md border border-border-subtle bg-bg-secondary px-3 text-[13px] text-text-primary placeholder:text-text-muted focus:border-accent focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="password"
+                className="block text-[12px] font-medium text-text-secondary"
+              >
+                Password
+              </label>
+              <div className="relative mt-1.5">
+                <input
+                  id="password"
+                  type={showPassword ? "text" : "password"}
+                  required
+                  minLength={8}
+                  autoComplete="new-password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="At least 8 characters"
+                  className="block h-9 w-full rounded-md border border-border-subtle bg-bg-secondary pl-3 pr-9 text-[13px] text-text-primary placeholder:text-text-muted focus:border-accent focus:outline-none"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  className="absolute inset-y-0 right-0 flex items-center px-2.5 text-text-muted hover:text-text-primary"
+                >
+                  {showPassword ? (
+                    <EyeOff className="h-4 w-4" strokeWidth={1.75} />
+                  ) : (
+                    <Eye className="h-4 w-4" strokeWidth={1.75} />
+                  )}
+                </button>
+              </div>
+            </div>
+
+            {boards.length > 0 && (
+              <div className="space-y-3 rounded-lg border border-border-subtle bg-bg-secondary p-3.5">
+                <p className="text-[11px] font-medium text-text-muted">
+                  Curriculum preference
+                </p>
+
+                <div>
+                  <label
+                    htmlFor="board"
+                    className="block text-[12px] font-medium text-text-secondary"
+                  >
+                    Education board
+                  </label>
+                  <select
+                    id="board"
+                    value={boardId}
+                    onChange={(e) => {
+                      const next = e.target.value ? Number(e.target.value) : "";
+                      setBoardId(next);
+                      if (!next) {
+                        setClasses([]);
+                        setClassId("");
+                      }
+                    }}
+                    className="mt-1 block h-8 w-full rounded-md border border-border-subtle bg-surface px-2.5 text-[13px] text-text-primary focus:border-accent focus:outline-none"
+                  >
+                    {boards.map((board) => (
+                      <option key={board.id} value={board.id}>
+                        {board.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="class"
+                    className="block text-[12px] font-medium text-text-secondary"
+                  >
+                    Class
+                  </label>
+                  <select
+                    id="class"
+                    value={classId}
+                    onChange={(e) => {
+                      const next = e.target.value ? Number(e.target.value) : "";
+                      setClassId(next);
+                    }}
+                    className="mt-1 block h-8 w-full rounded-md border border-border-subtle bg-surface px-2.5 text-[13px] text-text-primary focus:border-accent focus:outline-none"
+                  >
+                    {classes.map((c) => (
+                      <option key={c.id} value={c.id}>
+                        {c.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+            )}
+
+            <button
+              type="submit"
+              disabled={submitting}
+              className="mt-1 h-9 w-full rounded-md bg-accent px-4 text-[13px] font-medium text-white hover:bg-accent-hover active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              {submitting ? "Creating account..." : "Create account"}
+            </button>
+          </form>
+        </div>
+
+        <p className="mt-5 text-center text-[13px] text-text-muted">
           Already have an account?{" "}
           <Link
             href="/login"
-            className="font-semibold text-indigo-600 hover:text-indigo-700"
+            className="font-medium text-text-secondary hover:text-text-primary"
           >
-            Sign in
+            Log in
           </Link>
         </p>
       </div>

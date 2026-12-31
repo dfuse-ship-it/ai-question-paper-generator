@@ -170,34 +170,30 @@ export default function PyqLibraryClient() {
   };
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6">
+    <div className="mx-auto max-w-5xl space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <span className="inline-flex items-center rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-xs font-medium text-indigo-700">
-            Verified PYQ Library
-          </span>
-          <h1 className="mt-2 text-2xl font-semibold tracking-tight text-slate-900">
-            Previous-Year Question Paper Library
+          <h1 className="text-[22px] font-semibold text-text-primary">
+            Previous-year question paper library
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
-            Browse verified official question papers and approved extracted
-            questions separated cleanly by board, class, subject, and year.
+          <p className="mt-1 text-[13px] text-text-secondary">
+            Browse verified papers or upload your own PDF or photo for AI classification.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
             onClick={() => setShowUpload((prev) => !prev)}
-            className="rounded-xl border border-indigo-300 bg-white px-4 py-2 text-xs font-semibold text-indigo-700 hover:bg-indigo-50"
+            className="h-8 rounded-md border border-border-subtle bg-surface px-3 text-[12px] font-medium text-text-primary hover:border-border-strong hover:bg-surface-elevated"
           >
-            {showUpload ? "Close Upload" : "Upload Your QP (PDF / Photo)"}
+            {showUpload ? "Close upload" : "Upload QP (PDF / photo)"}
           </button>
           {user?.role === "admin" && (
             <Link
               href="/admin/pyq"
-              className="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-700"
+              className="inline-flex h-8 items-center rounded-md bg-accent px-3 text-[12px] font-medium text-white hover:bg-accent-hover"
             >
-              Upload &amp; Review PYQs
+              Upload &amp; review PYQs
             </Link>
           )}
         </div>
@@ -206,13 +202,13 @@ export default function PyqLibraryClient() {
       {showUpload && (
         <form
           onSubmit={handlePrivateUpload}
-          className="space-y-3 rounded-2xl border border-indigo-200 bg-indigo-50/40 p-5"
+          className="space-y-3 rounded-xl border border-border-subtle bg-surface p-4"
         >
           <div>
-            <h2 className="text-sm font-semibold text-slate-900">
-              Upload Your Question Paper (PDF or Photo)
+            <h2 className="text-[13px] font-semibold text-text-primary">
+              Upload your question paper (PDF or photo)
             </h2>
-            <p className="text-xs text-slate-600">
+            <p className="text-[12px] text-text-secondary">
               Private to your account. AI opens the PDF or photo and classifies
               questions against your selected syllabus.
             </p>
@@ -224,7 +220,7 @@ export default function PyqLibraryClient() {
               value={uploadTitle}
               onChange={(e) => setUploadTitle(e.target.value)}
               placeholder="Paper title (e.g. Half-Yearly 2025)"
-              className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+              className="h-8 rounded-md border border-border-subtle bg-bg-secondary px-3 text-[13px] text-text-primary placeholder:text-text-muted focus:border-accent focus:outline-none"
             />
             <input
               type="text"
@@ -232,26 +228,26 @@ export default function PyqLibraryClient() {
               value={uploadYear}
               onChange={(e) => setUploadYear(e.target.value)}
               placeholder="Year (e.g. 2025)"
-              className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+              className="h-8 rounded-md border border-border-subtle bg-bg-secondary px-3 text-[13px] text-text-primary placeholder:text-text-muted focus:border-accent focus:outline-none"
             />
             <input
               type="file"
               required
               accept=".pdf,.jpg,.jpeg,.png,.webp"
               onChange={(e) => setUploadFile(e.target.files?.[0] ?? null)}
-              className="rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-sm"
+              className="h-8 rounded-md border border-border-subtle bg-bg-secondary px-2.5 py-1 text-[12px] text-text-secondary"
             />
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <button
               type="submit"
               disabled={uploading}
-              className="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-700 disabled:opacity-60"
+              className="h-8 rounded-md bg-accent px-3.5 text-[12px] font-medium text-white hover:bg-accent-hover disabled:opacity-50"
             >
-              {uploading ? "Analyzing with AI..." : "Upload & Classify"}
+              {uploading ? "Analyzing with AI..." : "Upload & classify"}
             </button>
             {uploadStatus && (
-              <span className="text-xs font-medium text-indigo-700">
+              <span className="text-[12px] font-medium text-accent">
                 {uploadStatus}
               </span>
             )}
@@ -260,13 +256,13 @@ export default function PyqLibraryClient() {
       )}
 
       {error && (
-        <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div className="rounded-md border border-danger/30 bg-danger-soft px-3 py-2 text-[12px] text-danger">
           {error}
         </div>
       )}
 
       {/* Search & Filters */}
-      <section className="grid gap-3 rounded-2xl border border-slate-200 bg-white p-4 sm:grid-cols-4">
+      <section className="grid gap-3 rounded-xl border border-border-subtle bg-surface p-3.5 sm:grid-cols-4">
         <select
           value={boardId}
           onChange={(e) => {
@@ -279,9 +275,9 @@ export default function PyqLibraryClient() {
               setSubjects([]);
             }
           }}
-          className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+          className="h-8 rounded-md border border-border-subtle bg-bg-secondary px-2.5 text-[13px] text-text-primary focus:border-accent focus:outline-none"
         >
-          <option value="">All Boards</option>
+          <option value="">All boards</option>
           {boards.map((b) => (
             <option key={b.id} value={b.id}>
               {b.name}
@@ -298,9 +294,9 @@ export default function PyqLibraryClient() {
             setSubjectId("");
             if (!next) setSubjects([]);
           }}
-          className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm disabled:bg-slate-50"
+          className="h-8 rounded-md border border-border-subtle bg-bg-secondary px-2.5 text-[13px] text-text-primary disabled:opacity-50 focus:border-accent focus:outline-none"
         >
-          <option value="">All Classes</option>
+          <option value="">All classes</option>
           {classes.map((c) => (
             <option key={c.id} value={c.id}>
               {c.name}
@@ -314,9 +310,9 @@ export default function PyqLibraryClient() {
           onChange={(e) =>
             setSubjectId(e.target.value ? Number(e.target.value) : "")
           }
-          className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm disabled:bg-slate-50"
+          className="h-8 rounded-md border border-border-subtle bg-bg-secondary px-2.5 text-[13px] text-text-primary disabled:opacity-50 focus:border-accent focus:outline-none"
         >
-          <option value="">All Subjects</option>
+          <option value="">All subjects</option>
           {subjects.map((s) => (
             <option key={s.id} value={s.id}>
               {s.name}
@@ -328,50 +324,51 @@ export default function PyqLibraryClient() {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search title or source..."
-          className="rounded-xl border border-slate-300 px-3 py-2 text-sm"
+          className="h-8 rounded-md border border-border-subtle bg-bg-secondary px-3 text-[13px] text-text-primary placeholder:text-text-muted focus:border-accent focus:outline-none"
         />
       </section>
 
       {loading ? (
-        <div className="h-40 animate-pulse rounded-2xl bg-slate-200/70" />
+        <div className="grid gap-3 md:grid-cols-2">
+          <div className="h-32 animate-pulse rounded-xl bg-surface-elevated" />
+          <div className="h-32 animate-pulse rounded-xl bg-surface-elevated" />
+        </div>
       ) : papers.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-slate-100 text-slate-500">
-            <LibraryIcon className="h-6 w-6" />
+        <div className="rounded-xl border border-dashed border-border-subtle bg-surface p-10 text-center">
+          <div className="mx-auto flex h-9 w-9 items-center justify-center rounded-lg border border-border-subtle bg-surface-elevated text-text-muted">
+            <LibraryIcon className="h-4 w-4" />
           </div>
-          <h2 className="mt-4 text-base font-semibold text-slate-900">
-            PYQ dataset is currently empty
+          <h2 className="mt-3 text-[14px] font-medium text-text-primary">
+            PYQ dataset is empty
           </h2>
-          <p className="mx-auto mt-2 max-w-lg text-sm leading-6 text-slate-600">
+          <p className="mx-auto mt-1 max-w-md text-[13px] text-text-secondary">
             No verified previous-year question papers match your current filters.
-            We never invent previous-year papers — an administrator must upload
-            and verify official PDFs first.
           </p>
         </div>
       ) : (
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-3 md:grid-cols-2">
           {papers.map((p) => (
             <div
               key={p.id}
-              className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5"
+              className="flex flex-col justify-between rounded-xl border border-border-subtle bg-surface p-4"
             >
               <div>
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <DocumentIcon className="h-5 w-5 shrink-0 text-indigo-600" />
-                    <h2 className="text-sm font-semibold text-slate-900">
+                    <DocumentIcon className="h-4 w-4 shrink-0 text-accent" />
+                    <h2 className="text-[14px] font-medium text-text-primary">
                       {p.title}
                     </h2>
                   </div>
-                  <span className="shrink-0 rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700">
+                  <span className="shrink-0 rounded-md bg-surface-elevated px-2 py-0.5 text-[11px] font-medium text-text-secondary">
                     {p.academic_year}
                   </span>
                 </div>
-                <p className="mt-2 text-xs text-slate-600">
-                  {p.board_name} &middot; {p.class_name} &middot; {p.subject_name}
+                <p className="mt-1.5 text-[12px] text-text-secondary">
+                  {p.board_name} · {p.class_name} · {p.subject_name}
                 </p>
-                <p className="mt-1 text-xs text-slate-500">
-                  Source: {p.source_name} &middot; {p.page_count} page(s) &middot;{" "}
+                <p className="mt-0.5 text-[11px] text-text-muted">
+                  Source: {p.source_name} · {p.page_count} page(s) ·{" "}
                   {p.approved_question_count} approved question(s)
                 </p>
               </div>
@@ -379,14 +376,14 @@ export default function PyqLibraryClient() {
                 <button
                   type="button"
                   onClick={() => handleOpenDetail(p.id)}
-                  className="rounded-lg bg-indigo-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700"
+                  className="h-7 rounded-md bg-accent px-3 text-[12px] font-medium text-white hover:bg-accent-hover"
                 >
-                  View Questions
+                  View questions
                 </button>
                 <button
                   type="button"
                   onClick={() => api.openPyqPdfInNewTab(p.id)}
-                  className="rounded-lg border border-slate-300 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                  className="h-7 rounded-md border border-border-subtle bg-transparent px-3 text-[12px] font-medium text-text-secondary hover:border-border-strong hover:text-text-primary"
                 >
                   Open PDF
                 </button>
@@ -397,66 +394,65 @@ export default function PyqLibraryClient() {
       )}
 
       {selectedDetail && (
-        <section className="space-y-4 rounded-2xl border border-indigo-200 bg-white p-6">
-          <div className="flex items-center justify-between">
+        <section className="space-y-4 rounded-xl border border-border-strong bg-surface p-5">
+          <div className="flex items-center justify-between border-b border-border-subtle pb-3">
             <div>
-              <h2 className="text-base font-semibold text-slate-900">
-                {selectedDetail.title} — Approved Questions
+              <h2 className="text-[15px] font-semibold text-text-primary">
+                {selectedDetail.title} — Extracted questions
               </h2>
-              <p className="text-xs text-slate-500">
-                {selectedDetail.board_name} &middot; {selectedDetail.class_name}{" "}
-                &middot; {selectedDetail.subject_name} ({selectedDetail.academic_year})
+              <p className="text-[12px] text-text-muted">
+                {selectedDetail.board_name} · {selectedDetail.class_name} ·{" "}
+                {selectedDetail.subject_name} ({selectedDetail.academic_year})
               </p>
             </div>
             <button
               type="button"
               onClick={() => setSelectedDetail(null)}
-              className="text-xs font-medium text-slate-500 hover:text-slate-800"
+              className="text-[12px] font-medium text-text-muted hover:text-text-primary"
             >
               Close
             </button>
           </div>
           {selectedDetail.extracted_questions.length === 0 ? (
-            <p className="rounded-xl border border-dashed border-slate-300 p-6 text-center text-sm text-slate-500">
-              No questions have been approved for this paper yet.
+            <p className="rounded-lg border border-dashed border-border-subtle p-6 text-center text-[13px] text-text-muted">
+              No questions have been extracted or approved for this paper yet.
             </p>
           ) : (
-            <div className="space-y-3">
+            <div className="divide-y divide-border-subtle rounded-lg border border-border-subtle bg-bg-secondary">
               {selectedDetail.extracted_questions.map((q) => (
-                <div
-                  key={q.id}
-                  className="rounded-xl border border-slate-200 bg-slate-50 p-4"
-                >
-                  <div className="flex flex-wrap items-center gap-2 text-xs">
-                    <span className="font-semibold text-slate-900">
+                <div key={q.id} className="p-3.5">
+                  <div className="flex flex-wrap items-center gap-2 text-[11px]">
+                    <span className="font-semibold text-text-primary">
                       {q.section_code ? `${q.section_code} · ` : ""}Q
                       {q.question_number}
                     </span>
-                    <span className="rounded-full bg-white px-2 py-0.5 text-slate-700">
-                      {q.question_type} &middot; {q.marks}m
+                    <span className="rounded bg-surface-elevated px-2 py-0.5 text-text-secondary">
+                      {q.question_type} · {q.marks}m
                     </span>
                     {q.chapter_name && (
-                      <span className="rounded-full bg-indigo-50 px-2 py-0.5 text-indigo-700">
+                      <span className="rounded bg-accent-soft px-2 py-0.5 text-accent">
                         {q.chapter_name}
                       </span>
                     )}
-                    <span className="rounded-full bg-white px-2 py-0.5 text-slate-600">
-                      {q.difficulty} &middot; {q.competency}
+                    <span className="rounded bg-surface-elevated px-2 py-0.5 text-text-muted">
+                      {q.difficulty} · {q.competency}
                     </span>
                     {q.is_out_of_syllabus && (
-                      <span className="rounded-full bg-red-100 px-2 py-0.5 font-medium text-red-700">
-                        Out of Syllabus
+                      <span className="rounded bg-danger-soft px-2 py-0.5 font-medium text-danger">
+                        Out of syllabus
                       </span>
                     )}
                   </div>
                   {q.syllabus_match_note && (
-                    <p className="mt-1 text-[11px] text-slate-500">
+                    <p className="mt-1 text-[11px] text-text-muted">
                       {q.syllabus_match_note}
                     </p>
                   )}
-                  <p className="mt-2 text-sm text-slate-800">{q.question_text}</p>
+                  <p className="mt-2 text-[13px] text-text-primary">
+                    {q.question_text}
+                  </p>
                   {q.options_json && q.options_json.length > 0 && (
-                    <ul className="mt-2 grid gap-1 pl-4 text-xs text-slate-600 sm:grid-cols-2">
+                    <ul className="mt-2 grid gap-1 pl-4 text-[12px] text-text-secondary sm:grid-cols-2">
                       {q.options_json.map((opt, idx) => (
                         <li key={idx}>{opt}</li>
                       ))}

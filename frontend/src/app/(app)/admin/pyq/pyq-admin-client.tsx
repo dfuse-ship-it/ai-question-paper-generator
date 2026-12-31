@@ -301,13 +301,13 @@ export default function PyqAdminClient() {
   return (
     <div className="mx-auto max-w-6xl space-y-6">
       <div>
-        <span className="inline-flex items-center rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-xs font-medium text-indigo-700">
-          PDF Extraction &amp; Human Review Queue
+        <span className="inline-flex items-center rounded-md border border-accent/20 bg-accent-soft px-2.5 py-0.5 text-[11px] font-medium text-accent">
+          PDF extraction &amp; human review queue
         </span>
-        <h1 className="mt-2 text-2xl font-semibold tracking-tight text-slate-900">
-          PYQ Upload &amp; Question Review
+        <h1 className="mt-2 text-[22px] font-semibold tracking-tight text-text-primary">
+          PYQ upload &amp; question review
         </h1>
-        <p className="mt-1 text-sm text-slate-600">
+        <p className="mt-1 text-[13px] text-text-secondary">
           Upload official question papers or marking schemes (PDF), extract text
           with PyMuPDF, detect scanned pages, classify questions, and approve
           them before they appear in the student library.
@@ -315,17 +315,17 @@ export default function PyqAdminClient() {
       </div>
 
       {message && (
-        <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">
+        <div className="rounded-lg border border-success/25 bg-success-soft px-3.5 py-2.5 text-[13px] text-success">
           {message}
         </div>
       )}
       {warning && (
-        <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+        <div className="rounded-lg border border-warning/25 bg-warning-soft px-3.5 py-2.5 text-[13px] text-warning">
           {warning}
         </div>
       )}
       {error && (
-        <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div className="rounded-lg border border-danger/25 bg-danger-soft px-3.5 py-2.5 text-[13px] text-danger">
           {error}
         </div>
       )}
@@ -333,13 +333,13 @@ export default function PyqAdminClient() {
       {/* Upload Form */}
       <form
         onSubmit={handleUpload}
-        className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6"
+        className="space-y-4 rounded-xl border border-border-subtle bg-surface p-5"
       >
-        <h2 className="text-base font-semibold text-slate-900">
-          Upload Question Paper / Marking Scheme PDF
+        <h2 className="text-[14px] font-medium text-text-primary">
+          Upload question paper / marking scheme PDF
         </h2>
 
-        <div className="grid gap-4 sm:grid-cols-3">
+        <div className="grid gap-3 sm:grid-cols-3">
           <select
             required
             value={boardId}
@@ -356,7 +356,7 @@ export default function PyqAdminClient() {
               setSubjectId(firstSub?.id ?? "");
               setSyllabusId("");
             }}
-            className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+            className="h-9 rounded-md border border-border-subtle bg-bg-secondary px-3 text-[13px] text-text-primary focus:border-accent focus:outline-none"
           >
             {boards.map((b) => (
               <option key={b.id} value={b.id}>
@@ -377,7 +377,7 @@ export default function PyqAdminClient() {
               setSubjectId(firstSub?.id ?? "");
               setSyllabusId("");
             }}
-            className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+            className="h-9 rounded-md border border-border-subtle bg-bg-secondary px-3 text-[13px] text-text-primary focus:border-accent focus:outline-none"
           >
             {filteredClasses.map((c) => (
               <option key={c.id} value={c.id}>
@@ -393,7 +393,7 @@ export default function PyqAdminClient() {
               setSubjectId(Number(e.target.value));
               setSyllabusId("");
             }}
-            className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+            className="h-9 rounded-md border border-border-subtle bg-bg-secondary px-3 text-[13px] text-text-primary focus:border-accent focus:outline-none"
           >
             {filteredSubjects.map((s) => (
               <option key={s.id} value={s.id}>
@@ -403,68 +403,68 @@ export default function PyqAdminClient() {
           </select>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-4">
+        <div className="grid gap-3 sm:grid-cols-4">
           <input
             required
             placeholder="Paper title (e.g., TN 10th Science Public Exam 2024)"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            className="rounded-xl border border-slate-300 px-3 py-2 text-sm sm:col-span-2"
+            className="h-9 rounded-md border border-border-subtle bg-bg-secondary px-3 text-[13px] text-text-primary placeholder:text-text-muted focus:border-accent focus:outline-none sm:col-span-2"
           />
           <input
             required
             placeholder="Year (e.g., 2024)"
             value={academicYear}
             onChange={(e) => setAcademicYear(e.target.value)}
-            className="rounded-xl border border-slate-300 px-3 py-2 text-sm"
+            className="h-9 rounded-md border border-border-subtle bg-bg-secondary px-3 text-[13px] text-text-primary placeholder:text-text-muted focus:border-accent focus:outline-none"
           />
           <select
             value={examType}
             onChange={(e) => setExamType(e.target.value)}
-            className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+            className="h-9 rounded-md border border-border-subtle bg-bg-secondary px-3 text-[13px] text-text-primary focus:border-accent focus:outline-none"
           >
-            <option value="public_exam">Public Exam</option>
-            <option value="half_yearly">Half Yearly</option>
+            <option value="public_exam">Public exam</option>
+            <option value="half_yearly">Half yearly</option>
             <option value="quarterly">Quarterly</option>
-            <option value="revision_test">Revision Test</option>
-            <option value="model_paper">Model Paper</option>
+            <option value="revision_test">Revision test</option>
+            <option value="model_paper">Model paper</option>
           </select>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-4">
+        <div className="grid gap-3 sm:grid-cols-4">
           <select
             value={documentKind}
             onChange={(e) =>
               setDocumentKind(e.target.value as "question_paper" | "marking_scheme")
             }
-            className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+            className="h-9 rounded-md border border-border-subtle bg-bg-secondary px-3 text-[13px] text-text-primary focus:border-accent focus:outline-none"
           >
-            <option value="question_paper">Question Paper</option>
-            <option value="marking_scheme">Marking Scheme</option>
+            <option value="question_paper">Question paper</option>
+            <option value="marking_scheme">Marking scheme</option>
           </select>
           <select
             value={licenseType}
             onChange={(e) => setLicenseType(e.target.value as LicenseType)}
-            className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+            className="h-9 rounded-md border border-border-subtle bg-bg-secondary px-3 text-[13px] text-text-primary focus:border-accent focus:outline-none"
           >
-            <option value="official_public">Official Public</option>
-            <option value="open_license">Open License</option>
+            <option value="official_public">Official public</option>
+            <option value="open_license">Open license</option>
             <option value="licensed">Licensed</option>
-            <option value="private_upload">Private (Admin/Owner Only)</option>
+            <option value="private_upload">Private (admin/owner only)</option>
           </select>
           <input
             required
             placeholder="Source name (e.g., DGE Tamil Nadu)"
             value={sourceName}
             onChange={(e) => setSourceName(e.target.value)}
-            className="rounded-xl border border-slate-300 px-3 py-2 text-sm"
+            className="h-9 rounded-md border border-border-subtle bg-bg-secondary px-3 text-[13px] text-text-primary placeholder:text-text-muted focus:border-accent focus:outline-none"
           />
           <select
             value={syllabusId}
             onChange={(e) =>
               setSyllabusId(e.target.value ? Number(e.target.value) : "")
             }
-            className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+            className="h-9 rounded-md border border-border-subtle bg-bg-secondary px-3 text-[13px] text-text-primary focus:border-accent focus:outline-none"
           >
             <option value="">Auto-match verified syllabus</option>
             {filteredSyllabuses.map((s) => (
@@ -475,18 +475,18 @@ export default function PyqAdminClient() {
           </select>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-4">
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-dashed border-border-subtle bg-bg-secondary p-4">
           <input
             required
             type="file"
             accept=".pdf,application/pdf"
             onChange={(e) => setPdfFile(e.target.files?.[0] ?? null)}
-            className="text-sm text-slate-700 file:mr-4 file:rounded-lg file:border-0 file:bg-indigo-50 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-indigo-700 hover:file:bg-indigo-100"
+            className="text-[13px] text-text-secondary file:mr-4 file:rounded-md file:border-0 file:bg-accent-soft file:px-3 file:py-1.5 file:text-[12px] file:font-medium file:text-accent hover:file:opacity-90"
           />
           <button
             type="submit"
             disabled={uploading}
-            className="rounded-xl bg-indigo-600 px-5 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60"
+            className="inline-flex h-8 items-center rounded-md bg-accent px-4 text-[13px] font-medium text-white hover:bg-accent-hover active:scale-[0.99] disabled:opacity-50"
           >
             {uploading ? "Uploading..." : "Upload PDF"}
           </button>
@@ -494,83 +494,83 @@ export default function PyqAdminClient() {
       </form>
 
       {/* Uploaded Papers List */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-6">
-        <h2 className="text-base font-semibold text-slate-900">
-          Uploaded Papers ({papers.length})
+      <section className="rounded-xl border border-border-subtle bg-surface p-5">
+        <h2 className="text-[14px] font-medium text-text-primary">
+          Uploaded papers ({papers.length})
         </h2>
         {papers.length === 0 ? (
-          <p className="mt-4 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-6 text-center text-sm text-slate-600">
+          <p className="mt-4 rounded-lg border border-dashed border-border-subtle bg-bg-secondary p-6 text-center text-[13px] text-text-secondary">
             No previous-year question papers uploaded yet. Upload a PDF above to start.
           </p>
         ) : (
-          <div className="mt-4 space-y-3">
+          <div className="mt-3 space-y-2.5">
             {papers.map((p) => (
               <div
                 key={p.id}
-                className="rounded-xl border border-slate-200 bg-slate-50 p-4"
+                className="rounded-lg border border-border-subtle bg-bg-secondary p-4"
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <p className="font-semibold text-slate-900">{p.title}</p>
-                      <span className="rounded-full bg-slate-200 px-2 py-0.5 text-[11px] font-medium text-slate-700">
+                      <p className="text-[13px] font-medium text-text-primary">{p.title}</p>
+                      <span className="inline-flex rounded-md bg-surface-elevated px-2 py-0.5 text-[11px] font-medium text-text-secondary">
                         {p.academic_year}
                       </span>
                       <span
-                        className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                        className={`inline-flex rounded-md px-2 py-0.5 text-[11px] font-medium ${
                           p.is_scanned
-                            ? "bg-amber-100 text-amber-800"
-                            : "bg-sky-50 text-sky-700"
+                            ? "bg-warning-soft text-warning"
+                            : "bg-accent-soft text-accent"
                         }`}
                       >
                         {p.is_scanned
-                          ? "Scanned / OCR Needed"
+                          ? "Scanned / OCR needed"
                           : p.extraction_method === "pending"
                           ? "Not analyzed"
                           : p.extraction_method}
                       </span>
                       <span
-                        className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                        className={`inline-flex rounded-md px-2 py-0.5 text-[11px] font-medium ${
                           p.verification_status === "verified"
-                            ? "bg-emerald-50 text-emerald-700"
-                            : "bg-amber-50 text-amber-700"
+                            ? "bg-success-soft text-success"
+                            : "bg-warning-soft text-warning"
                         }`}
                       >
                         {p.verification_status}
                       </span>
                     </div>
-                    <p className="mt-1 text-xs text-slate-600">
+                    <p className="mt-1 text-[12px] text-text-secondary">
                       {p.board_name} &middot; {p.class_name} &middot;{" "}
                       {p.subject_name} &middot; {p.page_count} pg &middot;{" "}
                       {formatBytes(p.file_size_bytes)} &middot;{" "}
                       {p.license_type}
                     </p>
-                    <p className="mt-1 text-xs text-slate-500">
+                    <p className="mt-1 text-[12px] text-text-muted">
                       Questions: {p.question_count} total ({p.approved_question_count}{" "}
                       approved, {p.pending_question_count} pending review)
                     </p>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-2 text-xs">
+                  <div className="flex flex-wrap items-center gap-2 text-[12px]">
                     <button
                       type="button"
                       disabled={busyId === p.id}
                       onClick={() => handleAnalyze(p.id)}
-                      className="rounded-lg bg-indigo-600 px-3 py-1.5 font-semibold text-white hover:bg-indigo-700 disabled:opacity-60"
+                      className="inline-flex h-7 items-center rounded-md bg-accent px-2.5 font-medium text-white hover:bg-accent-hover disabled:opacity-50"
                     >
                       {busyId === p.id ? "Analyzing..." : "Analyze PDF"}
                     </button>
                     <button
                       type="button"
                       onClick={() => openReviewQueue(p.id)}
-                      className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-medium text-slate-700 hover:bg-slate-100"
+                      className="inline-flex h-7 items-center rounded-md border border-border-subtle bg-transparent px-2.5 font-medium text-text-secondary hover:border-border-strong hover:bg-surface-hover hover:text-text-primary"
                     >
-                      Review Queue
+                      Review queue
                     </button>
                     <button
                       type="button"
                       onClick={() => api.openPyqPdfInNewTab(p.id)}
-                      className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-medium text-slate-700 hover:bg-slate-100"
+                      className="inline-flex h-7 items-center rounded-md border border-border-subtle bg-transparent px-2.5 font-medium text-text-secondary hover:border-border-strong hover:bg-surface-hover hover:text-text-primary"
                     >
                       PDF
                     </button>
@@ -582,9 +582,9 @@ export default function PyqAdminClient() {
                           await reloadPapers();
                           setMessage(`Verified "${p.title}".`);
                         }}
-                        className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 font-semibold text-emerald-700 hover:bg-emerald-100"
+                        className="inline-flex h-7 items-center rounded-md border border-success/25 bg-success-soft px-2.5 font-medium text-success hover:opacity-90"
                       >
-                        Verify Paper
+                        Verify paper
                       </button>
                     ) : (
                       <button
@@ -593,7 +593,7 @@ export default function PyqAdminClient() {
                           await api.admin.verifyPyqPaper(p.id, "draft");
                           await reloadPapers();
                         }}
-                        className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-1.5 font-medium text-amber-800"
+                        className="inline-flex h-7 items-center rounded-md border border-warning/25 bg-warning-soft px-2.5 font-medium text-warning hover:opacity-90"
                       >
                         Unverify
                       </button>
@@ -605,7 +605,7 @@ export default function PyqAdminClient() {
                         if (selectedPaper?.id === p.id) setSelectedPaper(null);
                         await reloadPapers();
                       }}
-                      className="px-2 py-1.5 font-medium text-red-600 hover:underline"
+                      className="px-2 py-1 font-medium text-danger hover:underline"
                     >
                       Delete
                     </button>
@@ -619,13 +619,13 @@ export default function PyqAdminClient() {
 
       {/* Review & Approval Queue Drawer/Section */}
       {selectedPaper && (
-        <section className="space-y-4 rounded-2xl border border-indigo-200 bg-white p-6">
+        <section className="space-y-4 rounded-xl border border-border-strong bg-surface p-5">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <h2 className="text-base font-semibold text-slate-900">
-                Review Queue: {selectedPaper.title}
+              <h2 className="text-[14px] font-medium text-text-primary">
+                Review queue: {selectedPaper.title}
               </h2>
-              <p className="mt-1 text-xs text-slate-600">
+              <p className="mt-1 text-[12px] text-text-secondary">
                 {selectedPaper.extraction_notes || "Inspect and approve extracted questions."}
               </p>
             </div>
@@ -634,15 +634,15 @@ export default function PyqAdminClient() {
                 <button
                   type="button"
                   onClick={handleBulkApprovePending}
-                  className="rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700"
+                  className="inline-flex h-7 items-center rounded-md border border-success/25 bg-success-soft px-2.5 text-[12px] font-medium text-success hover:opacity-90"
                 >
-                  Approve All Pending ({selectedPaper.pending_question_count})
+                  Approve all pending ({selectedPaper.pending_question_count})
                 </button>
               )}
               <button
                 type="button"
                 onClick={() => setSelectedPaper(null)}
-                className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-600"
+                className="inline-flex h-7 items-center rounded-md border border-border-subtle bg-transparent px-2.5 text-[12px] font-medium text-text-secondary hover:bg-surface-hover hover:text-text-primary"
               >
                 Close
               </button>
@@ -652,25 +652,25 @@ export default function PyqAdminClient() {
           {/* Manual Question Entry (useful for scanned PDFs) */}
           <form
             onSubmit={handleAddManualQuestion}
-            className="grid gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:grid-cols-6"
+            className="grid gap-2.5 rounded-lg border border-border-subtle bg-bg-secondary p-3.5 sm:grid-cols-6"
           >
             <input
               value={mSection}
               onChange={(e) => setMSection(e.target.value)}
               placeholder="Part I"
-              className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+              className="h-8 rounded-md border border-border-subtle bg-surface px-2.5 text-[12px] text-text-primary placeholder:text-text-muted focus:border-accent focus:outline-none"
             />
             <input
               required
               value={mNum}
               onChange={(e) => setMNum(e.target.value)}
               placeholder="Q#"
-              className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+              className="h-8 rounded-md border border-border-subtle bg-surface px-2.5 text-[12px] text-text-primary placeholder:text-text-muted focus:border-accent focus:outline-none"
             />
             <select
               value={mType}
               onChange={(e) => setMType(e.target.value)}
-              className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+              className="h-8 rounded-md border border-border-subtle bg-surface px-2.5 text-[12px] text-text-primary focus:border-accent focus:outline-none"
             >
               {QUESTION_TYPES.map((qt) => (
                 <option key={qt} value={qt}>
@@ -684,7 +684,7 @@ export default function PyqAdminClient() {
               value={mMarks}
               onChange={(e) => setMMarks(Number(e.target.value))}
               placeholder="Marks"
-              className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+              className="h-8 rounded-md border border-border-subtle bg-surface px-2.5 text-[12px] text-text-primary focus:border-accent focus:outline-none"
             />
             <input
               type="number"
@@ -692,13 +692,13 @@ export default function PyqAdminClient() {
               value={mPage}
               onChange={(e) => setMPage(Number(e.target.value))}
               placeholder="Page"
-              className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+              className="h-8 rounded-md border border-border-subtle bg-surface px-2.5 text-[12px] text-text-primary focus:border-accent focus:outline-none"
             />
             <button
               type="submit"
-              className="rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white"
+              className="inline-flex h-8 items-center justify-center rounded-md bg-accent px-3 text-[12px] font-medium text-white hover:bg-accent-hover"
             >
-              + Add Question
+              + Add question
             </button>
             <textarea
               required
@@ -706,20 +706,20 @@ export default function PyqAdminClient() {
               value={mText}
               onChange={(e) => setMText(e.target.value)}
               placeholder="Manually add a question (e.g., from a scanned PDF page)..."
-              className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:col-span-6"
+              className="rounded-md border border-border-subtle bg-surface px-3 py-2 text-[12px] text-text-primary placeholder:text-text-muted focus:border-accent focus:outline-none sm:col-span-6"
             />
           </form>
 
           {selectedPaper.extracted_questions.length === 0 ? (
-            <p className="rounded-xl border border-dashed border-slate-300 p-6 text-center text-sm text-slate-500">
+            <p className="rounded-lg border border-dashed border-border-subtle p-6 text-center text-[13px] text-text-muted">
               No extracted questions yet. Click &quot;Analyze PDF&quot; or add questions manually above.
             </p>
           ) : (
-            <div className="space-y-3">
+            <div className="space-y-2.5">
               {selectedPaper.extracted_questions.map((q) => (
                 <div
                   key={q.id}
-                  className="rounded-xl border border-slate-200 bg-white p-4"
+                  className="rounded-lg border border-border-subtle bg-bg-secondary p-4"
                 >
                   {editingId === q.id ? (
                     <div className="space-y-3">
@@ -730,7 +730,7 @@ export default function PyqAdminClient() {
                             setEditDraft({ ...editDraft, section_code: e.target.value })
                           }
                           placeholder="Section"
-                          className="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs"
+                          className="h-8 rounded-md border border-border-subtle bg-surface px-2.5 text-[12px] text-text-primary placeholder:text-text-muted focus:border-accent focus:outline-none"
                         />
                         <input
                           value={editDraft.question_number ?? ""}
@@ -738,14 +738,14 @@ export default function PyqAdminClient() {
                             setEditDraft({ ...editDraft, question_number: e.target.value })
                           }
                           placeholder="Q#"
-                          className="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs"
+                          className="h-8 rounded-md border border-border-subtle bg-surface px-2.5 text-[12px] text-text-primary placeholder:text-text-muted focus:border-accent focus:outline-none"
                         />
                         <select
                           value={editDraft.question_type ?? "Short Answer"}
                           onChange={(e) =>
                             setEditDraft({ ...editDraft, question_type: e.target.value })
                           }
-                          className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                          className="h-8 rounded-md border border-border-subtle bg-surface px-2.5 text-[12px] text-text-primary focus:border-accent focus:outline-none"
                         >
                           {QUESTION_TYPES.map((qt) => (
                             <option key={qt} value={qt}>
@@ -760,7 +760,7 @@ export default function PyqAdminClient() {
                           onChange={(e) =>
                             setEditDraft({ ...editDraft, marks: Number(e.target.value) })
                           }
-                          className="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs"
+                          className="h-8 rounded-md border border-border-subtle bg-surface px-2.5 text-[12px] text-text-primary focus:border-accent focus:outline-none"
                         />
                       </div>
                       <textarea
@@ -769,7 +769,7 @@ export default function PyqAdminClient() {
                         onChange={(e) =>
                           setEditDraft({ ...editDraft, question_text: e.target.value })
                         }
-                        className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
+                        className="w-full rounded-md border border-border-subtle bg-surface px-3 py-2 text-[12px] text-text-primary focus:border-accent focus:outline-none"
                       />
                       <div className="grid gap-2 sm:grid-cols-4">
                         <select
@@ -780,7 +780,7 @@ export default function PyqAdminClient() {
                               chapter_id: e.target.value ? Number(e.target.value) : null,
                             })
                           }
-                          className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                          className="h-8 rounded-md border border-border-subtle bg-surface px-2.5 text-[12px] text-text-primary focus:border-accent focus:outline-none"
                         >
                           <option value="">Select chapter...</option>
                           {syllabusChapters.map((ch) => (
@@ -794,8 +794,8 @@ export default function PyqAdminClient() {
                           onChange={(e) =>
                             setEditDraft({ ...editDraft, topic: e.target.value })
                           }
-                          placeholder="Topic / Concept"
-                          className="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs"
+                          placeholder="Topic / concept"
+                          className="h-8 rounded-md border border-border-subtle bg-surface px-2.5 text-[12px] text-text-primary placeholder:text-text-muted focus:border-accent focus:outline-none"
                         />
                         <select
                           value={editDraft.difficulty ?? "medium"}
@@ -805,7 +805,7 @@ export default function PyqAdminClient() {
                               difficulty: e.target.value as DifficultyLevel,
                             })
                           }
-                          className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                          className="h-8 rounded-md border border-border-subtle bg-surface px-2.5 text-[12px] text-text-primary focus:border-accent focus:outline-none"
                         >
                           <option value="easy">Easy</option>
                           <option value="medium">Medium</option>
@@ -819,7 +819,7 @@ export default function PyqAdminClient() {
                               competency: e.target.value as CompetencyLevel,
                             })
                           }
-                          className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                          className="h-8 rounded-md border border-border-subtle bg-surface px-2.5 text-[12px] text-text-primary focus:border-accent focus:outline-none"
                         >
                           <option value="knowledge">Knowledge</option>
                           <option value="understanding">Understanding</option>
@@ -835,62 +835,62 @@ export default function PyqAdminClient() {
                           setEditDraft({ ...editDraft, answer_text: e.target.value })
                         }
                         placeholder="Answer / marking key (optional)"
-                        className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
+                        className="w-full rounded-md border border-border-subtle bg-surface px-3 py-2 text-[12px] text-text-primary placeholder:text-text-muted focus:border-accent focus:outline-none"
                       />
-                      <div className="flex justify-end gap-2 text-xs">
+                      <div className="flex justify-end gap-2 text-[12px]">
                         <button
                           type="button"
                           onClick={() => setEditingId(null)}
-                          className="rounded-lg border border-slate-300 px-3 py-1.5 text-slate-600"
+                          className="inline-flex h-7 items-center rounded-md border border-border-subtle bg-transparent px-2.5 text-text-secondary hover:bg-surface-hover hover:text-text-primary"
                         >
                           Cancel
                         </button>
                         <button
                           type="button"
                           onClick={() => saveEdit(q.id)}
-                          className="rounded-lg bg-indigo-600 px-3 py-1.5 font-semibold text-white"
+                          className="inline-flex h-7 items-center rounded-md bg-accent px-3 font-medium text-white hover:bg-accent-hover"
                         >
-                          Save Changes
+                          Save changes
                         </button>
                       </div>
                     </div>
                   ) : (
                     <div className="space-y-2">
-                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-semibold text-slate-900">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-[12px]">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="font-medium text-text-primary">
                             {q.section_code ? `${q.section_code} · ` : ""}Q
                             {q.question_number}
                           </span>
-                          <span className="rounded-full bg-slate-100 px-2 py-0.5 text-slate-700">
+                          <span className="inline-flex rounded-md bg-surface-elevated px-2 py-0.5 text-[11px] text-text-secondary">
                             {q.question_type} &middot; {q.marks}m
                           </span>
-                          <span className="rounded-full bg-indigo-50 px-2 py-0.5 text-indigo-700">
+                          <span className="inline-flex rounded-md bg-accent-soft px-2 py-0.5 text-[11px] text-accent">
                             {q.chapter_name || "Unmapped chapter"}
                           </span>
-                          <span className="rounded-full bg-slate-100 px-2 py-0.5 text-slate-600">
+                          <span className="inline-flex rounded-md bg-surface-elevated px-2 py-0.5 text-[11px] text-text-secondary">
                             {q.difficulty} &middot; {q.competency}
                           </span>
-                          <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] text-slate-500">
+                          <span className="inline-flex rounded-md bg-surface-elevated px-2 py-0.5 text-[10px] text-text-muted">
                             {q.classification_source}
                           </span>
                           <span
-                            className={`rounded-full px-2 py-0.5 font-semibold ${
+                            className={`inline-flex rounded-md px-2 py-0.5 text-[11px] font-medium ${
                               q.verification_status === "approved"
-                                ? "bg-emerald-50 text-emerald-700"
+                                ? "bg-success-soft text-success"
                                 : q.verification_status === "rejected"
-                                ? "bg-red-50 text-red-700"
-                                : "bg-amber-50 text-amber-700"
+                                ? "bg-danger-soft text-danger"
+                                : "bg-warning-soft text-warning"
                             }`}
                           >
                             {q.verification_status}
                           </span>
                         </div>
-                        <div className="flex items-center gap-2">
+                        <div className="flex items-center gap-2.5">
                           <button
                             type="button"
                             onClick={() => startEdit(q)}
-                            className="font-medium text-indigo-600 hover:underline"
+                            className="font-medium text-accent hover:underline"
                           >
                             Edit
                           </button>
@@ -903,7 +903,7 @@ export default function PyqAdminClient() {
                               await reloadPapers();
                               await openReviewQueue(selectedPaper.id);
                             }}
-                            className="font-semibold text-emerald-700 hover:underline"
+                            className="font-medium text-success hover:underline"
                           >
                             Approve
                           </button>
@@ -916,7 +916,7 @@ export default function PyqAdminClient() {
                               await reloadPapers();
                               await openReviewQueue(selectedPaper.id);
                             }}
-                            className="font-medium text-amber-700 hover:underline"
+                            className="font-medium text-warning hover:underline"
                           >
                             Reject
                           </button>
@@ -927,22 +927,22 @@ export default function PyqAdminClient() {
                               await reloadPapers();
                               await openReviewQueue(selectedPaper.id);
                             }}
-                            className="font-medium text-red-600 hover:underline"
+                            className="font-medium text-danger hover:underline"
                           >
                             Delete
                           </button>
                         </div>
                       </div>
-                      <p className="text-sm text-slate-800">{q.question_text}</p>
+                      <p className="text-[13px] text-text-primary">{q.question_text}</p>
                       {q.options_json && q.options_json.length > 0 && (
-                        <ul className="grid gap-1 pl-4 text-xs text-slate-600 sm:grid-cols-2">
+                        <ul className="grid gap-1 pl-4 text-[12px] text-text-secondary sm:grid-cols-2">
                           {q.options_json.map((opt, idx) => (
                             <li key={idx}>{opt}</li>
                           ))}
                         </ul>
                       )}
                       {q.topic && (
-                        <p className="text-xs text-slate-500">
+                        <p className="text-[12px] text-text-muted">
                           Concept: {q.topic}
                           {q.sub_topic ? ` — ${q.sub_topic}` : ""}
                           {q.source_page ? ` · Page ${q.source_page}` : ""}

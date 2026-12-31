@@ -87,81 +87,85 @@ export default function SelectCurriculumPage() {
   if (loading || !user) return null;
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-[#f0f4f9] px-4 py-12">
-      <div className="w-full max-w-lg rounded-3xl border border-slate-200/80 bg-white p-8 shadow-sm sm:p-10">
-        <div className="flex items-center gap-2.5">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-600 text-white">
-            <BookOpenIcon className="h-5 w-5" />
-          </div>
-          <div>
-            <p className="text-base font-semibold text-slate-900">
-              Choose your curriculum
-            </p>
-            <p className="text-xs text-slate-500">
-              Signed in as {user.email}
-            </p>
+    <div className="flex min-h-screen flex-col items-center justify-center bg-bg-primary px-4 py-12">
+      <div className="w-full max-w-[400px]">
+        <div className="mb-6 flex justify-center">
+          <div className="flex items-center gap-2 text-text-primary">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent text-white">
+              <BookOpenIcon className="h-4 w-4" />
+            </div>
+            <span className="text-[15px] font-semibold tracking-tight">
+              PaperForge
+            </span>
           </div>
         </div>
 
-        <p className="mt-4 text-sm text-slate-600">
-          Select your education board and class before entering. You can access
-          any subject inside the platform.
-        </p>
+        <div className="rounded-xl border border-border-subtle bg-surface p-6">
+          <h1 className="text-[20px] font-semibold tracking-tight text-text-primary">
+            Select your curriculum
+          </h1>
+          <p className="mt-1 text-[13px] text-text-secondary">
+            Signed in as {user.email}. Choose your board and class — you can
+            access any subject inside.
+          </p>
 
-        {error && (
-          <div className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
-            {error}
-          </div>
-        )}
+          {error && (
+            <div className="mt-4 rounded-md border border-danger/30 bg-danger-soft px-3 py-2 text-[12px] text-danger">
+              {error}
+            </div>
+          )}
 
-        <form onSubmit={handleContinue} className="mt-6 space-y-4">
-          <div>
-            <label className="block text-sm font-medium text-slate-700">
-              Education Board
-            </label>
-            <select
-              value={boardId}
-              onChange={(e) => {
-                setBoardId(e.target.value ? Number(e.target.value) : "");
-                setClassId("");
-              }}
-              className="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/20"
+          <form onSubmit={handleContinue} className="mt-5 space-y-4">
+            <div className="space-y-3 rounded-lg border border-border-subtle bg-bg-secondary p-3.5">
+              <div>
+                <label className="block text-[12px] font-medium text-text-secondary">
+                  Education board
+                </label>
+                <select
+                  value={boardId}
+                  onChange={(e) => {
+                    setBoardId(e.target.value ? Number(e.target.value) : "");
+                    setClassId("");
+                  }}
+                  className="mt-1 block h-8 w-full rounded-md border border-border-subtle bg-surface px-2.5 text-[13px] text-text-primary focus:border-accent focus:outline-none"
+                >
+                  {boards.map((b) => (
+                    <option key={b.id} value={b.id}>
+                      {b.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-[12px] font-medium text-text-secondary">
+                  Class
+                </label>
+                <select
+                  value={classId}
+                  onChange={(e) =>
+                    setClassId(e.target.value ? Number(e.target.value) : "")
+                  }
+                  className="mt-1 block h-8 w-full rounded-md border border-border-subtle bg-surface px-2.5 text-[13px] text-text-primary focus:border-accent focus:outline-none"
+                >
+                  {classes.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              disabled={saving || !boardId || !classId}
+              className="h-9 w-full rounded-md bg-accent px-4 text-[13px] font-medium text-white hover:bg-accent-hover active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
             >
-              {boards.map((b) => (
-                <option key={b.id} value={b.id}>
-                  {b.name}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium text-slate-700">
-              Class
-            </label>
-            <select
-              value={classId}
-              onChange={(e) =>
-                setClassId(e.target.value ? Number(e.target.value) : "")
-              }
-              className="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/20"
-            >
-              {classes.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.name}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <button
-            type="submit"
-            disabled={saving || !boardId || !classId}
-            className="mt-2 w-full rounded-full bg-indigo-600 px-6 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            {saving ? "Saving curriculum..." : "Continue to Dashboard"}
-          </button>
-        </form>
+              {saving ? "Saving..." : "Continue to workspace"}
+            </button>
+          </form>
+        </div>
       </div>
     </div>
   );

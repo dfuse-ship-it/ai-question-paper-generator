@@ -19,45 +19,47 @@ export function PhaseNotice({
   return (
     <div className="mx-auto max-w-4xl space-y-6">
       <div>
-        <span className="inline-flex items-center rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-xs font-medium text-indigo-700">
+        <span className="inline-flex items-center rounded-md border border-accent/20 bg-accent-soft px-2.5 py-0.5 text-[12px] font-medium text-accent">
           {phaseLabel}
         </span>
-        <h1 className="mt-3 text-2xl font-semibold tracking-tight text-slate-900">
+        <h1 className="mt-3 text-[22px] font-semibold tracking-tight text-text-primary">
           {title}
         </h1>
-        <p className="mt-2 text-sm leading-6 text-slate-600">{description}</p>
+        <p className="mt-1.5 text-[13px] leading-relaxed text-text-secondary">
+          {description}
+        </p>
       </div>
 
-      <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center">
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-slate-100 text-slate-500">
-          <InfoIcon className="h-6 w-6" />
+      <div className="rounded-xl border border-dashed border-border-subtle bg-surface p-8 text-center">
+        <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-lg border border-border-subtle bg-surface-elevated text-text-muted">
+          <InfoIcon className="h-5 w-5" />
         </div>
-        <h2 className="mt-4 text-base font-semibold text-slate-900">
+        <h2 className="mt-3 text-[14px] font-medium text-text-primary">
           Dataset is currently empty
         </h2>
-        <p className="mx-auto mt-2 max-w-xl text-sm leading-6 text-slate-600">
+        <p className="mx-auto mt-1.5 max-w-xl text-[13px] leading-relaxed text-text-secondary">
           {emptyStateMessage}
         </p>
       </div>
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-6">
-        <h3 className="text-sm font-semibold text-slate-900">
+      <div className="rounded-xl border border-border-subtle bg-surface p-6">
+        <h3 className="text-[13px] font-medium text-text-primary">
           Planned for upcoming implementation
         </h3>
-        <ul className="mt-3 space-y-2 text-sm text-slate-600">
+        <ul className="mt-3 space-y-2 text-[13px] text-text-secondary">
           {plannedItems.map((item) => (
             <li key={item} className="flex items-start gap-2.5">
-              <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-indigo-600" />
+              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
               <span>{item}</span>
             </li>
           ))}
         </ul>
-        <div className="mt-6">
+        <div className="mt-5">
           <Link
             href="/dashboard"
-            className="inline-flex items-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
+            className="inline-flex h-8 items-center rounded-md border border-border-subtle bg-transparent px-3 text-[13px] font-medium text-text-secondary hover:border-border-strong hover:bg-surface-hover hover:text-text-primary"
           >
-            Back to Dashboard
+            Back to dashboard
           </Link>
         </div>
       </div>

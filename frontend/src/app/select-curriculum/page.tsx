@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import { api, ApiError } from "@/lib/api";
-import type { EducationBoard, SchoolClass, Subject } from "@/lib/types";
+import type { EducationBoard, SchoolClass } from "@/lib/types";
 import { BookOpenIcon } from "@/components/Icons";
 
 export default function SelectCurriculumPage() {
@@ -13,11 +13,9 @@ export default function SelectCurriculumPage() {
 
   const [boards, setBoards] = useState<EducationBoard[]>([]);
   const [classes, setClasses] = useState<SchoolClass[]>([]);
-  const [subjects, setSubjects] = useState<Subject[]>([]);
 
   const [boardId, setBoardId] = useState<number | "">("");
   const [classId, setClassId] = useState<number | "">("");
-  const [subjectId, setSubjectId] = useState<number | "">("");
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -59,28 +57,10 @@ export default function SelectCurriculumPage() {
     };
   }, [boardId]);
 
-  useEffect(() => {
-    if (!boardId || !classId) return;
-    let active = true;
-    api
-      .getSubjects(Number(boardId), Number(classId))
-      .then((data) => {
-        if (!active) return;
-        setSubjects(data);
-        setSubjectId(data[0]?.id ?? "");
-      })
-      .catch(() => {
-        if (active) setSubjects([]);
-      });
-    return () => {
-      active = false;
-    };
-  }, [boardId, classId]);
-
   const handleContinue = async (event: React.FormEvent) => {
     event.preventDefault();
-    if (!boardId || !classId || !subjectId) {
-      setError("Please select your board, class, and subject.");
+    if (!boardId || !classId) {
+      setError("Please select your board and class.");
       return;
     }
     setSaving(true);
@@ -89,7 +69,7 @@ export default function SelectCurriculumPage() {
       const updated = await api.updatePreferences({
         preferred_board_id: Number(boardId),
         preferred_class_id: Number(classId),
-        preferred_subject_id: Number(subjectId),
+        preferred_subject_id: null,
       });
       setUser(updated);
       router.replace("/dashboard");
@@ -124,9 +104,8 @@ export default function SelectCurriculumPage() {
         </div>
 
         <p className="mt-4 text-sm text-slate-600">
-          Select your education board, class, and subject before entering. The AI
-          paper-setting workflow, syllabus, and PYQ library will tailor to your
-          selection.
+          Select your education board and class before entering. You can access
+          any subject inside the platform.
         </p>
 
         {error && (
@@ -145,7 +124,6 @@ export default function SelectCurriculumPage() {
               onChange={(e) => {
                 setBoardId(e.target.value ? Number(e.target.value) : "");
                 setClassId("");
-                setSubjectId("");
               }}
               className="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/20"
             >
@@ -163,10 +141,9 @@ export default function SelectCurriculumPage() {
             </label>
             <select
               value={classId}
-              onChange={(e) => {
-                setClassId(e.target.value ? Number(e.target.value) : "");
-                setSubjectId("");
-              }}
+              onChange={(e) =>
+                setClassId(e.target.value ? Number(e.target.value) : "")
+              }
               className="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/20"
             >
               {classes.map((c) => (
@@ -177,28 +154,9 @@ export default function SelectCurriculumPage() {
             </select>
           </div>
 
-          <div>
-            <label className="block text-sm font-medium text-slate-700">
-              Subject
-            </label>
-            <select
-              value={subjectId}
-              onChange={(e) =>
-                setSubjectId(e.target.value ? Number(e.target.value) : "")
-              }
-              className="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/20"
-            >
-              {subjects.map((s) => (
-                <option key={s.id} value={s.id}>
-                  {s.name}
-                </option>
-              ))}
-            </select>
-          </div>
-
           <button
             type="submit"
-            disabled={saving || !boardId || !classId || !subjectId}
+            disabled={saving || !boardId || !classId}
             className="mt-2 w-full rounded-full bg-indigo-600 px-6 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {saving ? "Saving curriculum..." : "Continue to Dashboard"}

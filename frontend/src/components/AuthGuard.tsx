@@ -12,9 +12,7 @@ export function AuthGuard({ children }: { children: React.ReactNode }) {
   const needsCurriculumSelection =
     Boolean(user) &&
     user?.role !== "admin" &&
-    (!user?.preferred_board_id ||
-      !user?.preferred_class_id ||
-      !user?.preferred_subject_id);
+    (!user?.preferred_board_id || !user?.preferred_class_id);
 
   useEffect(() => {
     if (loading) return;

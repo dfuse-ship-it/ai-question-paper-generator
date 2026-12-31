@@ -29,23 +29,39 @@ class DraftBatch(BaseModel):
     questions: list[DraftQuestion]
 
 
-def generate_drafts(syllabus, chapters, section, count, difficulty=None):
+def generate_drafts(syllabus, chapters, section, count, difficulty=None, sample_pyqs=None):
     settings = get_settings()
     if not settings.gemini_api_key or settings.gemini_api_key == "your_gemini_api_key_here":
         raise HTTPException(422, "AI generation requires GEMINI_API_KEY in the backend environment.")
+    chapter_ids = {c.id for c in chapters}
+    examples = [
+        {
+            "chapter": getattr(q, "chapter_name", ""),
+            "topic": getattr(q, "topic", ""),
+            "type": getattr(q, "question_type", ""),
+            "marks": getattr(q, "marks", section.marks_per_question),
+            "question": getattr(q, "question_text", ""),
+        }
+        for q in (sample_pyqs or [])
+        if getattr(q, "chapter_id", None) in chapter_ids and getattr(q, "question_text", "").strip()
+    ][:4]
     context = {"board": syllabus.board.name, "class": syllabus.school_class.name,
                "subject": syllabus.subject.name, "year": syllabus.academic_year,
                "chapters": [{"id": c.id, "name": c.name, "concepts": [
                    {"topic": x.topic, "objective": x.learning_objective}
                    for x in c.concepts if not x.is_deleted_from_syllabus]} for c in chapters],
                "type": section.question_type, "marks": section.marks_per_question,
-               "difficulty": difficulty or "balanced"}
-    prompt = ("Create original school-level practice questions using only the supplied curriculum. "
+               "difficulty": difficulty or "balanced",
+               "style_reference_pyqs": examples}
+    prompt = (f"Act as the official {syllabus.board.name} examination question-paper preparation team "
+              f"for {syllabus.school_class.name} {syllabus.subject.name}. "
+              "Create original board-standard questions using only the supplied curriculum, matching the "
+              "style, phrasing, and rigor of the supplied style_reference_pyqs without copying them. "
               "Return exactly the requested count. Include a complete model answer and working for numerical "
               "questions. Use the requested difficulty exactly when specified. For multiple choice provide four distinct options and identify the correct option "
               "in the answer. For multiple choice set correct_option_index to the zero-based index. "
               "For numerical questions supply a Python arithmetic expression and numeric_result. "
-              "Use valid chapter IDs. Avoid copying examination questions.\n"
+              "Use valid chapter IDs.\n"
               + json.dumps({"count": count, "curriculum": context}, ensure_ascii=False))
     try:
         response = genai.Client(api_key=settings.gemini_api_key).models.generate_content(

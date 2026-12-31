@@ -220,6 +220,18 @@ export const api = {
     window.open(url, "_blank", "noopener,noreferrer");
   },
 
+  uploadPrivatePyq: (formData: FormData) =>
+    request<PyqPaper>("/api/pyq/upload", {
+      method: "POST",
+      body: formData,
+    }),
+
+  analyzePrivatePyq: (paperId: number, replacePending = true) =>
+    request<AnalyzePaperResponse>(
+      `/api/pyq/papers/${paperId}/analyze?replace_pending=${replacePending}`,
+      { method: "POST" }
+    ),
+
   // Admin endpoints
   admin: {
     getOverview: () => request<AdminOverview>("/api/admin/overview"),

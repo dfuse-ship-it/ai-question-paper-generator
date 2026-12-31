@@ -1,18 +1,31 @@
 "use client";
 
 import React, { useEffect } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 
 export function AuthGuard({ children }: { children: React.ReactNode }) {
   const { user, loading } = useAuth();
   const router = useRouter();
+  const pathname = usePathname();
+
+  const needsCurriculumSelection =
+    Boolean(user) &&
+    user?.role !== "admin" &&
+    (!user?.preferred_board_id ||
+      !user?.preferred_class_id ||
+      !user?.preferred_subject_id);
 
   useEffect(() => {
-    if (!loading && !user) {
+    if (loading) return;
+    if (!user) {
       router.replace("/login");
+      return;
     }
-  }, [loading, user, router]);
+    if (needsCurriculumSelection && pathname !== "/select-curriculum") {
+      router.replace("/select-curriculum");
+    }
+  }, [loading, user, needsCurriculumSelection, pathname, router]);
 
   if (loading) {
     return (
@@ -25,7 +38,7 @@ export function AuthGuard({ children }: { children: React.ReactNode }) {
     );
   }
 
-  if (!user) {
+  if (!user || (needsCurriculumSelection && pathname !== "/select-curriculum")) {
     return null;
   }
 

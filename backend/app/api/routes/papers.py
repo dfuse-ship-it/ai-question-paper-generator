@@ -111,7 +111,7 @@ def build_paper(payload, db, user, progress=lambda stage: None):
             multiplier = 2 if section.has_internal_choice else 1
             missing = (section.total_questions - len(partial["questions"])) * multiplier
             if missing:
-                batch = generate_drafts(syllabus, chapters, section, missing, payload.difficulty)
+                batch = generate_drafts(syllabus, chapters, section, missing, payload.difficulty, questions)
                 for draft in batch:
                     draft.id = -(len(drafts) + len(templates) + 1)
                     drafts.append(draft)

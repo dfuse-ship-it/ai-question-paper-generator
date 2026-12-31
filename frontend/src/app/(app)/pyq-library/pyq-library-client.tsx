@@ -29,6 +29,12 @@ export default function PyqLibraryClient() {
   const [selectedDetail, setSelectedDetail] = useState<PyqPaperDetail | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [showUpload, setShowUpload] = useState(false);
+  const [uploadTitle, setUploadTitle] = useState("");
+  const [uploadYear, setUploadYear] = useState(String(new Date().getFullYear()));
+  const [uploadFile, setUploadFile] = useState<File | null>(null);
+  const [uploading, setUploading] = useState(false);
+  const [uploadStatus, setUploadStatus] = useState<string | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -114,6 +120,55 @@ export default function PyqLibraryClient() {
     }
   };
 
+  const handlePrivateUpload = async (event: React.FormEvent) => {
+    event.preventDefault();
+    const targetBoard = boardId || user?.preferred_board_id;
+    const targetClass = classId || user?.preferred_class_id;
+    const targetSubject = subjectId || user?.preferred_subject_id;
+    if (!targetBoard || !targetClass || !targetSubject) {
+      setError("Please select a board, class, and subject before uploading.");
+      return;
+    }
+    if (!uploadFile || !uploadTitle.trim()) {
+      setError("Please enter a paper title and choose a PDF or photo file.");
+      return;
+    }
+    setError(null);
+    setUploading(true);
+    setUploadStatus("Uploading and classifying questions with AI...");
+    try {
+      const fd = new FormData();
+      fd.append("file", uploadFile);
+      fd.append("board_id", String(targetBoard));
+      fd.append("class_id", String(targetClass));
+      fd.append("subject_id", String(targetSubject));
+      fd.append("title", uploadTitle.trim());
+      fd.append("academic_year", uploadYear.trim() || "2025");
+      const uploaded = await api.uploadPrivatePyq(fd);
+      const analyzed = await api.analyzePrivatePyq(uploaded.id);
+      setUploadStatus(
+        `Extracted ${analyzed.extracted_count} question(s) using ${analyzed.classification_engine}.`
+      );
+      setUploadTitle("");
+      setUploadFile(null);
+      const refreshed = await api.listPyqPapers({
+        board_id: boardId ? Number(boardId) : undefined,
+        class_id: classId ? Number(classId) : undefined,
+        subject_id: subjectId ? Number(subjectId) : undefined,
+        search: search.trim() || undefined,
+      });
+      setPapers(refreshed);
+      await handleOpenDetail(uploaded.id);
+    } catch (err) {
+      setError(
+        err instanceof ApiError ? err.message : "Upload or AI analysis failed."
+      );
+      setUploadStatus(null);
+    } finally {
+      setUploading(false);
+    }
+  };
+
   return (
     <div className="mx-auto max-w-6xl space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -129,15 +184,80 @@ export default function PyqLibraryClient() {
             questions separated cleanly by board, class, subject, and year.
           </p>
         </div>
-        {user?.role === "admin" && (
-          <Link
-            href="/admin/pyq"
-            className="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-700"
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={() => setShowUpload((prev) => !prev)}
+            className="rounded-xl border border-indigo-300 bg-white px-4 py-2 text-xs font-semibold text-indigo-700 hover:bg-indigo-50"
           >
-            Upload &amp; Review PYQs
-          </Link>
-        )}
+            {showUpload ? "Close Upload" : "Upload Your QP (PDF / Photo)"}
+          </button>
+          {user?.role === "admin" && (
+            <Link
+              href="/admin/pyq"
+              className="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-700"
+            >
+              Upload &amp; Review PYQs
+            </Link>
+          )}
+        </div>
       </div>
+
+      {showUpload && (
+        <form
+          onSubmit={handlePrivateUpload}
+          className="space-y-3 rounded-2xl border border-indigo-200 bg-indigo-50/40 p-5"
+        >
+          <div>
+            <h2 className="text-sm font-semibold text-slate-900">
+              Upload Your Question Paper (PDF or Photo)
+            </h2>
+            <p className="text-xs text-slate-600">
+              Private to your account. AI opens the PDF or photo and classifies
+              questions against your selected syllabus.
+            </p>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-3">
+            <input
+              type="text"
+              required
+              value={uploadTitle}
+              onChange={(e) => setUploadTitle(e.target.value)}
+              placeholder="Paper title (e.g. Half-Yearly 2025)"
+              className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+            />
+            <input
+              type="text"
+              required
+              value={uploadYear}
+              onChange={(e) => setUploadYear(e.target.value)}
+              placeholder="Year (e.g. 2025)"
+              className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+            />
+            <input
+              type="file"
+              required
+              accept=".pdf,.jpg,.jpeg,.png,.webp"
+              onChange={(e) => setUploadFile(e.target.files?.[0] ?? null)}
+              className="rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-sm"
+            />
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="submit"
+              disabled={uploading}
+              className="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-700 disabled:opacity-60"
+            >
+              {uploading ? "Analyzing with AI..." : "Upload & Classify"}
+            </button>
+            {uploadStatus && (
+              <span className="text-xs font-medium text-indigo-700">
+                {uploadStatus}
+              </span>
+            )}
+          </div>
+        </form>
+      )}
 
       {error && (
         <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">

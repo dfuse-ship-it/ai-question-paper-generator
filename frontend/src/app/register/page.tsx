@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import { api, ApiError } from "@/lib/api";
-import type { EducationBoard, SchoolClass, Subject } from "@/lib/types";
+import type { EducationBoard, SchoolClass } from "@/lib/types";
 import { BookOpenIcon } from "@/components/Icons";
 
 export default function RegisterPage() {
@@ -18,11 +18,9 @@ export default function RegisterPage() {
 
   const [boards, setBoards] = useState<EducationBoard[]>([]);
   const [classes, setClasses] = useState<SchoolClass[]>([]);
-  const [subjects, setSubjects] = useState<Subject[]>([]);
 
   const [boardId, setBoardId] = useState<number | "">("");
   const [classId, setClassId] = useState<number | "">("");
-  const [subjectId, setSubjectId] = useState<number | "">("");
 
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -60,24 +58,6 @@ export default function RegisterPage() {
     };
   }, [boardId]);
 
-  useEffect(() => {
-    if (!boardId || !classId) return;
-    let cancelled = false;
-    api
-      .getSubjects(Number(boardId), Number(classId))
-      .then((data) => {
-        if (cancelled) return;
-        setSubjects(data);
-        setSubjectId(data[0]?.id ?? "");
-      })
-      .catch(() => {
-        if (!cancelled) setSubjects([]);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [boardId, classId]);
-
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
     setError(null);
@@ -95,7 +75,7 @@ export default function RegisterPage() {
         password,
         preferred_board_id: boardId === "" ? null : Number(boardId),
         preferred_class_id: classId === "" ? null : Number(classId),
-        preferred_subject_id: subjectId === "" ? null : Number(subjectId),
+        preferred_subject_id: null,
       });
       router.push("/dashboard");
     } catch (err) {
@@ -128,7 +108,7 @@ export default function RegisterPage() {
           Create your student account
         </h1>
         <p className="mt-1.5 text-sm text-slate-600">
-          Choose your education board, class, and subject to personalize your dashboard.
+          Choose your education board and class. You can access any subject inside.
         </p>
 
         {error && (
@@ -217,8 +197,6 @@ export default function RegisterPage() {
                     if (!next) {
                       setClasses([]);
                       setClassId("");
-                      setSubjects([]);
-                      setSubjectId("");
                     }
                   }}
                   className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
@@ -231,57 +209,28 @@ export default function RegisterPage() {
                 </select>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label
-                    htmlFor="class"
-                    className="block text-xs font-medium text-slate-700"
-                  >
-                    Class
-                  </label>
-                  <select
-                    id="class"
-                    value={classId}
-                    onChange={(e) => {
-                      const next = e.target.value ? Number(e.target.value) : "";
-                      setClassId(next);
-                      if (!next) {
-                        setSubjects([]);
-                        setSubjectId("");
-                      }
-                    }}
-                    className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
-                  >
-                    {classes.map((c) => (
-                      <option key={c.id} value={c.id}>
-                        {c.name}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="subject"
-                    className="block text-xs font-medium text-slate-700"
-                  >
-                    Subject
-                  </label>
-                  <select
-                    id="subject"
-                    value={subjectId}
-                    onChange={(e) =>
-                      setSubjectId(e.target.value ? Number(e.target.value) : "")
-                    }
-                    className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
-                  >
-                    {subjects.map((s) => (
-                      <option key={s.id} value={s.id}>
-                        {s.name}
-                      </option>
-                    ))}
-                  </select>
-                </div>
+              <div>
+                <label
+                  htmlFor="class"
+                  className="block text-xs font-medium text-slate-700"
+                >
+                  Class
+                </label>
+                <select
+                  id="class"
+                  value={classId}
+                  onChange={(e) => {
+                    const next = e.target.value ? Number(e.target.value) : "";
+                    setClassId(next);
+                  }}
+                  className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                >
+                  {classes.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.name}
+                    </option>
+                  ))}
+                </select>
               </div>
             </div>
           )}

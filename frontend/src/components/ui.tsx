@@ -1,6 +1,13 @@
 "use client";
 
-import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { useRouter } from "next/navigation";
 import { Search, X } from "lucide-react";
 
@@ -33,7 +40,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
         {items.map((item) => (
           <div
             key={item.id}
-            className={`pf-modal-in pointer-events-auto flex items-center gap-2 rounded-lg border px-3 py-2 text-[13px] font-medium shadow-sm ${
+            className={`pf-modal-in pf-glass pointer-events-auto flex items-center gap-2 rounded-lg border px-3 py-2 text-[13px] font-medium shadow-sm ${
               item.kind === "error"
                 ? "border-danger/30 bg-surface-elevated text-danger"
                 : item.kind === "success"
@@ -146,7 +153,7 @@ export function CommandMenu({
       onClick={onClose}
     >
       <div
-        className="pf-modal-in w-full max-w-lg overflow-hidden rounded-xl border border-border-strong bg-surface shadow-lg"
+        className="pf-modal-in pf-glass w-full max-w-lg overflow-hidden rounded-xl border border-border-strong bg-surface shadow-lg"
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-label="Quick command menu"
@@ -191,6 +198,92 @@ export function CommandMenu({
           )}
         </div>
       </div>
+    </div>
+  );
+}
+
+/* ---------------- Mouse-Tracking Spotlight Card ---------------- */
+export function SpotlightCard({
+  children,
+  className = "",
+  as: Tag = "div",
+}: {
+  children: React.ReactNode;
+  className?: string;
+  as?: "div" | "section" | "article";
+}) {
+  const ref = useRef<HTMLDivElement | null>(null);
+
+  const handlePointerMove = useCallback((e: React.PointerEvent<HTMLElement>) => {
+    const el = ref.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    el.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
+    el.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
+  }, []);
+
+  const handlePointerLeave = useCallback(() => {
+    const el = ref.current;
+    if (!el) return;
+    el.style.setProperty("--mouse-x", "-999px");
+    el.style.setProperty("--mouse-y", "-999px");
+  }, []);
+
+  return (
+    <Tag
+      ref={ref as React.RefObject<HTMLDivElement>}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+      className={`pf-spotlight rounded-xl border border-border-subtle bg-surface ${className}`}
+    >
+      {children}
+    </Tag>
+  );
+}
+
+/* ---------------- Staggered Fade-Up Reveal ---------------- */
+export function Reveal({
+  children,
+  delay = 0,
+  immediate = false,
+  className = "",
+}: {
+  children: React.ReactNode;
+  delay?: number;
+  immediate?: boolean;
+  className?: string;
+}) {
+  const ref = useRef<HTMLDivElement | null>(null);
+  const [visible, setVisible] = useState(immediate);
+
+  useEffect(() => {
+    if (immediate) return;
+    const el = ref.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === "undefined") {
+      const id = requestAnimationFrame(() => setVisible(true));
+      return () => cancelAnimationFrame(id);
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -24px 0px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [immediate]);
+
+  return (
+    <div
+      ref={ref}
+      style={delay ? { animationDelay: `${delay}ms` } : undefined}
+      className={`${visible ? "pf-reveal-in" : "pf-reveal"} ${className}`}
+    >
+      {children}
     </div>
   );
 }

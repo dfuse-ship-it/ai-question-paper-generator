@@ -28,16 +28,19 @@
 :root,
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg-primary: #0b0b0f;
-  --bg-secondary: #101014;
-  --surface: #16161b;
-  --surface-elevated: #1c1c22;
+  --bg-primary: #08090a;
+  --bg-secondary: #0c0d0f;
+  --surface: #0f1012;
+  --surface-elevated: #151619;
   --surface-hover: rgba(255, 255, 255, 0.04);
   --border-subtle: rgba(255, 255, 255, 0.08);
   --border-strong: rgba(255, 255, 255, 0.14);
-  --text-primary: #ededef;
-  --text-secondary: #a1a1aa;
-  --text-muted: #71717a;
+  --inner-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+  --spotlight-surface: rgba(94, 106, 210, 0.09);
+  --spotlight-border: rgba(255, 255, 255, 0.24);
+  --text-primary: #f7f8f8;
+  --text-secondary: #8a8f98;
+  --text-muted: #5f646d;
   --accent: #5e6ad2;
   --accent-hover: #6c77df;
   --accent-soft: rgba(94, 106, 210, 0.14);
@@ -58,6 +61,9 @@
   --surface-hover: rgba(15, 23, 42, 0.04);
   --border-subtle: rgba(15, 23, 42, 0.09);
   --border-strong: rgba(15, 23, 42, 0.16);
+  --inner-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+  --spotlight-surface: rgba(94, 106, 210, 0.06);
+  --spotlight-border: rgba(94, 106, 210, 0.35);
   --text-primary: #111115;
   --text-secondary: #52525b;
   --text-muted: #71717a;
@@ -82,7 +88,10 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-h1,
+h1 {
+  letter-spacing: -0.03em;
+}
+
 h2,
 h3,
 h4 {
@@ -96,8 +105,13 @@ input,
 select,
 textarea {
   transition-property: color, background-color, border-color, opacity, transform, box-shadow;
-  transition-duration: 150ms;
-  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  transition-duration: 160ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+button:active:not(:disabled),
+a[class*="rounded-"]:active {
+  transform: scale(0.98);
 }
 
 button:focus-visible,
@@ -107,6 +121,140 @@ select:focus-visible,
 textarea:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+
+/* Tactile glass surface & inner top highlight */
+.pf-glass {
+  box-shadow: var(--inner-highlight);
+}
+
+/* Linear-style hero text gradient */
+.pf-text-gradient {
+  background: linear-gradient(180deg, #f7f8f8 0%, rgba(247, 248, 248, 0.72) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+[data-theme="light"] .pf-text-gradient {
+  background: linear-gradient(180deg, #0b0b0f 0%, #4b5563 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Subtle top radial ambience on landing */
+.pf-hero-glow {
+  background: radial-gradient(
+    ellipse 60% 45% at 50% -10%,
+    rgba(94, 106, 210, 0.16),
+    transparent 70%
+  );
+}
+
+[data-theme="light"] .pf-hero-glow {
+  background: radial-gradient(
+    ellipse 60% 45% at 50% -10%,
+    rgba(94, 106, 210, 0.1),
+    transparent 70%
+  );
+}
+
+/* Mouse-tracking spotlight card */
+.pf-spotlight {
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--inner-highlight);
+  --mouse-x: -999px;
+  --mouse-y: -999px;
+}
+
+.pf-spotlight::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  background: radial-gradient(
+    420px circle at var(--mouse-x) var(--mouse-y),
+    var(--spotlight-surface),
+    transparent 65%
+  );
+  z-index: 0;
+}
+
+.pf-spotlight::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  opacity: 0;
+  transition: opacity 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  background: radial-gradient(
+    280px circle at var(--mouse-x) var(--mouse-y),
+    var(--spotlight-border),
+    transparent 60%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  z-index: 1;
+}
+
+.pf-spotlight:hover::before,
+.pf-spotlight:hover::after {
+  opacity: 1;
+}
+
+.pf-spotlight > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Crisp staggered fade-up reveal */
+@keyframes pf-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.pf-reveal {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+}
+
+.pf-reveal-in {
+  animation: pf-fade-up 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 3D perspective tilt-in settle for hero showcase */
+@keyframes pf-tilt-in {
+  from {
+    opacity: 0;
+    transform: perspective(1200px) rotateX(8deg) translate3d(0, 20px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1200px) rotateX(0deg) translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.pf-tilt-in {
+  opacity: 0;
+  transform-origin: center top;
+  animation: pf-tilt-in 760ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
 }
 
 /* Subtle modal & toast animations */
@@ -122,7 +270,7 @@ textarea:focus-visible {
 }
 
 .pf-modal-in {
-  animation: pf-fade-scale 150ms ease-out forwards;
+  animation: pf-fade-scale 160ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 /* Respect reduced motion */
@@ -135,4 +283,17 @@ textarea:focus-visible {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Match browser autofill to theme surfaces */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+  -webkit-text-fill-color: var(--text-primary);
+  -webkit-box-shadow: 0 0 0 1000px var(--bg-secondary) inset;
+  box-shadow: 0 0 0 1000px var(--bg-secondary) inset;
+  caret-color: var(--text-primary);
+  transition: background-color 5000s ease-in-out 0s;
 }
